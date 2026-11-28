@@ -11,6 +11,8 @@ import { analyzeImports } from "../services/import-analysis.service.js";
 import { resolveDependencies } from "../services/dependency-resolution.service.js";
 import { generateDependencyGraph } from "../services/dependency-graph.service.js";
 
+import { analyzeRepositoryCodeIntelligence,} from "../services/repository-code-intelligence.service.js";
+
 const router = Router();
 
 const paramsSchema = z.object({
@@ -439,6 +441,62 @@ router.post("/:repositoryId/graph", async (req, res) => {
       success: false,
       message:
         "An error occurred while generating the dependency graph.",
+    });
+  }
+});
+
+/**
+ * POST /api/analysis/:repositoryId/intelligence
+ *
+ * Analyzes symbols, imports, and exports across a repository.
+ */
+router.post("/:repositoryId/intelligence", async (req, res) => {
+  try {
+    const params = paramsSchema.safeParse(req.params);
+
+    if (!params.success) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid repository ID.",
+      });
+    }
+
+    const { repositoryId } = params.data;
+
+    const repository = await prisma.repository.findUnique({
+      where: { id: repositoryId },
+    });
+
+    if (!repository) {
+      return res.status(404).json({
+        success: false,
+        message: "Repository not found.",
+      });
+    }
+
+    const repositoryRoot = path.resolve(
+      storageDirectory,
+      repositoryId
+    );
+
+    const intelligence =
+      await analyzeRepositoryCodeIntelligence(repositoryRoot);
+
+    return res.json({
+      success: true,
+      repository: repository.fullName,
+      intelligence,
+    });
+  } catch (error) {
+    console.error(
+      "Repository Code Intelligence error:",
+      error
+    );
+
+    return res.status(500).json({
+      success: false,
+      message:
+        "An error occurred while analyzing repository code intelligence.",
     });
   }
 });
