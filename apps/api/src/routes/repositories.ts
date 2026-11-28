@@ -148,6 +148,82 @@ router.get("/", async (_req, res) => {
 });
 
 
+router.delete("/:id", async (req, res) => {
+  const idResult = z.string().uuid().safeParse(req.params.id);
+
+  if (!idResult.success) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid repository ID.",
+    });
+  }
+
+  try {
+    const repository = await prisma.repository.findUnique({
+      where: {
+        id: idResult.data,
+      },
+    });
+
+    if (!repository) {
+      return res.status(404).json({
+        success: false,
+        message: "Repository not found.",
+      });
+    }
+
+    // Delete the repository record from PostgreSQL.
+    await prisma.repository.delete({
+      where: {
+        id: repository.id,
+      },
+    });
+
+    // Remove the downloaded source-code directory.
+    const storageDirectory = fileURLToPath(
+      new URL("../../storage/repositories/", import.meta.url)
+    );
+
+    const destination = path.resolve(
+      storageDirectory,
+      repository.id
+    );
+
+    let sourceFilesDeleted = true;
+
+    try {
+      await fs.rm(destination, {
+        recursive: true,
+        force: true,
+      });
+    } catch (error) {
+      sourceFilesDeleted = false;
+      console.error(
+        "Failed to remove repository source files:",
+        error
+      );
+    }
+
+    return res.json({
+      success: true,
+      message: "Repository deleted successfully.",
+      repository: {
+        id: repository.id,
+        fullName: repository.fullName,
+      },
+      sourceFilesDeleted,
+    });
+  } catch (error) {
+    console.error("Repository deletion failed:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to delete repository.",
+    });
+  }
+});
+
+
 router.post("/:id/download", async (req, res) => {
   const idResult = z.string().uuid().safeParse(req.params.id);
 

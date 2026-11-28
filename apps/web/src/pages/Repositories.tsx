@@ -7,6 +7,9 @@ import {
   ArrowRight,
   FileArchive,
   ExternalLink,
+  Trash2,
+  AlertTriangle,
+  X,
 } from "lucide-react";
 
 interface RepositoryResponse {
@@ -48,8 +51,16 @@ function Repositories() {
   const [isFetching, setIsFetching] = useState(true);
   const [error, setError] = useState("");
   const [repositories, setRepositories] = useState<SavedRepository[]>([]);
+
   const [connectedRepository, setConnectedRepository] =
     useState<NonNullable<RepositoryResponse["repository"]> | null>(null);
+
+  const [repositoryToDelete, setRepositoryToDelete] =
+    useState<SavedRepository | null>(null);
+
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+  const [deleteSuccess, setDeleteSuccess] = useState("");
 
   async function fetchRepositories() {
     try {
@@ -66,6 +77,11 @@ function Repositories() {
       setRepositories(data.repositories);
     } catch (err) {
       console.error("Repository loading error:", err);
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to load repositories."
+      );
     } finally {
       setIsFetching(false);
     }
@@ -78,6 +94,7 @@ function Repositories() {
   async function handleConnect() {
     setError("");
     setConnectedRepository(null);
+    setDeleteSuccess("");
 
     if (!repositoryUrl.trim()) {
       setError("Please enter a GitHub repository URL.");
@@ -110,19 +127,68 @@ function Repositories() {
 
       setConnectedRepository(data.repository ?? null);
 
-      // Refresh the saved repository list.
       setIsFetching(true);
       await fetchRepositories();
 
       setRepositoryUrl("");
     } catch (err) {
-      if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError("Unable to connect to CODEMIND API.");
-      }
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to connect to CODEMIND API."
+      );
     } finally {
       setIsLoading(false);
+    }
+  }
+
+  async function handleDeleteRepository() {
+    if (!repositoryToDelete || isDeleting) return;
+
+    setIsDeleting(true);
+    setDeleteError("");
+    setDeleteSuccess("");
+
+    try {
+      const response = await fetch(
+        `http://localhost:4000/api/repositories/${repositoryToDelete.id}`,
+        {
+          method: "DELETE",
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Failed to delete repository."
+        );
+      }
+
+      const deletedName = repositoryToDelete.fullName;
+
+      setRepositories((current) =>
+        current.filter(
+          (repo) => repo.id !== repositoryToDelete.id
+        )
+      );
+
+      setRepositoryToDelete(null);
+      setDeleteSuccess(`${deletedName} was deleted successfully.`);
+
+      if (
+        connectedRepository?.fullName === deletedName
+      ) {
+        setConnectedRepository(null);
+      }
+    } catch (err) {
+      setDeleteError(
+        err instanceof Error
+          ? err.message
+          : "Unable to delete repository."
+      );
+    } finally {
+      setIsDeleting(false);
     }
   }
 
@@ -269,6 +335,18 @@ function Repositories() {
         </section>
       </div>
 
+      {deleteSuccess && (
+        <div className="repository-message success" role="status">
+          {deleteSuccess}
+        </div>
+      )}
+
+      {deleteError && !repositoryToDelete && (
+        <div className="repository-message error" role="alert">
+          {deleteError}
+        </div>
+      )}
+
       <section className="repository-list">
         <div className="repository-list-heading">
           <div>
@@ -292,7 +370,10 @@ function Repositories() {
         ) : (
           <div className="saved-repository-grid">
             {repositories.map((repo) => (
-              <article className="saved-repository-card" key={repo.id}>
+              <article
+                className="saved-repository-card"
+                key={repo.id}
+              >
                 <div className="repository-card-header">
                   <div>
                     <span className="repository-status">
@@ -332,19 +413,114 @@ function Repositories() {
                   <strong>{repo.defaultBranch}</strong>
                 </div>
 
-                <a
-                  href={repo.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View on GitHub
-                  <ExternalLink size={15} />
-                </a>
+                <div className="repository-card-actions">
+                  <a
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View on GitHub
+                    <ExternalLink size={15} />
+                  </a>
+
+                  <button
+                    type="button"
+                    className="repository-delete-button"
+                    onClick={() => {
+                      setDeleteError("");
+                      setRepositoryToDelete(repo);
+                    }}
+                    aria-label={`Delete ${repo.fullName}`}
+                  >
+                    <Trash2 size={16} />
+                    Delete
+                  </button>
+                </div>
               </article>
             ))}
           </div>
         )}
       </section>
+
+      {repositoryToDelete && (
+        <div
+          className="delete-dialog-backdrop"
+          onClick={() => {
+            if (!isDeleting) {
+              setRepositoryToDelete(null);
+              setDeleteError("");
+            }
+          }}
+        >
+          <section
+            className="delete-dialog"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="delete-dialog-title"
+            aria-describedby="delete-dialog-description"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="delete-dialog-close"
+              onClick={() => {
+                setRepositoryToDelete(null);
+                setDeleteError("");
+              }}
+              disabled={isDeleting}
+              aria-label="Close dialog"
+            >
+              <X size={19} />
+            </button>
+
+            <div className="delete-dialog-icon">
+              <AlertTriangle size={27} />
+            </div>
+
+            <h2 id="delete-dialog-title">
+              Delete repository?
+            </h2>
+
+            <p id="delete-dialog-description">
+              Are you sure you want to delete{" "}
+              <strong>{repositoryToDelete.fullName}</strong>{" "}
+              from CODEMIND? Its saved record and downloaded
+              source files will be removed. Your original
+              GitHub repository will not be affected.
+            </p>
+
+            {deleteError && (
+              <div className="repository-message error" role="alert">
+                {deleteError}
+              </div>
+            )}
+
+            <div className="delete-dialog-actions">
+              <button
+                type="button"
+                className="delete-cancel-button"
+                onClick={() => {
+                  setRepositoryToDelete(null);
+                  setDeleteError("");
+                }}
+                disabled={isDeleting}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="delete-confirm-button"
+                onClick={handleDeleteRepository}
+                disabled={isDeleting}
+              >
+                <Trash2 size={16} />
+                {isDeleting ? "Deleting..." : "Delete repository"}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

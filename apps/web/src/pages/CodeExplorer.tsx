@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Code2,
   ArrowLeft,
+  Download,
 } from "lucide-react";
 
 import Prism from "prismjs";
@@ -22,6 +23,8 @@ import "prismjs/components/prism-tsx";
 import "prismjs/components/prism-json";
 import "prismjs/components/prism-python";
 
+const API_URL = "http://localhost:4000/api";
+
 function getLanguageFromFileName(fileName: string): string {
   const extension = fileName.split(".").pop()?.toLowerCase();
 
@@ -32,6 +35,7 @@ function getLanguageFromFileName(fileName: string): string {
     tsx: "tsx",
     json: "json",
     css: "css",
+    scss: "css",
     html: "markup",
     xml: "markup",
     py: "python",
@@ -61,6 +65,15 @@ interface FileMetadata {
   lineCount: number;
 }
 
+interface ApiResponse {
+  success?: boolean;
+  message?: string;
+  entries?: FileEntry[];
+  repositories?: SavedRepository[];
+  content?: string;
+  metadata?: FileMetadata;
+}
+
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) {
     return `${bytes} B`;
@@ -73,14 +86,22 @@ function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+async function readResponse(response: Response): Promise<ApiResponse> {
+  return response.json().catch(() => ({}));
+}
+
 export default function CodeExplorer() {
   const [repositories, setRepositories] = useState<SavedRepository[]>([]);
   const [selectedRepository, setSelectedRepository] = useState("");
   const [entries, setEntries] = useState<FileEntry[]>([]);
   const [currentPath, setCurrentPath] = useState("");
+
   const [isLoading, setIsLoading] = useState(true);
   const [isLoadingFiles, setIsLoadingFiles] = useState(false);
+  const [isPreparingRepository, setIsPreparingRepository] = useState(false);
+
   const [error, setError] = useState("");
+
   const [selectedFile, setSelectedFile] = useState("");
   const [fileContent, setFileContent] = useState("");
   const [isLoadingContent, setIsLoadingContent] = useState(false);
@@ -94,22 +115,25 @@ export default function CodeExplorer() {
     Prism.highlightAll();
   }, [fileContent, selectedFile]);
 
+  // Load saved repositories.
   useEffect(() => {
     async function fetchRepositories() {
       try {
-        const response = await fetch(
-          "http://localhost:4000/api/repositories"
-        );
+        const response = await fetch(`${API_URL}/repositories`);
+        const data = await readResponse(response);
 
-        if (!response.ok) {
-          throw new Error("Unable to load repositories.");
+        if (!response.ok || !data.success) {
+          throw new Error(
+            data.message || "Unable to load repositories."
+          );
         }
 
-        const data = await response.json();
         setRepositories(data.repositories ?? []);
       } catch (err) {
         setError(
-          err instanceof Error ? err.message : "Something went wrong."
+          err instanceof Error
+            ? err.message
+            : "Unable to load repositories."
         );
       } finally {
         setIsLoading(false);
@@ -119,14 +143,21 @@ export default function CodeExplorer() {
     fetchRepositories();
   }, []);
 
+  // Load a directory. If the repository has not been downloaded,
+  // download it automatically and retry the directory request.
   useEffect(() => {
     if (!selectedRepository) {
       setEntries([]);
+      setIsLoadingFiles(false);
+      setIsPreparingRepository(false);
       return;
     }
 
+    let cancelled = false;
+
     async function fetchFiles() {
       setIsLoadingFiles(true);
+      setIsPreparingRepository(false);
       setError("");
 
       try {
@@ -136,28 +167,81 @@ export default function CodeExplorer() {
           params.set("path", currentPath);
         }
 
-        const response = await fetch(
-          `http://localhost:4000/api/files/${selectedRepository}?${params}`
-        );
+        const filesUrl =
+          `${API_URL}/files/${selectedRepository}?${params}`;
 
-        const data = await response.json();
+        let response = await fetch(filesUrl);
+        let data = await readResponse(response);
 
-        if (!response.ok || !data.success) {
-          throw new Error(data.message || "Unable to load files.");
+        // A missing root directory usually means the source code
+        // has not been downloaded yet.
+        if (
+          response.status === 404 &&
+          data.message === "Directory not found." &&
+          currentPath === ""
+        ) {
+          if (cancelled) return;
+
+          setIsPreparingRepository(true);
+
+          const downloadResponse = await fetch(
+            `${API_URL}/repositories/${selectedRepository}/download`,
+            {
+              method: "POST",
+            }
+          );
+
+          const downloadData = await readResponse(downloadResponse);
+
+          if (
+            !downloadResponse.ok ||
+            downloadData.success === false
+          ) {
+            throw new Error(
+              downloadData.message ||
+                "Unable to download repository source files."
+            );
+          }
+
+          if (cancelled) return;
+
+          // Download completed. Try loading the repository root again.
+          response = await fetch(filesUrl);
+          data = await readResponse(response);
         }
 
-        setEntries(data.entries);
+        if (cancelled) return;
+
+        if (!response.ok || !data.success) {
+          throw new Error(
+            data.message || "Unable to load repository files."
+          );
+        }
+
+        setEntries(data.entries ?? []);
       } catch (err) {
+        if (cancelled) return;
+
         setError(
-          err instanceof Error ? err.message : "Unable to load files."
+          err instanceof Error
+            ? err.message
+            : "Unable to load repository files."
         );
+
         setEntries([]);
       } finally {
-        setIsLoadingFiles(false);
+        if (!cancelled) {
+          setIsLoadingFiles(false);
+          setIsPreparingRepository(false);
+        }
       }
     }
 
     fetchFiles();
+
+    return () => {
+      cancelled = true;
+    };
   }, [selectedRepository, currentPath]);
 
   function openFolder(folderName: string) {
@@ -166,6 +250,11 @@ export default function CodeExplorer() {
         ? `${previousPath}/${folderName}`
         : folderName
     );
+
+    setSelectedFile("");
+    setFileContent("");
+    setFileMetadata(null);
+    setError("");
   }
 
   function goBack() {
@@ -174,6 +263,11 @@ export default function CodeExplorer() {
       segments.pop();
       return segments.join("/");
     });
+
+    setSelectedFile("");
+    setFileContent("");
+    setFileMetadata(null);
+    setError("");
   }
 
   function selectRepository(repositoryId: string) {
@@ -204,20 +298,24 @@ export default function CodeExplorer() {
       params.set("path", filePath);
 
       const response = await fetch(
-        `http://localhost:4000/api/files/${selectedRepository}/content?${params}`
+        `${API_URL}/files/${selectedRepository}/content?${params}`
       );
 
-      const data = await response.json();
+      const data = await readResponse(response);
 
       if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to read file.");
+        throw new Error(
+          data.message || "Unable to read file."
+        );
       }
 
-      setFileContent(data.content);
+      setFileContent(data.content ?? "");
       setFileMetadata(data.metadata ?? null);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Unable to read file."
+        err instanceof Error
+          ? err.message
+          : "Unable to read file."
       );
     } finally {
       setIsLoadingContent(false);
@@ -271,10 +369,21 @@ export default function CodeExplorer() {
                 )}
               </div>
 
-              {isLoadingFiles ? (
+              {isPreparingRepository ? (
+                <div className="editor-message">
+                  <Download size={20} />
+                  <p>Downloading and preparing repository...</p>
+                  <p>
+                    CODEMIND is retrieving the source files.
+                    This may take a moment for large repositories.
+                  </p>
+                </div>
+              ) : isLoadingFiles ? (
                 <p>Loading files...</p>
               ) : error ? (
-                <p>{error}</p>
+                <div className="editor-message">
+                  <p>{error}</p>
+                </div>
               ) : entries.length === 0 ? (
                 <p>This folder is empty.</p>
               ) : (
@@ -375,7 +484,9 @@ export default function CodeExplorer() {
               <h2>Welcome to Code Explorer</h2>
               <p>
                 {selectedRepository
-                  ? "Select a file to start exploring."
+                  ? isPreparingRepository
+                    ? "Preparing your repository source files..."
+                    : "Select a file to start exploring."
                   : "Select a repository to start exploring."}
               </p>
             </div>
