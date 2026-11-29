@@ -202,26 +202,6 @@ async function discoverWorkspacePackages(
         }
       }
 
-      const workspacePackageCache = new Map<
-  string,
-  Promise<Map<string, WorkspacePackage>>
->();
-
-function getWorkspacePackages(
-  repositoryRoot: string
-): Promise<Map<string, WorkspacePackage>> {
-  const cached = workspacePackageCache.get(repositoryRoot);
-
-  if (cached) {
-    return cached;
-  }
-
-  const discovery = discoverWorkspacePackages(repositoryRoot);
-
-  workspacePackageCache.set(repositoryRoot, discovery);
-
-  return discovery;
-}
     } catch {
       // Missing or invalid package manifests are allowed.
     }
@@ -568,22 +548,54 @@ async function resolveAlias(
 /**
  * Finds a real file, trying supported extensions and index files.
  */
+
+/**
+ * Finds a real file, trying supported source extensions
+ * and index files.
+ *
+ * Supports TypeScript ESM imports where a .js import
+ * references a physical .ts or .tsx source file.
+ */
 async function findExistingFile(
   repositoryRoot: string,
   candidate: string
 ): Promise<string | null> {
-  const candidates = path.extname(candidate)
-    ? [candidate]
-    : [
-        candidate,
-        ...SUPPORTED_EXTENSIONS.map(
-          (extension) => candidate + extension
-        ),
-        ...SUPPORTED_EXTENSIONS.map(
-          (extension) =>
-            path.join(candidate, `index${extension}`)
-        ),
-      ];
+  const extension = path.extname(candidate).toLowerCase();
+
+  const extensionFallbacks: Record<string, string[]> = {
+    ".js": [".js", ".ts", ".tsx", ".jsx"],
+    ".jsx": [".jsx", ".tsx", ".js", ".ts"],
+    ".ts": [".ts", ".tsx", ".js", ".jsx"],
+    ".tsx": [".tsx", ".ts", ".jsx", ".js"],
+    ".mjs": [".mjs", ".mts", ".js", ".ts"],
+    ".cjs": [".cjs", ".cts", ".js", ".ts"],
+  };
+
+  let candidates: string[];
+
+  if (extension) {
+    const fallbacks = extensionFallbacks[extension] ?? [extension];
+
+    candidates = [
+      ...new Set(
+        fallbacks.map((fallback) =>
+          candidate.slice(0, -extension.length) + fallback
+        )
+      ),
+    ];
+  } else {
+    candidates = [
+      candidate,
+      ...SUPPORTED_EXTENSIONS.map(
+        (supportedExtension) =>
+          candidate + supportedExtension
+      ),
+      ...SUPPORTED_EXTENSIONS.map(
+        (supportedExtension) =>
+          path.join(candidate, `index${supportedExtension}`)
+      ),
+    ];
+  }
 
   for (const possiblePath of candidates) {
     if (!isInsideDirectory(repositoryRoot, possiblePath)) {
@@ -609,6 +621,7 @@ async function findExistingFile(
 
   return null;
 }
+
 
 /**
  * Resolves a workspace package's main entry point.

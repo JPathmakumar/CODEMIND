@@ -195,8 +195,18 @@ export async function scanRepositorySourceFiles(
       }
 
       if (metadata.isDirectory()) {
+        const relativeDirectoryPath = normalizeGraphPath(
+          path.relative(realRepositoryRoot, absolutePath)
+        ).toLowerCase();
+
+        const isGeneratedPrismaDirectory =
+          /(?:^|\/)generated\/prisma(?:\/|$)/.test(
+            relativeDirectoryPath
+          );
+
         if (
-          GRAPH_EXCLUDED_DIRECTORIES.has(entry.name.toLowerCase())
+          GRAPH_EXCLUDED_DIRECTORIES.has(entry.name.toLowerCase()) ||
+          isGeneratedPrismaDirectory
         ) {
           continue;
         }
@@ -372,7 +382,6 @@ export async function generateDependencyGraph(
         let edgeNumber = 0;
 
         for (const dependency of dependencyAnalysis.dependencies) {
-          // Record external packages separately.
           if (dependency.type === "external") {
             externalDependencies.push({
               importerPath: file.path,
@@ -383,7 +392,6 @@ export async function generateDependencyGraph(
             continue;
           }
 
-          // Record genuinely unresolved dependencies.
           if (
             dependency.type === "unresolved" ||
             !dependency.resolvedPath
@@ -407,7 +415,6 @@ export async function generateDependencyGraph(
             continue;
           }
 
-          // Only connect files that exist in our scanned graph.
           if (!nodes.has(edge.target)) {
             unresolved.push({
               importerPath: file.path,

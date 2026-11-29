@@ -11,7 +11,13 @@ import { analyzeImports } from "../services/import-analysis.service.js";
 import { resolveDependencies } from "../services/dependency-resolution.service.js";
 import { generateDependencyGraph } from "../services/dependency-graph.service.js";
 
-import { analyzeRepositoryCodeIntelligence,} from "../services/repository-code-intelligence.service.js";
+import {
+  analyzeCircularDependencies,
+} from "../services/architecture-intelligence.service.js";
+
+import {
+  analyzeRepositoryCodeIntelligence,
+} from "../services/repository-code-intelligence.service.js";
 
 const router = Router();
 
@@ -390,7 +396,8 @@ router.post("/:repositoryId/dependencies", async (req, res) => {
 /**
  * POST /api/analysis/:repositoryId/graph
  *
- * Generates a dependency graph for the entire repository.
+ * Generates a dependency graph and analyzes
+ * circular dependencies across the repository.
  */
 router.post("/:repositoryId/graph", async (req, res) => {
   try {
@@ -423,16 +430,23 @@ router.post("/:repositoryId/graph", async (req, res) => {
       repositoryId
     );
 
-    // Generate the dependency graph.
+    // Generate the dependency graph once.
     const graph = await generateDependencyGraph(
       repositoryId,
       repositoryRoot
     );
 
+    // Analyze circular dependencies using existing graph edges.
+    const circularDependencies =
+      analyzeCircularDependencies(graph.edges);
+
     return res.json({
       success: true,
       repository: repository.fullName,
       graph,
+      architecture: {
+        circularDependencies,
+      },
     });
   } catch (error) {
     console.error("Dependency graph generation error:", error);
