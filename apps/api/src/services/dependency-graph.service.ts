@@ -35,12 +35,28 @@ export interface ExternalGraphImport {
   reason: string | null;
 }
 
+export interface AssetGraphImport {
+  importerPath: string;
+  source: string;
+  resolvedPath: string | null;
+  reason: string | null;
+}
+
+export interface GeneratedGraphImport {
+  importerPath: string;
+  source: string;
+  resolvedPath: string | null;
+  reason: string | null;
+}
+
 export interface DependencyGraphStatistics {
   totalFiles: number;
   totalEdges: number;
   unresolvedImports: number;
   externalImports: number;
   analysisErrors: number;
+  assetImports: number;
+  generatedImports: number;
   mostImportedFiles: Array<{
     path: string;
     count: number;
@@ -54,6 +70,8 @@ export interface DependencyGraphStatistics {
 export interface DependencyGraphResult {
   repositoryId: string;
   nodes: DependencyGraphNode[];
+  assetDependencies: AssetGraphImport[];
+  generatedDependencies: GeneratedGraphImport[];
   edges: DependencyGraphEdge[];
   unresolved: UnresolvedGraphImport[];
   externalDependencies: ExternalGraphImport[];
@@ -343,6 +361,8 @@ export async function generateDependencyGraph(
   const edges: DependencyGraphEdge[] = [];
   const unresolved: UnresolvedGraphImport[] = [];
   const externalDependencies: ExternalGraphImport[] = [];
+  const assetDependencies: AssetGraphImport[] = [];
+  const generatedDependencies: GeneratedGraphImport[] = [];
 
   let analysisErrors = 0;
   let nextFileIndex = 0;
@@ -382,6 +402,39 @@ export async function generateDependencyGraph(
         let edgeNumber = 0;
 
         for (const dependency of dependencyAnalysis.dependencies) {
+          const normalizedSource = dependency.source.replace(/\\/g, "/");
+const normalizedResolvedPath =
+  dependency.resolvedPath?.replace(/\\/g, "/") ?? null;
+
+const isGeneratedImport =
+  /(^|\/)generated(\/|$)/i.test(normalizedSource) ||
+  /(^|\/)generated(\/|$)/i.test(normalizedResolvedPath ?? "");
+
+if (isGeneratedImport) {
+  generatedDependencies.push({
+    importerPath: file.path,
+    source: dependency.source,
+    resolvedPath: dependency.resolvedPath,
+    reason: "generated-code",
+  });
+
+  continue;
+}
+
+const isAssetImport =
+  /\.(css|scss|sass|less|styl|svg|png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|eot)$/i
+    .test(normalizedSource);
+
+if (isAssetImport) {
+  assetDependencies.push({
+    importerPath: file.path,
+    source: dependency.source,
+    resolvedPath: dependency.resolvedPath,
+    reason: "static-asset",
+  });
+
+  continue;
+}
           if (dependency.type === "external") {
             externalDependencies.push({
               importerPath: file.path,
@@ -505,17 +558,33 @@ export async function generateDependencyGraph(
       a.importerPath.localeCompare(b.importerPath)
   );
 
+  assetDependencies.sort(
+  (a, b) =>
+    a.importerPath.localeCompare(b.importerPath) ||
+    a.source.localeCompare(b.source)
+);
+
+generatedDependencies.sort(
+  (a, b) =>
+    a.importerPath.localeCompare(b.importerPath) ||
+    a.source.localeCompare(b.source)
+);
+
   return {
     repositoryId,
     nodes: sortedNodes,
     edges,
     unresolved,
+    assetDependencies,
+    generatedDependencies,
     externalDependencies,
     statistics: {
       totalFiles: sortedNodes.length,
       totalEdges: edges.length,
       unresolvedImports: unresolved.length,
       externalImports: externalDependencies.length,
+      assetImports: assetDependencies.length,
+      generatedImports: generatedDependencies.length,
       analysisErrors,
       mostImportedFiles,
       filesWithMostImports,

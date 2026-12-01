@@ -1067,3 +1067,67 @@ a {
     width: 100%;
   }
 }
+
+
+/* ==========================================
+   CODEMIND ARCHITECTURE — CENTERED LAYOUT
+========================================== */
+
+.architecture-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 38px 40px 55px;
+  box-sizing: border-box;
+}
+
+.architecture-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.architecture-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  margin: 30px auto;
+}
+
+.architecture-stat-card {
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border);
+  border-radius: 12px;
+  padding: 23px;
+  min-width: 0;
+  box-shadow: 0 1px 2px rgba(17, 19, 24, 0.025);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.architecture-stat-card:hover {
+  border-color: #C7D2FE;
+  box-shadow: 0 4px 12px rgba(17, 19, 24, 0.05);
+}
+
+@media (max-width: 1000px) {
+  .architecture-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .architecture-page {
+    padding: 28px 18px 40px;
+  }
+
+  .architecture-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -182,3 +182,1017 @@
     border-right-color: var(--border);
   }
 }
+
+
+/* ========================================
+   CODEMIND - CENTERED CODE EXPLORER
+======================================== */
+
+.code-explorer {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+/* Center the page heading */
+
+.explorer-header {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.explorer-header h1 {
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  margin: 12px 0;
+  color: var(--cm-text);
+}
+
+.explorer-header p:last-child {
+  color: var(--cm-muted);
+  font-size: 14px;
+}
+
+/* Main explorer layout */
+
+.explorer-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* File explorer sidebar */
+
+.explorer-sidebar {
+  padding: 22px;
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border);
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.explorer-sidebar h3 {
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin: 0 0 18px;
+}
+
+.explorer-sidebar select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--cm-border-strong);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--cm-text);
+  font-size: 13px;
+  outline: none;
+}
+
+.explorer-sidebar select:focus {
+  border-color: var(--cm-blue);
+  box-shadow: 0 0 0 3px rgba(66, 107, 255, 0.12);
+}
+
+/* Code editor area */
+
+.code-editor {
+  min-width: 0;
+  min-height: 500px;
+  overflow: hidden;
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border);
+  border-radius: 12px;
+}
+
+/* Center welcome screen */
+
+.editor-welcome {
+  min-height: 500px;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.editor-welcome svg {
+  color: var(--cm-blue);
+  margin-bottom: 18px;
+}
+
+.editor-welcome h2 {
+  font-size: 23px;
+  margin: 0 0 10px;
+}
+
+.editor-welcome p {
+  color: var(--cm-muted);
+  font-size: 14px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .code-explorer {
+    padding: 30px 20px;
+  }
+
+  .explorer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .code-editor {
+    min-height: 400px;
+  }
+
+  .editor-welcome {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .code-explorer {
+    padding: 24px 14px;
+  }
+
+  .explorer-header h1 {
+    font-size: 26px;
+  }
+}
+
+
+/* =========================================
+   CODEMIND ARCHITECTURE INTELLIGENCE
+========================================= */
+
+.architecture-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 38px 40px 55px;
+  color: var(--cm-text);
+}
+
+.architecture-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.architecture-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cm-blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.architecture-heading h1 {
+  margin: 9px 0 7px;
+  font-size: 29px;
+  letter-spacing: -1px;
+}
+
+.architecture-heading p {
+  max-width: 570px;
+  margin: 0;
+  color: var(--cm-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.architecture-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.architecture-controls select {
+  min-width: 210px;
+  max-width: 270px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--cm-border-strong);
+  border-radius: 8px;
+  background: white;
+  color: var(--cm-text);
+  font-size: 12px;
+  outline: none;
+}
+
+.architecture-controls select:focus {
+  border-color: var(--cm-blue);
+  box-shadow: 0 0 0 3px rgba(66, 107, 255, 0.1);
+}
+
+.architecture-analyze-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid var(--cm-blue);
+  border-radius: 8px;
+  background: var(--cm-blue);
+  color: white;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.architecture-analyze-button:hover:not(:disabled) {
+  background: var(--cm-blue-hover);
+  transform: translateY(-1px);
+}
+
+.architecture-analyze-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.architecture-spin {
+  animation: architecture-spin 1s linear infinite;
+}
+
+@keyframes architecture-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.architecture-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 13px 15px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fff7f7;
+  color: #b91c1c;
+  font-size: 12px;
+}
+
+.architecture-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  margin-top: 25px;
+  padding: 35px 20px;
+  border: 1px dashed var(--cm-border-strong);
+  border-radius: 13px;
+  background: #fff;
+  text-align: center;
+  color: var(--cm-muted);
+}
+
+.architecture-placeholder-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  background: var(--cm-blue-soft);
+  color: var(--cm-blue);
+}
+
+.architecture-placeholder h2 {
+  margin: 10px 0 6px;
+  color: var(--cm-text);
+  font-size: 18px;
+}
+
+.architecture-placeholder p {
+  max-width: 440px;
+  margin: 0 0 18px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.architecture-repository-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 27px 0 18px;
+  padding: 15px 18px;
+  border: 1px solid var(--cm-border);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.architecture-repo-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.architecture-repo-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--cm-blue-soft);
+  color: var(--cm-blue);
+}
+
+.architecture-repo-identity strong,
+.architecture-repo-identity span {
+  display: block;
+}
+
+.architecture-repo-identity strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.architecture-repo-identity span {
+  margin-top: 4px;
+  color: var(--cm-muted);
+  font-size: 11px;
+}
+
+.architecture-scan-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cm-success);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.architecture-scan-status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 4px #dcfce7;
+}
+
+.architecture-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.architecture-stat-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid var(--cm-border);
+  border-radius: 11px;
+  background: white;
+  box-shadow: 0 1px 2px rgba(17, 19, 24, 0.025);
+}
+
+.architecture-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--cm-muted);
+  font-size: 11px;
+}
+
+.architecture-stat-top svg {
+  color: var(--cm-blue);
+}
+
+.architecture-stat-card > strong {
+  display: block;
+  margin: 13px 0 5px;
+  font-size: 27px;
+  letter-spacing: -0.8px;
+}
+
+.architecture-stat-card > small {
+  color: var(--cm-subtle);
+  font-size: 10px;
+}
+
+.architecture-health-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 17px 0 25px;
+  padding: 15px 17px;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  background: #f0fdf4;
+}
+
+.architecture-health-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.architecture-health-row > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.architecture-health-row strong,
+.architecture-health-row span {
+  display: block;
+}
+
+.architecture-health-row strong {
+  color: #166534;
+  font-size: 12px;
+}
+
+.architecture-health-row span {
+  margin-top: 3px;
+  color: #4b7b5b;
+  font-size: 10px;
+}
+
+.architecture-health-badge {
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.architecture-workspace {
+  overflow: hidden;
+  border: 1px solid var(--cm-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.architecture-workspace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 22px 22px 17px;
+}
+
+.architecture-workspace-header h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.architecture-workspace-header p {
+  margin: 5px 0 0;
+  color: var(--cm-muted);
+  font-size: 11px;
+}
+
+.architecture-view-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cm-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.architecture-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--cm-border);
+}
+
+.architecture-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 13px 11px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--cm-muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.architecture-tabs button.active {
+  border-bottom-color: var(--cm-blue);
+  color: var(--cm-blue);
+  font-weight: 700;
+}
+
+.architecture-tabs button span {
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: #f0f2f6;
+  color: #596273;
+  font-size: 9px;
+}
+
+.architecture-graph-section {
+  padding: 17px;
+}
+
+.architecture-graph-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+  color: var(--cm-muted);
+  font-size: 10px;
+}
+
+.architecture-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(340px, 100%);
+  padding: 9px 11px;
+  border: 1px solid var(--cm-border);
+  border-radius: 7px;
+  color: var(--cm-muted);
+}
+
+.architecture-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  color: var(--cm-text);
+  font-size: 11px;
+}
+
+.architecture-graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 9px 3px 13px;
+  color: var(--cm-muted);
+  font-size: 10px;
+}
+
+.architecture-graph-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.architecture-graph-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.legend-file {
+  background: #f1f4f9;
+  border: 1px solid #d8dee8;
+}
+
+.legend-edge {
+  height: 2px !important;
+  border-radius: 0 !important;
+  background: #9ba5b5;
+}
+
+.legend-selected {
+  background: #dce5ff;
+  border: 1px solid #426bff;
+}
+
+.architecture-graph-canvas {
+  overflow: auto;
+  max-height: 650px;
+  border: 1px solid #edf0f5;
+  border-radius: 9px;
+  background-color: #fbfcfe;
+  background-image: radial-gradient(#dce2ec 0.8px, transparent 0.8px);
+  background-size: 19px 19px;
+}
+
+.architecture-graph-canvas svg {
+  display: block;
+  width: 100%;
+  min-width: 780px;
+  height: auto;
+}
+
+.architecture-graph-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.architecture-graph-node:hover rect:first-of-type {
+  stroke: var(--cm-blue);
+  stroke-width: 2;
+}
+
+.architecture-selected-node {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 13px;
+  padding: 13px 15px;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  background: #f5f7ff;
+}
+
+.architecture-selected-node > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.architecture-selected-node span,
+.architecture-selected-node strong,
+.architecture-selected-node small {
+  display: block;
+}
+
+.architecture-selected-node > div:first-child > span {
+  color: var(--cm-blue);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.architecture-selected-node strong {
+  margin: 4px 0;
+  font-size: 12px;
+}
+
+.architecture-selected-node small {
+  color: var(--cm-muted);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.architecture-selected-metrics {
+  display: flex;
+  gap: 12px;
+}
+
+.architecture-selected-metrics span {
+  color: var(--cm-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.architecture-selected-node > button {
+  border: none;
+  background: transparent;
+  color: var(--cm-muted);
+  cursor: pointer;
+}
+
+.architecture-detail-panel {
+  min-height: 230px;
+  padding: 22px;
+}
+
+.architecture-detail-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.architecture-detail-heading > svg {
+  margin-top: 2px;
+  color: var(--cm-blue);
+}
+
+.architecture-detail-heading h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.architecture-detail-heading p {
+  margin: 5px 0 0;
+  color: var(--cm-muted);
+  font-size: 11px;
+}
+
+.architecture-record-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.architecture-record {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid #edf0f4;
+}
+
+.architecture-record-icon {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #f1f4f9;
+  color: var(--cm-blue);
+}
+
+.architecture-record-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.architecture-record-main strong,
+.architecture-record-main span,
+.architecture-record-main small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.architecture-record-main strong {
+  font-size: 11px;
+}
+
+.architecture-record-main span {
+  margin-top: 4px;
+  color: var(--cm-muted);
+  font-size: 10px;
+}
+
+.architecture-record-main small {
+  margin-top: 4px;
+  color: var(--cm-subtle);
+  font-size: 10px;
+}
+
+.architecture-reason {
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: #f1f4f9;
+  color: var(--cm-muted);
+  font-size: 9px;
+}
+
+.architecture-empty-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 150px;
+  color: var(--cm-success);
+  text-align: center;
+}
+
+.architecture-empty-list p {
+  margin: 0;
+  color: var(--cm-muted);
+  font-size: 11px;
+}
+
+.architecture-cycle-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.architecture-cycle-card {
+  padding: 15px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fffafa;
+}
+
+.architecture-cycle-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.architecture-cycle-heading strong {
+  color: #991b1b;
+  font-size: 11px;
+}
+
+.architecture-cycle-heading span {
+  color: #b91c1c;
+  font-size: 10px;
+}
+
+.architecture-cycle-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid #fee2e2;
+  color: #5f2930;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.architecture-cycle-file svg {
+  flex-shrink: 0;
+  color: #dc2626;
+}
+
+.architecture-subsection-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 25px 0 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--cm-border);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.architecture-insights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.architecture-insight-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid var(--cm-border);
+  border-radius: 10px;
+  background: white;
+}
+
+.architecture-insight-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.architecture-insight-heading svg {
+  color: var(--cm-blue);
+}
+
+.architecture-insight-heading h3 {
+  margin: 0;
+  font-size: 12px;
+}
+
+.architecture-ranking {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #edf0f4;
+  font-size: 10px;
+}
+
+.architecture-ranking span {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--cm-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.architecture-ranking strong {
+  color: var(--cm-text);
+}
+
+.architecture-muted {
+  color: var(--cm-muted);
+  font-size: 11px;
+}
+
+.architecture-footer-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--cm-muted);
+  font-size: 10px;
+}
+
+.architecture-footer-note svg {
+  color: var(--cm-success);
+}
+
+@media (max-width: 1050px) {
+  .architecture-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .architecture-controls {
+    width: 100%;
+  }
+
+  .architecture-controls select {
+    flex: 1;
+    max-width: none;
+  }
+
+  .architecture-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .architecture-page {
+    padding: 28px 18px 40px;
+  }
+
+  .architecture-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .architecture-controls select {
+    width: 100%;
+    height: 42px;
+  }
+
+  .architecture-controls button {
+    width: 100%;
+  }
+
+  .architecture-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .architecture-stat-card {
+    padding: 14px;
+  }
+
+  .architecture-stat-card > strong {
+    font-size: 23px;
+  }
+
+  .architecture-health-row {
+    align-items: flex-start;
+  }
+
+  .architecture-health-badge {
+    display: none;
+  }
+
+  .architecture-workspace-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .architecture-insights-grid,
+  .architecture-cycle-list {
+    grid-template-columns: 1fr;
+  }
+
+  .architecture-selected-node {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .architecture-selected-metrics {
+    flex-wrap: wrap;
+  }
+
+  .architecture-repository-strip {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .architecture-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .architecture-tabs {
+    padding: 0 10px;
+  }
+}

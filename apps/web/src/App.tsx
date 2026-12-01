@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter,
   Routes,
@@ -19,6 +18,7 @@ import {
 
 import Repositories from "./pages/Repositories";
 import CodeExplorer from "./pages/CodeExplorer";
+import Architecture from "./pages/Architecture";
 
 function Dashboard() {
   return (
@@ -163,7 +163,7 @@ function AppLayout() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/repositories" element={<Repositories />} />
           <Route path="/explorer" element={<CodeExplorer />} />
-          <Route path="/architecture" element={<h1 className="dashboard-content">Architecture — Coming soon</h1>} />
+          <Route path="/architecture" element={<Architecture />} />
           <Route path="/assistant" element={<h1 className="dashboard-content">AI Assistant — Coming soon</h1>} />
           <Route path="/settings" element={<h1 className="dashboard-content">Settings — Coming soon</h1>} />
           <Route path="*" element={<h1 className="dashboard-content">Page not found</h1>} />
