@@ -46,3 +46,13 @@ export { Prisma }
  * 
  */
 export type Repository = Prisma.RepositoryModel
+/**
+ * Model Conversation
+ * 
+ */
+export type Conversation = Prisma.ConversationModel
+/**
+ * Model Message
+ * 
+ */
+export type Message = Prisma.MessageModel

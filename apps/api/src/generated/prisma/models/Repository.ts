@@ -288,6 +288,7 @@ export type RepositoryWhereInput = {
   isPrivate?: Prisma.BoolFilter<"Repository"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Repository"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Repository"> | Date | string
+  conversations?: Prisma.ConversationListRelationFilter
 }
 
 export type RepositoryOrderByWithRelationInput = {
@@ -304,6 +305,7 @@ export type RepositoryOrderByWithRelationInput = {
   isPrivate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  conversations?: Prisma.ConversationOrderByRelationAggregateInput
 }
 
 export type RepositoryWhereUniqueInput = Prisma.AtLeast<{
@@ -323,6 +325,7 @@ export type RepositoryWhereUniqueInput = Prisma.AtLeast<{
   isPrivate?: Prisma.BoolFilter<"Repository"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Repository"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Repository"> | Date | string
+  conversations?: Prisma.ConversationListRelationFilter
 }, "id" | "githubId" | "url">
 
 export type RepositoryOrderByWithAggregationInput = {
@@ -379,6 +382,7 @@ export type RepositoryCreateInput = {
   isPrivate?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  conversations?: Prisma.ConversationCreateNestedManyWithoutRepositoryInput
 }
 
 export type RepositoryUncheckedCreateInput = {
@@ -395,6 +399,7 @@ export type RepositoryUncheckedCreateInput = {
   isPrivate?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutRepositoryInput
 }
 
 export type RepositoryUpdateInput = {
@@ -411,6 +416,7 @@ export type RepositoryUpdateInput = {
   isPrivate?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  conversations?: Prisma.ConversationUpdateManyWithoutRepositoryNestedInput
 }
 
 export type RepositoryUncheckedUpdateInput = {
@@ -427,6 +433,7 @@ export type RepositoryUncheckedUpdateInput = {
   isPrivate?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutRepositoryNestedInput
 }
 
 export type RepositoryCreateManyInput = {
@@ -537,6 +544,11 @@ export type RepositorySumOrderByAggregateInput = {
   forks?: Prisma.SortOrder
 }
 
+export type RepositoryNullableScalarRelationFilter = {
+  is?: Prisma.RepositoryWhereInput | null
+  isNot?: Prisma.RepositoryWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -569,6 +581,131 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type RepositoryCreateNestedOneWithoutConversationsInput = {
+  create?: Prisma.XOR<Prisma.RepositoryCreateWithoutConversationsInput, Prisma.RepositoryUncheckedCreateWithoutConversationsInput>
+  connectOrCreate?: Prisma.RepositoryCreateOrConnectWithoutConversationsInput
+  connect?: Prisma.RepositoryWhereUniqueInput
+}
+
+export type RepositoryUpdateOneWithoutConversationsNestedInput = {
+  create?: Prisma.XOR<Prisma.RepositoryCreateWithoutConversationsInput, Prisma.RepositoryUncheckedCreateWithoutConversationsInput>
+  connectOrCreate?: Prisma.RepositoryCreateOrConnectWithoutConversationsInput
+  upsert?: Prisma.RepositoryUpsertWithoutConversationsInput
+  disconnect?: Prisma.RepositoryWhereInput | boolean
+  delete?: Prisma.RepositoryWhereInput | boolean
+  connect?: Prisma.RepositoryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RepositoryUpdateToOneWithWhereWithoutConversationsInput, Prisma.RepositoryUpdateWithoutConversationsInput>, Prisma.RepositoryUncheckedUpdateWithoutConversationsInput>
+}
+
+export type RepositoryCreateWithoutConversationsInput = {
+  id?: string
+  githubId: bigint | number
+  name: string
+  fullName: string
+  description?: string | null
+  url: string
+  language?: string | null
+  stars?: number
+  forks?: number
+  defaultBranch: string
+  isPrivate?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type RepositoryUncheckedCreateWithoutConversationsInput = {
+  id?: string
+  githubId: bigint | number
+  name: string
+  fullName: string
+  description?: string | null
+  url: string
+  language?: string | null
+  stars?: number
+  forks?: number
+  defaultBranch: string
+  isPrivate?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type RepositoryCreateOrConnectWithoutConversationsInput = {
+  where: Prisma.RepositoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.RepositoryCreateWithoutConversationsInput, Prisma.RepositoryUncheckedCreateWithoutConversationsInput>
+}
+
+export type RepositoryUpsertWithoutConversationsInput = {
+  update: Prisma.XOR<Prisma.RepositoryUpdateWithoutConversationsInput, Prisma.RepositoryUncheckedUpdateWithoutConversationsInput>
+  create: Prisma.XOR<Prisma.RepositoryCreateWithoutConversationsInput, Prisma.RepositoryUncheckedCreateWithoutConversationsInput>
+  where?: Prisma.RepositoryWhereInput
+}
+
+export type RepositoryUpdateToOneWithWhereWithoutConversationsInput = {
+  where?: Prisma.RepositoryWhereInput
+  data: Prisma.XOR<Prisma.RepositoryUpdateWithoutConversationsInput, Prisma.RepositoryUncheckedUpdateWithoutConversationsInput>
+}
+
+export type RepositoryUpdateWithoutConversationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  githubId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stars?: Prisma.IntFieldUpdateOperationsInput | number
+  forks?: Prisma.IntFieldUpdateOperationsInput | number
+  defaultBranch?: Prisma.StringFieldUpdateOperationsInput | string
+  isPrivate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type RepositoryUncheckedUpdateWithoutConversationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  githubId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stars?: Prisma.IntFieldUpdateOperationsInput | number
+  forks?: Prisma.IntFieldUpdateOperationsInput | number
+  defaultBranch?: Prisma.StringFieldUpdateOperationsInput | string
+  isPrivate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type RepositoryCountOutputType
+ */
+
+export type RepositoryCountOutputType = {
+  conversations: number
+}
+
+export type RepositoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  conversations?: boolean | RepositoryCountOutputTypeCountConversationsArgs
+}
+
+/**
+ * RepositoryCountOutputType without action
+ */
+export type RepositoryCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RepositoryCountOutputType
+   */
+  select?: Prisma.RepositoryCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * RepositoryCountOutputType without action
+ */
+export type RepositoryCountOutputTypeCountConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConversationWhereInput
+}
 
 
 export type RepositorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -585,6 +722,8 @@ export type RepositorySelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   isPrivate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  conversations?: boolean | Prisma.Repository$conversationsArgs<ExtArgs>
+  _count?: boolean | Prisma.RepositoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["repository"]>
 
 export type RepositorySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -636,10 +775,18 @@ export type RepositorySelectScalar = {
 }
 
 export type RepositoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "githubId" | "name" | "fullName" | "description" | "url" | "language" | "stars" | "forks" | "defaultBranch" | "isPrivate" | "createdAt" | "updatedAt", ExtArgs["result"]["repository"]>
+export type RepositoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  conversations?: boolean | Prisma.Repository$conversationsArgs<ExtArgs>
+  _count?: boolean | Prisma.RepositoryCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type RepositoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type RepositoryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $RepositoryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Repository"
-  objects: {}
+  objects: {
+    conversations: Prisma.$ConversationPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     githubId: bigint
@@ -1048,6 +1195,7 @@ readonly fields: RepositoryFieldRefs;
  */
 export interface Prisma__RepositoryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  conversations<T extends Prisma.Repository$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Repository$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1107,6 +1255,10 @@ export type RepositoryFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.RepositoryOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepositoryInclude<ExtArgs> | null
+  /**
    * Filter, which Repository to fetch.
    */
   where: Prisma.RepositoryWhereUniqueInput
@@ -1125,6 +1277,10 @@ export type RepositoryFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.RepositoryOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepositoryInclude<ExtArgs> | null
+  /**
    * Filter, which Repository to fetch.
    */
   where: Prisma.RepositoryWhereUniqueInput
@@ -1142,6 +1298,10 @@ export type RepositoryFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the Repository
    */
   omit?: Prisma.RepositoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepositoryInclude<ExtArgs> | null
   /**
    * Filter, which Repository to fetch.
    */
@@ -1191,6 +1351,10 @@ export type RepositoryFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.RepositoryOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepositoryInclude<ExtArgs> | null
+  /**
    * Filter, which Repository to fetch.
    */
   where?: Prisma.RepositoryWhereInput
@@ -1238,6 +1402,10 @@ export type RepositoryFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the Repository
    */
   omit?: Prisma.RepositoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepositoryInclude<ExtArgs> | null
   /**
    * Filter, which Repositories to fetch.
    */
@@ -1287,6 +1455,10 @@ export type RepositoryCreateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.RepositoryOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepositoryInclude<ExtArgs> | null
+  /**
    * The data needed to create a Repository.
    */
   data: Prisma.XOR<Prisma.RepositoryCreateInput, Prisma.RepositoryUncheckedCreateInput>
@@ -1334,6 +1506,10 @@ export type RepositoryUpdateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Repository
    */
   omit?: Prisma.RepositoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepositoryInclude<ExtArgs> | null
   /**
    * The data needed to update a Repository.
    */
@@ -1401,6 +1577,10 @@ export type RepositoryUpsertArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.RepositoryOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepositoryInclude<ExtArgs> | null
+  /**
    * The filter to search for the Repository to update in case it exists.
    */
   where: Prisma.RepositoryWhereUniqueInput
@@ -1427,6 +1607,10 @@ export type RepositoryDeleteArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.RepositoryOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepositoryInclude<ExtArgs> | null
+  /**
    * Filter which Repository to delete.
    */
   where: Prisma.RepositoryWhereUniqueInput
@@ -1447,6 +1631,30 @@ export type RepositoryDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * Repository.conversations
+ */
+export type Repository$conversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Conversation
+   */
+  select?: Prisma.ConversationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Conversation
+   */
+  omit?: Prisma.ConversationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConversationInclude<ExtArgs> | null
+  where?: Prisma.ConversationWhereInput
+  orderBy?: Prisma.ConversationOrderByWithRelationInput | Prisma.ConversationOrderByWithRelationInput[]
+  cursor?: Prisma.ConversationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConversationScalarFieldEnum | Prisma.ConversationScalarFieldEnum[]
+}
+
+/**
  * Repository without action
  */
 export type RepositoryDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1458,4 +1666,8 @@ export type RepositoryDefaultArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the Repository
    */
   omit?: Prisma.RepositoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepositoryInclude<ExtArgs> | null
 }

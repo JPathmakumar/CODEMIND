@@ -19,6 +19,7 @@ import {
 import Repositories from "./pages/Repositories";
 import CodeExplorer from "./pages/CodeExplorer";
 import Architecture from "./pages/Architecture";
+import Nexus from "./pages/Nexus";
 
 function Dashboard() {
   return (
@@ -113,7 +114,7 @@ function AppLayout() {
             `nav-item ${isActive ? "active" : ""}`
           }>
             <MessageSquare size={18} />
-            AI Assistant
+            NEXUS
           </NavLink>
 
           <p className="nav-label settings-label">PREFERENCES</p>
@@ -164,7 +165,7 @@ function AppLayout() {
           <Route path="/repositories" element={<Repositories />} />
           <Route path="/explorer" element={<CodeExplorer />} />
           <Route path="/architecture" element={<Architecture />} />
-          <Route path="/assistant" element={<h1 className="dashboard-content">AI Assistant — Coming soon</h1>} />
+          <Route path="/assistant" element={<Nexus />} />
           <Route path="/settings" element={<h1 className="dashboard-content">Settings — Coming soon</h1>} />
           <Route path="*" element={<h1 className="dashboard-content">Page not found</h1>} />
         </Routes>

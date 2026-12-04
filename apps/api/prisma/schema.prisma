@@ -23,4 +23,40 @@ model Repository {
 
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
+
+  conversations Conversation[]
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+}
+
+model Conversation {
+  id           String       @id @default(uuid())
+  title        String       @default("New chat")
+  repositoryId String?
+  repository   Repository?  @relation(fields: [repositoryId], references: [id], onDelete: SetNull)
+  messages     Message[]
+  isProcessing Boolean      @default(false)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([updatedAt])
+}
+
+model Message {
+  id              String       @id @default(uuid())
+  conversationId  String
+  conversation    Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role            MessageRole
+  content         String       @db.Text
+  evidence         Json?
+  clientMessageId String?      @unique
+  replyToId       String?      @unique
+  replyTo         Message?     @relation("MessageReplies", fields: [replyToId], references: [id], onDelete: Cascade)
+  response        Message?     @relation("MessageReplies")
+  createdAt       DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
 }
