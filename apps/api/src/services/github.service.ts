@@ -1,13 +1,13 @@
 
 import { Octokit } from "octokit";
 
-const octokit = new Octokit();
-
 export async function getRepositoryInfo(
   owner: string,
-  repository: string
+  repository: string,
+  token?: string,
 ) {
   try {
+    const octokit = new Octokit(token ? { auth: token } : {});
     const { data } = await octokit.rest.repos.get({
       owner,
       repo: repository,

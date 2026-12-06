@@ -52,9 +52,11 @@ async function askOllama(
 
   let response: Response;
   try {
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (process.env.OLLAMA_API_KEY) headers.Authorization = `Bearer ${process.env.OLLAMA_API_KEY}`;
     response = await fetch(`${baseUrl}/api/chat`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({ model, messages, stream: false }),
       signal: AbortSignal.timeout(600000),
     });

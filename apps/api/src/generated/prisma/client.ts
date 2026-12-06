@@ -24,23 +24,43 @@ export * as $Enums from './enums.js'
 export * from "./enums.js"
 /**
  * ## Prisma Client
- * 
+ *
  * Type-safe database client for TypeScript
  * @example
  * ```
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Repositories
- * const repositories = await prisma.repository.findMany()
+ * // Fetch zero or more Users
+ * const users = await prisma.user.findMany()
  * ```
- * 
+ *
  * Read more in our [docs](https://pris.ly/d/client).
  */
 export const PrismaClient = $Class.getPrismaClientClass()
 export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts extends Prisma.PrismaClientOptions["omit"] = Prisma.PrismaClientOptions["omit"], ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = $Class.PrismaClient<LogOpts, OmitOpts, ExtArgs>
 export { Prisma }
 
+/**
+ * Model User
+ *
+ */
+export type User = Prisma.UserModel
+/**
+ * Model GitHubConnection
+ *
+ */
+export type GitHubConnection = Prisma.GitHubConnectionModel
+/**
+ * Model Session
+ *
+ */
+export type Session = Prisma.SessionModel
+/**
+ * Model EmailToken
+ *
+ */
+export type EmailToken = Prisma.EmailTokenModel
 /**
  * Model Repository
  * 

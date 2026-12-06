@@ -21,7 +21,7 @@ import {
   XCircle,
 } from "lucide-react";
 
-const API_URL = "http://localhost:4000/api";
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "");
 
 interface Repository {
   id: string;
@@ -133,7 +133,7 @@ function Architecture() {
   useEffect(() => {
     async function loadRepositories() {
       try {
-        const response = await fetch(`${API_URL}/repositories`);
+        const response = await fetch(`${API_URL}/repositories`, { credentials: "include" });
         const data = await response.json();
 
         if (!response.ok || !data.success) {
@@ -170,7 +170,7 @@ function Architecture() {
     try {
       const response = await fetch(
         `${API_URL}/analysis/${selectedRepository}/graph`,
-        { method: "POST" }
+        { method: "POST", credentials: "include" }
       );
 
       const data: GraphResponse = await response.json();

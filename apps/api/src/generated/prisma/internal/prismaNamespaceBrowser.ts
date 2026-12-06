@@ -51,6 +51,10 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  User: 'User',
+  GitHubConnection: 'GitHubConnection',
+  Session: 'Session',
+  EmailToken: 'EmailToken',
   Repository: 'Repository',
   Conversation: 'Conversation',
   Message: 'Message'
@@ -72,8 +76,59 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const UserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  emailVerifiedAt: 'emailVerifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const GitHubConnectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  githubUserId: 'githubUserId',
+  username: 'username',
+  accessTokenCiphertext: 'accessTokenCiphertext',
+  accessTokenIv: 'accessTokenIv',
+  accessTokenAuthTag: 'accessTokenAuthTag',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GitHubConnectionScalarFieldEnum = (typeof GitHubConnectionScalarFieldEnum)[keyof typeof GitHubConnectionScalarFieldEnum]
+
+
+export const SessionScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  userId: 'userId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const EmailTokenScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  purpose: 'purpose',
+  userId: 'userId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type EmailTokenScalarFieldEnum = (typeof EmailTokenScalarFieldEnum)[keyof typeof EmailTokenScalarFieldEnum]
+
+
 export const RepositoryScalarFieldEnum = {
   id: 'id',
+  ownerId: 'ownerId',
   githubId: 'githubId',
   name: 'name',
   fullName: 'fullName',
@@ -93,6 +148,7 @@ export type RepositoryScalarFieldEnum = (typeof RepositoryScalarFieldEnum)[keyof
 
 export const ConversationScalarFieldEnum = {
   id: 'id',
+  ownerId: 'ownerId',
   title: 'title',
   repositoryId: 'repositoryId',
   isProcessing: 'isProcessing',

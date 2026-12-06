@@ -10,7 +10,8 @@ export interface RepositoryArchive {
 export async function downloadRepositoryArchive(
   owner: string,
   repository: string,
-  branch: string
+  branch: string,
+  token?: string,
 ): Promise<RepositoryArchive> {
   if (
     !/^[a-zA-Z0-9-]+$/.test(owner) ||
@@ -24,8 +25,6 @@ export async function downloadRepositoryArchive(
   const apiUrl =
     `https://api.github.com/repos/${encodeURIComponent(owner)}` +
     `/${encodeURIComponent(repository)}/zipball/${encodeURIComponent(branch)}`;
-
-  const token = process.env.GITHUB_TOKEN;
 
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",

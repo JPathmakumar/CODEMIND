@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "");
 import {
   GitBranch,
   Upload,
@@ -44,6 +45,10 @@ interface SavedRepository {
   createdAt: string;
   updatedAt: string;
 }
+interface GitHubRepository {
+  id: string; name: string; fullName: string; description: string | null; url: string;
+  language: string | null; stars: number; forks: number; defaultBranch: string; isPrivate: boolean;
+}
 
 function Repositories() {
   const [repositoryUrl, setRepositoryUrl] = useState("");
@@ -61,11 +66,15 @@ function Repositories() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
   const [deleteSuccess, setDeleteSuccess] = useState("");
+  const [githubRepositories, setGithubRepositories] = useState<GitHubRepository[]>([]);
+  const [githubConnected, setGithubConnected] = useState(false);
+  const [githubError, setGithubError] = useState("");
+  const [importingGitHubId, setImportingGitHubId] = useState("");
 
   async function fetchRepositories() {
     try {
       const response = await fetch(
-        "http://localhost:4000/api/repositories"
+        `${API_URL}/repositories`, { credentials: "include" }
       );
 
       const data = await response.json();
@@ -89,7 +98,26 @@ function Repositories() {
 
   useEffect(() => {
     fetchRepositories();
+    fetch(`${API_URL}/repositories/github`, { credentials: "include" }).then(async (response) => {
+      const data = await response.json();
+      if (response.status === 409 && data.code === "GITHUB_NOT_CONNECTED") return;
+      if (!response.ok || !data.success) throw new Error(data.message || "Unable to retrieve GitHub repositories.");
+      setGithubConnected(true);
+      setGithubRepositories(data.repositories);
+    }).catch((reason: unknown) => setGithubError(reason instanceof Error ? reason.message : "Unable to retrieve GitHub repositories."));
   }, []);
+
+  async function importGitHubRepository(repository: GitHubRepository) {
+    setImportingGitHubId(repository.id); setError("");
+    try {
+      const response = await fetch(`${API_URL}/repositories/import`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: repository.url }) });
+      const data: RepositoryResponse = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.message || "Unable to import the repository.");
+      setConnectedRepository(data.repository ?? null);
+      setIsFetching(true); await fetchRepositories();
+    } catch (reason) { setError(reason instanceof Error ? reason.message : "Unable to import the repository."); }
+    finally { setImportingGitHubId(""); }
+  }
 
   async function handleConnect() {
     setError("");
@@ -105,9 +133,10 @@ function Repositories() {
 
     try {
       const response = await fetch(
-        "http://localhost:4000/api/repositories/import",
+        `${API_URL}/repositories/import`,
         {
           method: "POST",
+          credentials: "include",
           headers: {
             "Content-Type": "application/json",
           },
@@ -151,9 +180,10 @@ function Repositories() {
 
     try {
       const response = await fetch(
-        `http://localhost:4000/api/repositories/${repositoryToDelete.id}`,
+        `${API_URL}/repositories/${repositoryToDelete.id}`,
         {
           method: "DELETE",
+          credentials: "include",
         }
       );
 
@@ -334,6 +364,11 @@ function Repositories() {
           </div>
         </section>
       </div>
+
+      <section className="github-repository-picker">
+        <div className="github-repository-heading"><div><p className="eyebrow">AUTHENTICATED CONNECTION</p><h2>Your GitHub repositories</h2><p>Repositories are loaded with your GitHub access and saved only to your CODEMIND account.</p></div>{githubConnected && <a href="/settings">Manage connection</a>}</div>
+        {!githubConnected ? <p>{githubError || <>Connect GitHub in <a href="/settings">Settings</a> to list private and public repositories available to your account.</>}</p> : githubRepositories.length ? <div className="github-repository-list">{githubRepositories.map((repository) => <article className="github-repository-row" key={repository.id}><div><strong>{repository.fullName}</strong><small>{repository.isPrivate ? "Private" : "Public"}{repository.language ? ` · ${repository.language}` : ""}</small></div><button className="import-button" disabled={Boolean(importingGitHubId)} onClick={() => void importGitHubRepository(repository)}>{importingGitHubId === repository.id ? "Importing…" : "Import"}</button></article>)}</div> : <p>No accessible repositories were found in this GitHub account.</p>}
+      </section>
 
       {deleteSuccess && (
         <div className="repository-message success" role="status">

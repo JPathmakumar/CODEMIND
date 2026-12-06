@@ -8,13 +8,70 @@ datasource db {
   provider = "postgresql"
 }
 
+model User {
+  id                String              @id @default(uuid())
+  email             String              @unique
+  passwordHash      String?
+  emailVerifiedAt   DateTime?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  sessions          Session[]
+  emailTokens       EmailToken[]
+  repositories      Repository[]
+  conversations     Conversation[]
+  githubConnection  GitHubConnection?
+}
+
+model GitHubConnection {
+  id                    String   @id @default(uuid())
+  userId                String   @unique
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  githubUserId          BigInt   @unique
+  username              String
+  accessTokenCiphertext String   @db.Text
+  accessTokenIv         String
+  accessTokenAuthTag    String
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId, expiresAt])
+}
+
+enum EmailTokenPurpose {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+}
+
+model EmailToken {
+  id        String            @id @default(uuid())
+  tokenHash String            @unique
+  purpose   EmailTokenPurpose
+  userId    String
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime          @default(now())
+
+  @@index([userId, purpose, expiresAt])
+}
+
 model Repository {
   id            String   @id @default(uuid())
-  githubId      BigInt   @unique
+  ownerId       String?
+  owner         User?    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  githubId      BigInt
   name          String
   fullName      String
   description   String?
-  url           String   @unique
+  url           String
   language      String?
   stars         Int      @default(0)
   forks         Int      @default(0)
@@ -25,6 +82,10 @@ model Repository {
   updatedAt     DateTime @updatedAt
 
   conversations Conversation[]
+
+  @@unique([ownerId, githubId])
+  @@unique([ownerId, url])
+  @@index([ownerId, createdAt])
 }
 
 enum MessageRole {
@@ -34,6 +95,8 @@ enum MessageRole {
 
 model Conversation {
   id           String       @id @default(uuid())
+  ownerId      String?
+  owner        User?        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   title        String       @default("New chat")
   repositoryId String?
   repository   Repository?  @relation(fields: [repositoryId], references: [id], onDelete: SetNull)
@@ -43,6 +106,7 @@ model Conversation {
   updatedAt    DateTime     @updatedAt
 
   @@index([updatedAt])
+  @@index([ownerId, updatedAt])
 }
 
 model Message {

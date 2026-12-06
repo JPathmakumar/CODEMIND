@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import type { Prisma } from "../generated/prisma/client.js";
 
 import { prisma } from "../lib/prisma.js";
+import { ownerId } from "../auth.js";
 import { askNexus, NexusProviderError } from "../services/ai.service.js";
 import type { NexusHistoryMessage } from "../services/ai.service.js";
 import { retrieveRepositoryContext } from "../services/repository-context.service.js";
@@ -25,12 +26,12 @@ function getId(value: unknown) {
   return conversationIdSchema.safeParse(value);
 }
 
-async function loadRepositoryContext(repositoryId: string | null, message: string) {
+async function loadRepositoryContext(repositoryId: string | null, message: string, userId: string) {
   if (!repositoryId) {
     return { repository: null, retrieved: null };
   }
 
-  const repository = await prisma.repository.findUnique({ where: { id: repositoryId } });
+  const repository = await prisma.repository.findFirst({ where: { id: repositoryId, ownerId: userId } });
   if (!repository) return { repository: false as const, retrieved: null };
 
   const repositoryRoot = path.resolve(storageDirectory, repository.id);
@@ -43,9 +44,10 @@ async function loadRepositoryContext(repositoryId: string | null, message: strin
   return { repository, retrieved };
 }
 
-router.get("/conversations", async (_req, res) => {
+router.get("/conversations", async (req, res) => {
   try {
     const conversations = await prisma.conversation.findMany({
+      where: { ownerId: ownerId(req) },
       orderBy: [{ updatedAt: "desc" }, { id: "desc" }],
       include: {
         repository: { select: { id: true, fullName: true, name: true } },
@@ -72,10 +74,10 @@ router.post("/conversations", async (req, res) => {
   }
   try {
     if (body.data.repositoryId) {
-      const repository = await prisma.repository.findUnique({ where: { id: body.data.repositoryId }, select: { id: true } });
+      const repository = await prisma.repository.findFirst({ where: { id: body.data.repositoryId, ownerId: ownerId(req) }, select: { id: true } });
       if (!repository) return res.status(404).json({ success: false, message: "Repository not found." });
     }
-    const conversation = await prisma.conversation.create({ data: { repositoryId: body.data.repositoryId ?? null } });
+    const conversation = await prisma.conversation.create({ data: { ownerId: ownerId(req), repositoryId: body.data.repositoryId ?? null } });
     return res.status(201).json({ success: true, conversation });
   } catch (error) {
     console.error("Failed to create NEXUS conversation:", error);
@@ -87,8 +89,8 @@ router.get("/conversations/:id", async (req, res) => {
   const id = getId(req.params.id);
   if (!id.success) return res.status(400).json({ success: false, message: "Invalid conversation ID." });
   try {
-    const conversation = await prisma.conversation.findUnique({
-      where: { id: id.data },
+    const conversation = await prisma.conversation.findFirst({
+      where: { id: id.data, ownerId: ownerId(req) },
       include: {
         repository: { select: { id: true, fullName: true, name: true } },
         messages: { orderBy: [{ createdAt: "asc" }, { id: "asc" }] },
@@ -108,20 +110,20 @@ router.patch("/conversations/:id", async (req, res) => {
   if (!id.success || !body.success) return res.status(400).json({ success: false, message: "Invalid conversation or repository selection." });
   try {
     if (body.data.repositoryId) {
-      const repository = await prisma.repository.findUnique({ where: { id: body.data.repositoryId }, select: { id: true } });
+      const repository = await prisma.repository.findFirst({ where: { id: body.data.repositoryId, ownerId: ownerId(req) }, select: { id: true } });
       if (!repository) return res.status(404).json({ success: false, message: "Repository not found." });
     }
     const updated = await prisma.conversation.updateMany({
-      where: { id: id.data, isProcessing: false },
+      where: { id: id.data, ownerId: ownerId(req), isProcessing: false },
       data: { repositoryId: body.data.repositoryId, updatedAt: new Date() },
     });
     if (!updated.count) {
-      const exists = await prisma.conversation.findUnique({ where: { id: id.data }, select: { id: true } });
+      const exists = await prisma.conversation.findFirst({ where: { id: id.data, ownerId: ownerId(req) }, select: { id: true } });
       return exists
         ? res.status(409).json({ success: false, message: "Wait for the current NEXUS response before changing repositories." })
         : res.status(404).json({ success: false, message: "Conversation not found." });
     }
-    const conversation = await prisma.conversation.findUnique({ where: { id: id.data }, include: { repository: { select: { id: true, fullName: true, name: true } } } });
+    const conversation = await prisma.conversation.findFirst({ where: { id: id.data, ownerId: ownerId(req) }, include: { repository: { select: { id: true, fullName: true, name: true } } } });
     return res.json({ success: true, conversation });
   } catch (error) {
     console.error("Failed to update NEXUS conversation:", error);
@@ -140,21 +142,18 @@ router.post("/conversations/:id/messages", async (req, res) => {
   try {
     // Atomic database compare-and-set prevents simultaneous turns, including across API workers.
     const claim = await prisma.conversation.updateMany({
-      where: { id: id.data, isProcessing: false },
+      where: { id: id.data, ownerId: ownerId(req), isProcessing: false },
       data: { isProcessing: true },
     });
     if (!claim.count) {
-      const exists = await prisma.conversation.findUnique({ where: { id: id.data }, select: { id: true } });
+      const exists = await prisma.conversation.findFirst({ where: { id: id.data, ownerId: ownerId(req) }, select: { id: true } });
       return exists
         ? res.status(409).json({ success: false, message: "NEXUS is already responding in this conversation. Please wait." })
         : res.status(404).json({ success: false, message: "Conversation not found." });
     }
 
     try {
-      const duplicate = await prisma.message.findUnique({
-        where: { clientMessageId },
-        include: { response: true },
-      });
+      const duplicate = await prisma.message.findFirst({ where: { clientMessageId, conversation: { ownerId: ownerId(req) } }, include: { response: true } });
       if (duplicate) {
         if (duplicate.conversationId !== id.data) {
           return res.status(409).json({ success: false, message: "This message ID was already used in another conversation." });
@@ -165,7 +164,7 @@ router.post("/conversations/:id/messages", async (req, res) => {
         return res.status(409).json({ success: false, message: "This request is already recorded. Retry it using the same message ID." });
       }
 
-      const conversation = await prisma.conversation.findUnique({ where: { id: id.data } });
+      const conversation = await prisma.conversation.findFirst({ where: { id: id.data, ownerId: ownerId(req) } });
       if (!conversation) return res.status(404).json({ success: false, message: "Conversation not found." });
 
       const previous = await prisma.message.findMany({
@@ -178,7 +177,7 @@ router.post("/conversations/:id/messages", async (req, res) => {
         content: turn.content,
       }));
 
-      const contextResult = await loadRepositoryContext(conversation.repositoryId, message);
+      const contextResult = await loadRepositoryContext(conversation.repositoryId, message, ownerId(req));
       if (contextResult.repository === false) return res.status(404).json({ success: false, message: "Selected repository no longer exists." });
       if (contextResult.retrieved === false) return res.status(409).json({ success: false, message: "Repository source code is not downloaded. Download the repository before asking NEXUS about it." });
 
@@ -211,7 +210,7 @@ router.post("/conversations/:id/messages", async (req, res) => {
         context: contextResult.retrieved?.statistics ?? null,
       });
     } finally {
-      await prisma.conversation.updateMany({ where: { id: id.data }, data: { isProcessing: false } });
+      await prisma.conversation.updateMany({ where: { id: id.data, ownerId: ownerId(req) }, data: { isProcessing: false } });
     }
   } catch (error) {
     console.error("NEXUS conversation message failed:", error);
@@ -227,9 +226,9 @@ router.delete("/conversations/:id/messages", async (req, res) => {
   const id = getId(req.params.id);
   if (!id.success) return res.status(400).json({ success: false, message: "Invalid conversation ID." });
   try {
-    const claim = await prisma.conversation.updateMany({ where: { id: id.data, isProcessing: false }, data: { isProcessing: true } });
+    const claim = await prisma.conversation.updateMany({ where: { id: id.data, ownerId: ownerId(req), isProcessing: false }, data: { isProcessing: true } });
     if (!claim.count) {
-      const exists = await prisma.conversation.findUnique({ where: { id: id.data }, select: { id: true } });
+      const exists = await prisma.conversation.findFirst({ where: { id: id.data, ownerId: ownerId(req) }, select: { id: true } });
       return exists
         ? res.status(409).json({ success: false, message: "Wait for NEXUS to finish before clearing this conversation." })
         : res.status(404).json({ success: false, message: "Conversation not found." });
@@ -241,7 +240,7 @@ router.delete("/conversations/:id/messages", async (req, res) => {
       ]);
       return res.json({ success: true, message: "Conversation cleared." });
     } finally {
-      await prisma.conversation.updateMany({ where: { id: id.data }, data: { isProcessing: false } });
+      await prisma.conversation.updateMany({ where: { id: id.data, ownerId: ownerId(req) }, data: { isProcessing: false } });
     }
   } catch (error) {
     console.error("Failed to clear NEXUS conversation:", error);
@@ -254,7 +253,7 @@ router.post("/chat", async (req, res) => {
   const body = z.object({ message: z.string().trim().min(1).max(10000), repositoryId: z.string().uuid().optional() }).safeParse(req.body);
   if (!body.success) return res.status(400).json({ success: false, message: "Please provide a valid message and repository ID." });
   try {
-    const contextResult = await loadRepositoryContext(body.data.repositoryId ?? null, body.data.message);
+    const contextResult = await loadRepositoryContext(body.data.repositoryId ?? null, body.data.message, ownerId(req));
     if (contextResult.repository === false) return res.status(404).json({ success: false, message: "Repository not found." });
     if (contextResult.retrieved === false) return res.status(409).json({ success: false, message: "Repository source code is not downloaded. Please download the repository first." });
     const reply = await askNexus(body.data.message, contextResult.retrieved?.context);

@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { z } from "zod";
 
 import { prisma } from "../lib/prisma.js";
+import { ownerId } from "../auth.js";
 import { analyzeCode } from "../services/code-analysis.service.js";
 import { analyzeImports } from "../services/import-analysis.service.js";
 import { resolveDependencies } from "../services/dependency-resolution.service.js";
@@ -54,7 +55,8 @@ interface SourceFileResult {
  */
 async function readSourceFile(
   repositoryId: string,
-  requestedPath: string
+  requestedPath: string,
+  userId: string,
 ): Promise<SourceFileResult> {
   if (
     requestedPath.includes("\\") ||
@@ -70,8 +72,8 @@ async function readSourceFile(
     throw new Error("INVALID_FILE_PATH");
   }
 
-  const repository = await prisma.repository.findUnique({
-    where: { id: repositoryId },
+  const repository = await prisma.repository.findFirst({
+    where: { id: repositoryId, ownerId: userId },
   });
 
   if (!repository) {
@@ -253,7 +255,7 @@ router.post("/:repositoryId", async (req, res) => {
     const requestedPath = body.data.path;
 
     const { repositoryName, sourceCode } =
-      await readSourceFile(repositoryId, requestedPath);
+      await readSourceFile(repositoryId, requestedPath, ownerId(req));
 
     try {
       const analysis = analyzeCode(
@@ -302,7 +304,7 @@ router.post("/:repositoryId/imports", async (req, res) => {
     const requestedPath = body.data.path;
 
     const { repositoryName, sourceCode } =
-      await readSourceFile(repositoryId, requestedPath);
+      await readSourceFile(repositoryId, requestedPath, ownerId(req));
 
     try {
       const analysis = analyzeImports(
@@ -352,7 +354,7 @@ router.post("/:repositoryId/dependencies", async (req, res) => {
     const requestedPath = body.data.path;
 
     const { repositoryName, sourceCode } =
-      await readSourceFile(repositoryId, requestedPath);
+      await readSourceFile(repositoryId, requestedPath, ownerId(req));
 
     try {
       // First, detect the imports in this source file.
@@ -413,8 +415,8 @@ router.post("/:repositoryId/graph", async (req, res) => {
     const { repositoryId } = params.data;
 
     // Verify the repository exists.
-    const repository = await prisma.repository.findUnique({
-      where: { id: repositoryId },
+    const repository = await prisma.repository.findFirst({
+      where: { id: repositoryId, ownerId: ownerId(req) },
     });
 
     if (!repository) {
@@ -477,8 +479,8 @@ router.post("/:repositoryId/intelligence", async (req, res) => {
 
     const { repositoryId } = params.data;
 
-    const repository = await prisma.repository.findUnique({
-      where: { id: repositoryId },
+    const repository = await prisma.repository.findFirst({
+      where: { id: repositoryId, ownerId: ownerId(req) },
     });
 
     if (!repository) {

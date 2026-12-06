@@ -14,14 +14,28 @@ test("NEXUS conversation persistence, evidence, duplicate retry, and clear", {
 
   const { prisma } = await import("../src/lib/prisma.js");
   const { app } = await import("../src/app.js");
+  const { hashPassword } = await import("../src/services/password.service.js");
   const repositoryId = randomUUID();
+  const userId = randomUUID();
   let createdConversationId: string | undefined;
   let server: Server | undefined;
 
   try {
+    await prisma.user.create({ data: { id: userId, email: `${userId}@example.test`, passwordHash: await hashPassword("test-password-123"), emailVerifiedAt: new Date() } });
+    server = app.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    const address = server.address();
+    assert.ok(address && typeof address === "object");
+    const baseUrl = `http://127.0.0.1:${address.port}/api`;
+    const login = await fetch(`${baseUrl}/auth/login`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: `${userId}@example.test`, password: "test-password-123" }) });
+    assert.equal(login.status, 200);
+    const cookie = login.headers.get("set-cookie")?.split(";")[0];
+    assert.ok(cookie);
+    const apiFetch = (url: string, init?: RequestInit) => fetch(url, { ...init, headers: { cookie, ...init?.headers } });
     await prisma.repository.create({
       data: {
         id: repositoryId,
+        ownerId: userId,
         githubId: BigInt(Date.now()),
         name: "nexus-test",
         fullName: "codemind-test/nexus-test",
@@ -29,13 +43,9 @@ test("NEXUS conversation persistence, evidence, duplicate retry, and clear", {
         defaultBranch: "main",
       },
     });
-    server = app.listen(0, "127.0.0.1");
-    await once(server, "listening");
-    const address = server.address();
-    assert.ok(address && typeof address === "object");
-    const baseUrl = `http://127.0.0.1:${address.port}/api/assistant`;
+    const assistantUrl = `${baseUrl}/assistant`;
 
-    const createResponse = await fetch(`${baseUrl}/conversations`, {
+    const createResponse = await apiFetch(`${assistantUrl}/conversations`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ repositoryId }),
@@ -45,12 +55,12 @@ test("NEXUS conversation persistence, evidence, duplicate retry, and clear", {
     const conversationId = created.conversation.id;
     createdConversationId = conversationId;
 
-    const listResponse = await fetch(`${baseUrl}/conversations`);
+    const listResponse = await apiFetch(`${assistantUrl}/conversations`);
     assert.equal(listResponse.status, 200);
     const listPayload = await listResponse.json() as { conversations: Array<{ id: string }> };
     assert.ok(listPayload.conversations.some((item) => item.id === conversationId));
 
-    const repositoryUpdate = await fetch(`${baseUrl}/conversations/${conversationId}`, {
+    const repositoryUpdate = await apiFetch(`${assistantUrl}/conversations/${conversationId}`, {
       method: "PATCH",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ repositoryId: null }),
@@ -58,13 +68,13 @@ test("NEXUS conversation persistence, evidence, duplicate retry, and clear", {
     assert.equal(repositoryUpdate.status, 200);
     await prisma.conversation.update({ where: { id: conversationId }, data: { repositoryId } });
 
-    const userId = randomUUID();
+    const messageRequestId = randomUUID();
     const userMessage = await prisma.message.create({
       data: {
         conversationId,
         role: "USER",
         content: "Where is the test evidence?",
-        clientMessageId: userId,
+        clientMessageId: messageRequestId,
       },
     });
     const evidence = [{
@@ -84,10 +94,10 @@ test("NEXUS conversation persistence, evidence, duplicate retry, and clear", {
       },
     });
 
-    const duplicateResponse = await fetch(`${baseUrl}/conversations/${conversationId}/messages`, {
+    const duplicateResponse = await apiFetch(`${assistantUrl}/conversations/${conversationId}/messages`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ message: "Where is the test evidence?", clientMessageId: userId }),
+      body: JSON.stringify({ message: "Where is the test evidence?", clientMessageId: messageRequestId }),
     });
     assert.equal(duplicateResponse.status, 200);
     const duplicatePayload = await duplicateResponse.json() as {
@@ -97,7 +107,7 @@ test("NEXUS conversation persistence, evidence, duplicate retry, and clear", {
     assert.equal(duplicatePayload.duplicate, true);
     assert.deepEqual(duplicatePayload.assistantMessage.evidence, evidence);
 
-    const conversationResponse = await fetch(`${baseUrl}/conversations/${conversationId}`);
+    const conversationResponse = await apiFetch(`${assistantUrl}/conversations/${conversationId}`);
     assert.equal(conversationResponse.status, 200);
     const conversationPayload = await conversationResponse.json() as {
       conversation: { repositoryId: string; messages: Array<{ role: string; evidence: unknown }> };
@@ -106,7 +116,7 @@ test("NEXUS conversation persistence, evidence, duplicate retry, and clear", {
     assert.equal(conversationPayload.conversation.messages.length, 2);
     assert.deepEqual(conversationPayload.conversation.messages[1].evidence, evidence);
 
-    const clearResponse = await fetch(`${baseUrl}/conversations/${conversationId}/messages`, { method: "DELETE" });
+    const clearResponse = await apiFetch(`${assistantUrl}/conversations/${conversationId}/messages`, { method: "DELETE" });
     assert.equal(clearResponse.status, 200);
     const cleared = await prisma.conversation.findUnique({
       where: { id: conversationId },
@@ -123,6 +133,7 @@ test("NEXUS conversation persistence, evidence, duplicate retry, and clear", {
     }
     if (createdConversationId) await prisma.conversation.deleteMany({ where: { id: createdConversationId } });
     await prisma.repository.deleteMany({ where: { id: repositoryId } });
+    await prisma.user.deleteMany({ where: { id: userId } });
     await prisma.$disconnect();
     if (previousDatabaseUrl === undefined) delete process.env.DATABASE_URL;
     else process.env.DATABASE_URL = previousDatabaseUrl;

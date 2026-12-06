@@ -16,7 +16,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run"
+    "test": "node --import tsx --test --test-concurrency=1 apps/api/test/*.test.ts tests/*.test.ts"
   },
   "devDependencies": {
     "concurrently": "^10.0.7"

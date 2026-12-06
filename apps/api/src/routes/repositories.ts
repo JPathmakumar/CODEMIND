@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import { Router } from "express";
 import { z } from "zod";
 import { getRepositoryInfo } from "../services/github.service.js";
+import { Octokit } from "octokit";
+import { decryptGitHubToken } from "../services/github-oauth.service.js";
 import { prisma } from "../lib/prisma.js";
 import path from "node:path";
 import fs from "node:fs/promises";
@@ -9,8 +11,28 @@ import { fileURLToPath } from "node:url";
 
 import { downloadRepositoryArchive } from "../services/github-download.service.js";
 import { extractRepositoryArchive } from "../services/archive-extraction.service.js";
+import { ownerId } from "../auth.js";
 
 const router = Router();
+
+router.get("/github", async (req, res) => {
+  try {
+    const connection = await prisma.gitHubConnection.findUnique({ where: { userId: ownerId(req) } });
+    if (!connection) return res.status(409).json({ success: false, code: "GITHUB_NOT_CONNECTED", message: "Connect your GitHub account in Settings to browse its repositories." });
+    const octokit = new Octokit({ auth: decryptGitHubToken(connection) });
+    const repositories = await octokit.paginate(octokit.rest.repos.listForAuthenticatedUser, {
+      per_page: 100, sort: "updated", direction: "desc", affiliation: "owner,collaborator,organization_member",
+    });
+    return res.json({ success: true, repositories: repositories.map((repo) => ({
+      id: repo.id.toString(), name: repo.name, fullName: repo.full_name, description: repo.description,
+      url: repo.html_url, language: repo.language, stars: repo.stargazers_count, forks: repo.forks_count,
+      defaultBranch: repo.default_branch, isPrivate: repo.private,
+    })) });
+  } catch (error) {
+    console.error("Failed to list authenticated GitHub repositories:", error);
+    return res.status(502).json({ success: false, message: "Unable to retrieve repositories from GitHub." });
+  }
+});
 
 const repositorySchema = z.object({
   url: z.string().url("Please provide a valid URL."),
@@ -67,15 +89,18 @@ router.post("/import", async (req, res) => {
   }
 
     try {
-    const data = await getRepositoryInfo(owner, cleanRepository);
+    const connection = await prisma.gitHubConnection.findUnique({ where: { userId: ownerId(req) } });
+    const token = connection ? decryptGitHubToken(connection) : undefined;
+    const data = await getRepositoryInfo(owner, cleanRepository, token);
     const repo = data.repository;
 
     await prisma.repository.upsert({
       where: {
-        githubId: BigInt(repo.id),
+        ownerId_githubId: { ownerId: ownerId(req), githubId: BigInt(repo.id) },
       },
 
       create: {
+        ownerId: ownerId(req),
         githubId: BigInt(repo.id),
         name: repo.name,
         fullName: repo.fullName,
@@ -128,6 +153,7 @@ router.get("/", async (_req, res) => {
       orderBy: {
         createdAt: "desc",
       },
+      where: { ownerId: ownerId(_req) },
     });
 
     return res.json({
@@ -159,10 +185,8 @@ router.delete("/:id", async (req, res) => {
   }
 
   try {
-    const repository = await prisma.repository.findUnique({
-      where: {
-        id: idResult.data,
-      },
+    const repository = await prisma.repository.findFirst({
+      where: { id: idResult.data, ownerId: ownerId(req) },
     });
 
     if (!repository) {
@@ -235,10 +259,8 @@ router.post("/:id/download", async (req, res) => {
   }
 
   try {
-    const repository = await prisma.repository.findUnique({
-      where: {
-        id: idResult.data,
-      },
+    const repository = await prisma.repository.findFirst({
+      where: { id: idResult.data, ownerId: ownerId(req) },
     });
 
     if (!repository) {
@@ -263,10 +285,13 @@ router.post("/:id/download", async (req, res) => {
 
     const [owner, repositoryName] = parts;
 
+    const connection = await prisma.gitHubConnection.findUnique({ where: { userId: ownerId(req) } });
+    const token = connection ? decryptGitHubToken(connection) : undefined;
     const archive = await downloadRepositoryArchive(
       owner,
       repositoryName,
-      repository.defaultBranch
+      repository.defaultBranch,
+      token,
     );
 
     const storageDirectory = fileURLToPath(

@@ -23,7 +23,7 @@ import "prismjs/components/prism-tsx";
 import "prismjs/components/prism-json";
 import "prismjs/components/prism-python";
 
-const API_URL = "http://localhost:4000/api";
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "");
 
 function getLanguageFromFileName(fileName: string): string {
   const extension = fileName.split(".").pop()?.toLowerCase();
@@ -119,7 +119,7 @@ export default function CodeExplorer() {
   useEffect(() => {
     async function fetchRepositories() {
       try {
-        const response = await fetch(`${API_URL}/repositories`);
+        const response = await fetch(`${API_URL}/repositories`, { credentials: "include" });
         const data = await readResponse(response);
 
         if (!response.ok || !data.success) {
@@ -170,7 +170,7 @@ export default function CodeExplorer() {
         const filesUrl =
           `${API_URL}/files/${selectedRepository}?${params}`;
 
-        let response = await fetch(filesUrl);
+        let response = await fetch(filesUrl, { credentials: "include" });
         let data = await readResponse(response);
 
         // A missing root directory usually means the source code
@@ -188,6 +188,7 @@ export default function CodeExplorer() {
             `${API_URL}/repositories/${selectedRepository}/download`,
             {
               method: "POST",
+              credentials: "include",
             }
           );
 
@@ -206,7 +207,7 @@ export default function CodeExplorer() {
           if (cancelled) return;
 
           // Download completed. Try loading the repository root again.
-          response = await fetch(filesUrl);
+          response = await fetch(filesUrl, { credentials: "include" });
           data = await readResponse(response);
         }
 
@@ -299,6 +300,7 @@ export default function CodeExplorer() {
 
       const response = await fetch(
         `${API_URL}/files/${selectedRepository}/content?${params}`
+        , { credentials: "include" }
       );
 
       const data = await readResponse(response);

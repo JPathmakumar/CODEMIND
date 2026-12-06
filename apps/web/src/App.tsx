@@ -1,185 +1,132 @@
+import { useEffect, useState } from "react";
+import { BrowserRouter, Routes, Route, NavLink, useLocation } from "react-router-dom";
 import {
-  BrowserRouter,
-  Routes,
-  Route,
-  NavLink,
-} from "react-router-dom";
-
-import {
-  LayoutDashboard,
-  FolderGit2,
-  Network,
-  MessageSquare,
-  Settings,
-  BrainCircuit,
-  Search,
-  Bell,
+  Activity, Bell, BrainCircuit, ChevronLeft, ChevronRight, FolderGit2,
+  LayoutDashboard, MessageSquare, Moon, Network, Plus, Search, Sun, Code2, Settings,
 } from "lucide-react";
-
 import Repositories from "./pages/Repositories";
 import CodeExplorer from "./pages/CodeExplorer";
 import Architecture from "./pages/Architecture";
 import Nexus from "./pages/Nexus";
+import { listConversations, type NexusConversation } from "./services/assistant";
+import { AuthProvider, useAuth } from "./auth/AuthContext";
+import { AuthPage, ProfilePage, ProtectedRoute } from "./auth/AuthPages";
+
+interface Repository {
+  id: string;
+  name: string;
+  fullName: string;
+  language: string | null;
+  updatedAt: string;
+}
+
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "");
 
 function Dashboard() {
+  const [repositories, setRepositories] = useState<Repository[]>([]);
+  const [conversations, setConversations] = useState<NexusConversation[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      fetch(`${API_URL}/repositories`, { credentials: "include" }).then(async (response) => {
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error(data.message || "Could not load repositories.");
+        return data.repositories as Repository[];
+      }),
+      listConversations(),
+    ]).then(([repos, chats]) => {
+      if (!active) return;
+      setRepositories(repos);
+      setConversations(chats);
+    }).catch((reason: unknown) => {
+      if (active) setError(reason instanceof Error ? reason.message : "Dashboard data is unavailable.");
+    }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  const recentRepositories = [...repositories].sort((a, b) =>
+    new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
+  ).slice(0, 4);
+
   return (
-    <section className="dashboard-content">
+    <section className="dashboard-content page-content">
       <div className="welcome-section">
-        <div>
-          <p className="eyebrow">YOUR WORKSPACE</p>
-          <h1>Welcome to CODEMIND.</h1>
-          <p className="welcome-description">
-            Understand your codebase. Build smarter.
-          </p>
-        </div>
+        <div><p className="eyebrow">YOUR WORKSPACE</p><h1>Welcome to CODEMIND</h1>
+          <p className="welcome-description">Understand your codebase. Build smarter.</p></div>
+        <NavLink className="create-button" to="/repositories"><Plus size={17} /> Connect repository</NavLink>
       </div>
 
+      {error && <div className="dashboard-notice" role="status">{error} Some overview data may be unavailable.</div>}
       <div className="stats-grid">
-        <div className="stat-card">
-          <span>Total repositories</span>
-          <strong>0</strong>
-          <small>Your connected projects</small>
-        </div>
-
-        <div className="stat-card">
-          <span>Files analyzed</span>
-          <strong>0</strong>
-          <small>Files indexed by CODEMIND</small>
-        </div>
-
-        <div className="stat-card">
-          <span>AI conversations</span>
-          <strong>0</strong>
-          <small>Your AI sessions</small>
-        </div>
+        <article className="stat-card"><div className="stat-icon"><FolderGit2 size={19} /></div><span>Repositories</span><strong>{loading ? "—" : repositories.length}</strong><small>Connected codebases</small></article>
+        <article className="stat-card"><div className="stat-icon"><MessageSquare size={19} /></div><span>NEXUS conversations</span><strong>{loading ? "—" : conversations.length}</strong><small>Saved AI sessions</small></article>
+        <article className="stat-card"><div className="stat-icon"><Code2 size={19} /></div><span>Files analyzed</span><strong>—</strong><small>Available when a repository is explored</small></article>
       </div>
 
-      <section className="projects-section">
-        <div className="section-heading">
-          <h2>Recent repositories</h2>
-          <p>Your recently connected codebases.</p>
-        </div>
+      <div className="dashboard-columns">
+        <section className="dashboard-panel projects-section">
+          <div className="section-heading"><div><h2>Recent repositories</h2><p>Your recently connected codebases.</p></div><NavLink to="/repositories">View all <ChevronRight size={15} /></NavLink></div>
+          {loading ? <div className="dashboard-empty">Loading repository activity…</div> : recentRepositories.length ? (
+            <div className="recent-repository-list">{recentRepositories.map((repo) => <NavLink className="recent-repository" to="/explorer" key={repo.id}>
+              <span className="recent-repository-icon"><FolderGit2 size={18} /></span><span className="recent-repository-copy"><strong>{repo.fullName || repo.name}</strong><small>{repo.language || "Language not specified"}</small></span><span className="activity-date">{Number.isNaN(new Date(repo.updatedAt).getTime()) ? "Connected" : new Date(repo.updatedAt).toLocaleDateString()}</span><ChevronRight size={16} />
+            </NavLink>)}</div>
+          ) : <div className="empty-state"><div className="empty-icon"><FolderGit2 size={26} /></div><h3>No repositories yet</h3><p>Connect your first repository to start exploring your codebase with AI.</p><NavLink className="create-button" to="/repositories"><Plus size={16} /> Connect a repository</NavLink></div>}
+        </section>
 
-        <div className="empty-state">
-          <div className="empty-icon">
-            <FolderGit2 size={28} />
-          </div>
-
-          <h3>No repositories yet</h3>
-
-          <p>
-            Connect your first repository to start exploring
-            your codebase with AI.
-          </p>
-        </div>
-      </section>
+        <aside className="dashboard-side-panels">
+          <section className="dashboard-panel quick-actions"><h2>Quick actions</h2><NavLink to="/repositories"><span className="quick-action-icon"><Plus size={17} /></span><span><strong>Add a repository</strong><small>Connect a GitHub project</small></span><ChevronRight size={16} /></NavLink><NavLink to="/explorer"><span className="quick-action-icon"><Code2 size={17} /></span><span><strong>Explore code</strong><small>Browse repository files</small></span><ChevronRight size={16} /></NavLink><NavLink to="/architecture"><span className="quick-action-icon"><Network size={17} /></span><span><strong>Map architecture</strong><small>See dependencies</small></span><ChevronRight size={16} /></NavLink></section>
+          <NavLink className="nexus-shortcut" to="/assistant"><span className="nexus-shortcut-mark"><BrainCircuit size={21} /></span><span><small>YOUR CODING PARTNER</small><strong>Ask NEXUS</strong><em>Get grounded answers about your codebase.</em></span><ChevronRight size={18} /></NavLink>
+          <section className="dashboard-panel activity-panel"><h2><Activity size={17} /> Recent activity</h2>{loading ? <p>Loading activity…</p> : conversations.length ? conversations.slice(0, 2).map((chat) => <div className="activity-item" key={chat.id}><span className="activity-dot" /><span><strong>Conversation updated</strong><small>{chat.title || "New conversation"}</small></span></div>) : <p>Your repository and NEXUS activity will appear here.</p>}</section>
+        </aside>
+      </div>
     </section>
   );
 }
 
+const navigation = [
+  { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
+  { to: "/repositories", label: "Repositories", icon: FolderGit2 },
+  { to: "/explorer", label: "Code Explorer", icon: Search },
+  { to: "/architecture", label: "Architecture", icon: Network },
+  { to: "/assistant", label: "NEXUS AI", icon: MessageSquare },
+  { to: "/settings", label: "Settings", icon: Settings },
+];
+
 function AppLayout() {
-  return (
-    <div className="app-layout">
-      <aside className="sidebar">
-        <div className="logo">
-          <BrainCircuit size={25} />
-          <span>CODEMIND</span>
-        </div>
+  const location = useLocation();
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem("codemind-sidebar-collapsed") === "true");
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("codemind-theme") === "dark");
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { user, logout } = useAuth();
+  useEffect(() => { document.documentElement.dataset.theme = darkMode ? "dark" : "light"; localStorage.setItem("codemind-theme", darkMode ? "dark" : "light"); }, [darkMode]);
+  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
+  const pageTitle = navigation.find((item) => item.to === location.pathname)?.label ?? "Dashboard";
 
-        <nav className="navigation">
-          <p className="nav-label">WORKSPACE</p>
-
-          <NavLink to="/" end className={({ isActive }) =>
-            `nav-item ${isActive ? "active" : ""}`
-          }>
-            <LayoutDashboard size={18} />
-            Dashboard
-          </NavLink>
-
-          <NavLink to="/repositories" className={({ isActive }) =>
-            `nav-item ${isActive ? "active" : ""}`
-          }>
-            <FolderGit2 size={18} />
-            Repositories
-          </NavLink>
-
-          <NavLink to="/architecture" className={({ isActive }) =>
-            `nav-item ${isActive ? "active" : ""}`
-          }>
-            <Network size={18} />
-            Architecture
-          </NavLink>
-
-          <NavLink to="/assistant" className={({ isActive }) =>
-            `nav-item ${isActive ? "active" : ""}`
-          }>
-            <MessageSquare size={18} />
-            NEXUS
-          </NavLink>
-
-          <p className="nav-label settings-label">PREFERENCES</p>
-
-          <NavLink to="/settings" className={({ isActive }) =>
-            `nav-item ${isActive ? "active" : ""}`
-          }>
-            <Settings size={18} />
-            Settings
-          </NavLink>
-        </nav>
-
-        <NavLink to="/explorer" className={({ isActive }) =>
-  `nav-item ${isActive ? "active" : ""}`
-}>
-  <BrainCircuit size={18} />
-  Code Explorer
-</NavLink>
-
-        <div className="sidebar-footer">
-          <div className="avatar">JD</div>
-          <div>
-            <strong>Developer</strong>
-            <span>Free workspace</span>
-          </div>
-        </div>
-      </aside>
-
-      <main className="main-content">
-        <header className="topbar">
-          <div className="breadcrumb">
-            Workspace <span>/</span> CODEMIND
-          </div>
-
-          <div className="topbar-actions">
-            <button className="icon-button" aria-label="Search">
-              <Search size={19} />
-            </button>
-
-            <button className="icon-button" aria-label="Notifications">
-              <Bell size={19} />
-            </button>
-          </div>
-        </header>
-
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/repositories" element={<Repositories />} />
-          <Route path="/explorer" element={<CodeExplorer />} />
-          <Route path="/architecture" element={<Architecture />} />
-          <Route path="/assistant" element={<Nexus />} />
-          <Route path="/settings" element={<h1 className="dashboard-content">Settings — Coming soon</h1>} />
-          <Route path="*" element={<h1 className="dashboard-content">Page not found</h1>} />
-        </Routes>
-      </main>
-    </div>
-  );
+  return <div className={`app-layout ${collapsed ? "sidebar-collapsed" : ""}`}>
+    {mobileOpen && <button className="mobile-sidebar-scrim" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
+    <aside className={`sidebar ${mobileOpen ? "mobile-open" : ""}`}>
+      <NavLink to="/" className="logo" aria-label="CODEMIND dashboard"><span className="logo-mark"><BrainCircuit size={21} /></span><span>CODEMIND</span></NavLink>
+      <nav className="navigation" aria-label="Main navigation"><p className="nav-label">WORKSPACE</p>{navigation.map(({ to, label, icon: Icon, end }) => <NavLink key={to} to={to} end={end} title={collapsed ? label : undefined} className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}><Icon size={18} /><span>{label}</span></NavLink>)}</nav>
+      <div className="sidebar-footer"><NavLink to="/profile" className="avatar" aria-label="Open your profile">{user?.email.slice(0, 1).toUpperCase() ?? "U"}</NavLink><div><strong>{user?.email ?? "Account"}</strong><span>Personal workspace</span></div><button className="sidebar-signout" onClick={() => void logout()} aria-label="Sign out" title="Sign out">↪</button></div>
+      <button className="sidebar-collapse" onClick={() => setCollapsed((value) => { localStorage.setItem("codemind-sidebar-collapsed", String(!value)); return !value; })} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}>{collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}</button>
+    </aside>
+    <main className="main-content">
+      <header className="topbar"><div className="topbar-leading"><button className="mobile-menu-button icon-button" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><span>☰</span></button><div className="breadcrumb">Workspace <span>/</span> <strong>{pageTitle}</strong></div></div><div className="topbar-actions"><button className="icon-button theme-toggle" onClick={() => setDarkMode((value) => !value)} aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`} title={`Switch to ${darkMode ? "light" : "dark"} mode`}>{darkMode ? <Sun size={18} /> : <Moon size={18} />}</button><NavLink className="icon-button topbar-nexus" to="/assistant" aria-label="Open NEXUS AI" title="NEXUS AI"><BrainCircuit size={18} /></NavLink><button className="icon-button notification-button" aria-label="Notifications"><Bell size={18} /></button></div></header>
+      <Routes><Route path="/" element={<Dashboard />} /><Route path="/repositories" element={<Repositories />} /><Route path="/explorer" element={<CodeExplorer />} /><Route path="/architecture" element={<Architecture />} /><Route path="/assistant" element={<Nexus />} /><Route path="/settings" element={<ProfilePage />} /><Route path="/profile" element={<ProfilePage />} /><Route path="*" element={<Dashboard />} /></Routes>
+    </main>
+  </div>;
 }
 
-function App() {
-  return (
-    <BrowserRouter>
-      <AppLayout />
-    </BrowserRouter>
-  );
-}
-
+function PrivateApp() { return <ProtectedRoute><AppLayout /></ProtectedRoute>; }
+function App() { return <BrowserRouter><AuthProvider><Routes>
+  <Route path="/login" element={<AuthPage mode="login" />} />
+  <Route path="/register" element={<AuthPage mode="register" />} />
+  <Route path="/forgot-password" element={<AuthPage mode="forgot" />} />
+  <Route path="/reset-password" element={<AuthPage mode="reset" />} />
+  <Route path="/verify-email" element={<AuthPage mode="verify" />} />
+  <Route path="*" element={<PrivateApp />} />
+</Routes></AuthProvider></BrowserRouter>; }
 export default App;

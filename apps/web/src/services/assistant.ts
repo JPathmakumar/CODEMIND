@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:4000/api";
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "");
 
 export interface RepositoryOption {
   id: string;
@@ -50,6 +50,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(`${API_URL}/assistant${path}`, {
       ...init,
+      credentials: "include",
       headers: { "Content-Type": "application/json", ...init?.headers },
     });
   } catch {
@@ -108,7 +109,7 @@ export async function clearConversation(id: string): Promise<void> {
 export async function listRepositories(): Promise<RepositoryOption[]> {
   let response: Response;
   try {
-    response = await fetch(`${API_URL}/repositories`);
+    response = await fetch(`${API_URL}/repositories`, { credentials: "include" });
   } catch {
     throw new Error("Could not load repositories. Check that the API is running.");
   }

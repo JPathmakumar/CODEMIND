@@ -4,6 +4,7 @@ import fs from "node:fs/promises";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { fileURLToPath } from "node:url";
+import { ownerId } from "../auth.js";
 
 const router = Router();
 
@@ -61,10 +62,8 @@ router.get("/:repositoryId", async (req, res) => {
   }
 
   try {
-    const repository = await prisma.repository.findUnique({
-      where: {
-        id: params.data.repositoryId,
-      },
+    const repository = await prisma.repository.findFirst({
+      where: { id: params.data.repositoryId, ownerId: ownerId(req) },
     });
 
     if (!repository) {
@@ -191,10 +190,8 @@ router.get("/:repositoryId/content", async (req, res) => {
   }
 
   try {
-    const repository = await prisma.repository.findUnique({
-      where: {
-        id: params.data.repositoryId,
-      },
+    const repository = await prisma.repository.findFirst({
+      where: { id: params.data.repositoryId, ownerId: ownerId(req) },
     });
 
     if (!repository) {
