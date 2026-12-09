@@ -1,16 +1,17 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, NavLink, useLocation } from "react-router-dom";
 import {
   Activity, Bell, BrainCircuit, ChevronLeft, ChevronRight, FolderGit2,
   LayoutDashboard, MessageSquare, Moon, Network, Plus, Search, Sun, Code2, Settings,
 } from "lucide-react";
 import Repositories from "./pages/Repositories";
-import CodeExplorer from "./pages/CodeExplorer";
 import Architecture from "./pages/Architecture";
 import Nexus from "./pages/Nexus";
 import { listConversations, type NexusConversation } from "./services/assistant";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { AuthPage, ProfilePage, ProtectedRoute } from "./auth/AuthPages";
+
+const CodeExplorer = lazy(() => import("./pages/CodeExplorer"));
 
 interface Repository {
   id: string;
@@ -115,7 +116,7 @@ function AppLayout() {
     </aside>
     <main className="main-content">
       <header className="topbar"><div className="topbar-leading"><button className="mobile-menu-button icon-button" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><span>☰</span></button><div className="breadcrumb">Workspace <span>/</span> <strong>{pageTitle}</strong></div></div><div className="topbar-actions"><button className="icon-button theme-toggle" onClick={() => setDarkMode((value) => !value)} aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`} title={`Switch to ${darkMode ? "light" : "dark"} mode`}>{darkMode ? <Sun size={18} /> : <Moon size={18} />}</button><NavLink className="icon-button topbar-nexus" to="/assistant" aria-label="Open NEXUS AI" title="NEXUS AI"><BrainCircuit size={18} /></NavLink><button className="icon-button notification-button" aria-label="Notifications"><Bell size={18} /></button></div></header>
-      <Routes><Route path="/" element={<Dashboard />} /><Route path="/repositories" element={<Repositories />} /><Route path="/explorer" element={<CodeExplorer />} /><Route path="/architecture" element={<Architecture />} /><Route path="/assistant" element={<Nexus />} /><Route path="/settings" element={<ProfilePage />} /><Route path="/profile" element={<ProfilePage />} /><Route path="*" element={<Dashboard />} /></Routes>
+      <Routes><Route path="/" element={<Dashboard />} /><Route path="/repositories" element={<Repositories />} /><Route path="/explorer" element={<Suspense fallback={<div className="loading-state">Loading Monaco IDE…</div>}><CodeExplorer /></Suspense>} /><Route path="/architecture" element={<Architecture />} /><Route path="/assistant" element={<Nexus />} /><Route path="/settings" element={<ProfilePage />} /><Route path="/profile" element={<ProfilePage />} /><Route path="*" element={<Dashboard />} /></Routes>
     </main>
   </div>;
 }

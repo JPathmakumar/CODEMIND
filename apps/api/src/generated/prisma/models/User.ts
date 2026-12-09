@@ -194,7 +194,9 @@ export type UserWhereInput = {
   emailTokens?: Prisma.EmailTokenListRelationFilter
   repositories?: Prisma.RepositoryListRelationFilter
   conversations?: Prisma.ConversationListRelationFilter
+  ideWorkspaces?: Prisma.IDEWorkspaceListRelationFilter
   githubConnection?: Prisma.XOR<Prisma.GitHubConnectionNullableScalarRelationFilter, Prisma.GitHubConnectionWhereInput> | null
+  netlifyConnection?: Prisma.XOR<Prisma.NetlifyConnectionNullableScalarRelationFilter, Prisma.NetlifyConnectionWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -208,7 +210,9 @@ export type UserOrderByWithRelationInput = {
   emailTokens?: Prisma.EmailTokenOrderByRelationAggregateInput
   repositories?: Prisma.RepositoryOrderByRelationAggregateInput
   conversations?: Prisma.ConversationOrderByRelationAggregateInput
+  ideWorkspaces?: Prisma.IDEWorkspaceOrderByRelationAggregateInput
   githubConnection?: Prisma.GitHubConnectionOrderByWithRelationInput
+  netlifyConnection?: Prisma.NetlifyConnectionOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -225,7 +229,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   emailTokens?: Prisma.EmailTokenListRelationFilter
   repositories?: Prisma.RepositoryListRelationFilter
   conversations?: Prisma.ConversationListRelationFilter
+  ideWorkspaces?: Prisma.IDEWorkspaceListRelationFilter
   githubConnection?: Prisma.XOR<Prisma.GitHubConnectionNullableScalarRelationFilter, Prisma.GitHubConnectionWhereInput> | null
+  netlifyConnection?: Prisma.XOR<Prisma.NetlifyConnectionNullableScalarRelationFilter, Prisma.NetlifyConnectionWhereInput> | null
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -263,7 +269,9 @@ export type UserCreateInput = {
   emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
   repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -277,7 +285,9 @@ export type UserUncheckedCreateInput = {
   emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
   repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -291,7 +301,9 @@ export type UserUpdateInput = {
   emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
   repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -305,7 +317,9 @@ export type UserUncheckedUpdateInput = {
   emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
   repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -402,6 +416,20 @@ export type UserUpdateOneRequiredWithoutGithubConnectionNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGithubConnectionInput, Prisma.UserUpdateWithoutGithubConnectionInput>, Prisma.UserUncheckedUpdateWithoutGithubConnectionInput>
 }
 
+export type UserCreateNestedOneWithoutNetlifyConnectionInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNetlifyConnectionInput, Prisma.UserUncheckedCreateWithoutNetlifyConnectionInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNetlifyConnectionInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutNetlifyConnectionNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNetlifyConnectionInput, Prisma.UserUncheckedCreateWithoutNetlifyConnectionInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNetlifyConnectionInput
+  upsert?: Prisma.UserUpsertWithoutNetlifyConnectionInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNetlifyConnectionInput, Prisma.UserUpdateWithoutNetlifyConnectionInput>, Prisma.UserUncheckedUpdateWithoutNetlifyConnectionInput>
+}
+
 export type UserCreateNestedOneWithoutSessionsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
@@ -446,6 +474,20 @@ export type UserUpdateOneWithoutRepositoriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRepositoriesInput, Prisma.UserUpdateWithoutRepositoriesInput>, Prisma.UserUncheckedUpdateWithoutRepositoriesInput>
 }
 
+export type UserCreateNestedOneWithoutIdeWorkspacesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdeWorkspacesInput, Prisma.UserUncheckedCreateWithoutIdeWorkspacesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdeWorkspacesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutIdeWorkspacesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdeWorkspacesInput, Prisma.UserUncheckedCreateWithoutIdeWorkspacesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdeWorkspacesInput
+  upsert?: Prisma.UserUpsertWithoutIdeWorkspacesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIdeWorkspacesInput, Prisma.UserUpdateWithoutIdeWorkspacesInput>, Prisma.UserUncheckedUpdateWithoutIdeWorkspacesInput>
+}
+
 export type UserCreateNestedOneWithoutConversationsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutConversationsInput, Prisma.UserUncheckedCreateWithoutConversationsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationsInput
@@ -473,6 +515,8 @@ export type UserCreateWithoutGithubConnectionInput = {
   emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
   repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGithubConnectionInput = {
@@ -486,6 +530,8 @@ export type UserUncheckedCreateWithoutGithubConnectionInput = {
   emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
   repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGithubConnectionInput = {
@@ -515,6 +561,8 @@ export type UserUpdateWithoutGithubConnectionInput = {
   emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
   repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGithubConnectionInput = {
@@ -528,6 +576,84 @@ export type UserUncheckedUpdateWithoutGithubConnectionInput = {
   emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
   repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutNetlifyConnectionInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutNetlifyConnectionInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutNetlifyConnectionInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutNetlifyConnectionInput, Prisma.UserUncheckedCreateWithoutNetlifyConnectionInput>
+}
+
+export type UserUpsertWithoutNetlifyConnectionInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutNetlifyConnectionInput, Prisma.UserUncheckedUpdateWithoutNetlifyConnectionInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutNetlifyConnectionInput, Prisma.UserUncheckedCreateWithoutNetlifyConnectionInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutNetlifyConnectionInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutNetlifyConnectionInput, Prisma.UserUncheckedUpdateWithoutNetlifyConnectionInput>
+}
+
+export type UserUpdateWithoutNetlifyConnectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutNetlifyConnectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -540,7 +666,9 @@ export type UserCreateWithoutSessionsInput = {
   emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
   repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -553,7 +681,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
   repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -582,7 +712,9 @@ export type UserUpdateWithoutSessionsInput = {
   emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
   repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -595,7 +727,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
   repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmailTokensInput = {
@@ -608,7 +742,9 @@ export type UserCreateWithoutEmailTokensInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailTokensInput = {
@@ -621,7 +757,9 @@ export type UserUncheckedCreateWithoutEmailTokensInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailTokensInput = {
@@ -650,7 +788,9 @@ export type UserUpdateWithoutEmailTokensInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailTokensInput = {
@@ -663,7 +803,9 @@ export type UserUncheckedUpdateWithoutEmailTokensInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRepositoriesInput = {
@@ -676,7 +818,9 @@ export type UserCreateWithoutRepositoriesInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRepositoriesInput = {
@@ -689,7 +833,9 @@ export type UserUncheckedCreateWithoutRepositoriesInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRepositoriesInput = {
@@ -718,7 +864,9 @@ export type UserUpdateWithoutRepositoriesInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRepositoriesInput = {
@@ -731,7 +879,85 @@ export type UserUncheckedUpdateWithoutRepositoriesInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutIdeWorkspacesInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutIdeWorkspacesInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutIdeWorkspacesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdeWorkspacesInput, Prisma.UserUncheckedCreateWithoutIdeWorkspacesInput>
+}
+
+export type UserUpsertWithoutIdeWorkspacesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIdeWorkspacesInput, Prisma.UserUncheckedUpdateWithoutIdeWorkspacesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdeWorkspacesInput, Prisma.UserUncheckedCreateWithoutIdeWorkspacesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutIdeWorkspacesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIdeWorkspacesInput, Prisma.UserUncheckedUpdateWithoutIdeWorkspacesInput>
+}
+
+export type UserUpdateWithoutIdeWorkspacesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutIdeWorkspacesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutConversationsInput = {
@@ -744,7 +970,9 @@ export type UserCreateWithoutConversationsInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
   repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutConversationsInput = {
@@ -757,7 +985,9 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
   repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutConversationsInput = {
@@ -786,7 +1016,9 @@ export type UserUpdateWithoutConversationsInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
   repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsInput = {
@@ -799,7 +1031,9 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
   repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -812,6 +1046,7 @@ export type UserCountOutputType = {
   emailTokens: number
   repositories: number
   conversations: number
+  ideWorkspaces: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -819,6 +1054,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   emailTokens?: boolean | UserCountOutputTypeCountEmailTokensArgs
   repositories?: boolean | UserCountOutputTypeCountRepositoriesArgs
   conversations?: boolean | UserCountOutputTypeCountConversationsArgs
+  ideWorkspaces?: boolean | UserCountOutputTypeCountIdeWorkspacesArgs
 }
 
 /**
@@ -859,6 +1095,13 @@ export type UserCountOutputTypeCountConversationsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.ConversationWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountIdeWorkspacesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IDEWorkspaceWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -871,7 +1114,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   emailTokens?: boolean | Prisma.User$emailTokensArgs<ExtArgs>
   repositories?: boolean | Prisma.User$repositoriesArgs<ExtArgs>
   conversations?: boolean | Prisma.User$conversationsArgs<ExtArgs>
+  ideWorkspaces?: boolean | Prisma.User$ideWorkspacesArgs<ExtArgs>
   githubConnection?: boolean | Prisma.User$githubConnectionArgs<ExtArgs>
+  netlifyConnection?: boolean | Prisma.User$netlifyConnectionArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -908,7 +1153,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   emailTokens?: boolean | Prisma.User$emailTokensArgs<ExtArgs>
   repositories?: boolean | Prisma.User$repositoriesArgs<ExtArgs>
   conversations?: boolean | Prisma.User$conversationsArgs<ExtArgs>
+  ideWorkspaces?: boolean | Prisma.User$ideWorkspacesArgs<ExtArgs>
   githubConnection?: boolean | Prisma.User$githubConnectionArgs<ExtArgs>
+  netlifyConnection?: boolean | Prisma.User$netlifyConnectionArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -921,7 +1168,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     emailTokens: Prisma.$EmailTokenPayload<ExtArgs>[]
     repositories: Prisma.$RepositoryPayload<ExtArgs>[]
     conversations: Prisma.$ConversationPayload<ExtArgs>[]
+    ideWorkspaces: Prisma.$IDEWorkspacePayload<ExtArgs>[]
     githubConnection: Prisma.$GitHubConnectionPayload<ExtArgs> | null
+    netlifyConnection: Prisma.$NetlifyConnectionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1328,7 +1577,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   emailTokens<T extends Prisma.User$emailTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$emailTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmailTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   repositories<T extends Prisma.User$repositoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$repositoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RepositoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conversations<T extends Prisma.User$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ideWorkspaces<T extends Prisma.User$ideWorkspacesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ideWorkspacesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IDEWorkspacePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   githubConnection<T extends Prisma.User$githubConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$githubConnectionArgs<ExtArgs>>): Prisma.Prisma__GitHubConnectionClient<runtime.Types.Result.GetResult<Prisma.$GitHubConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  netlifyConnection<T extends Prisma.User$netlifyConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$netlifyConnectionArgs<ExtArgs>>): Prisma.Prisma__NetlifyConnectionClient<runtime.Types.Result.GetResult<Prisma.$NetlifyConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1853,6 +2104,30 @@ export type User$conversationsArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * User.ideWorkspaces
+ */
+export type User$ideWorkspacesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the IDEWorkspace
+   */
+  select?: Prisma.IDEWorkspaceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the IDEWorkspace
+   */
+  omit?: Prisma.IDEWorkspaceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IDEWorkspaceInclude<ExtArgs> | null
+  where?: Prisma.IDEWorkspaceWhereInput
+  orderBy?: Prisma.IDEWorkspaceOrderByWithRelationInput | Prisma.IDEWorkspaceOrderByWithRelationInput[]
+  cursor?: Prisma.IDEWorkspaceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IDEWorkspaceScalarFieldEnum | Prisma.IDEWorkspaceScalarFieldEnum[]
+}
+
+/**
  * User.githubConnection
  */
 export type User$githubConnectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1869,6 +2144,25 @@ export type User$githubConnectionArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   include?: Prisma.GitHubConnectionInclude<ExtArgs> | null
   where?: Prisma.GitHubConnectionWhereInput
+}
+
+/**
+ * User.netlifyConnection
+ */
+export type User$netlifyConnectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NetlifyConnection
+   */
+  select?: Prisma.NetlifyConnectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NetlifyConnection
+   */
+  omit?: Prisma.NetlifyConnectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NetlifyConnectionInclude<ExtArgs> | null
+  where?: Prisma.NetlifyConnectionWhereInput
 }
 
 /**

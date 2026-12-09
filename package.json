@@ -6,7 +6,8 @@
   "workspaces": [
     "apps/web",
     "apps/api",
-    "packages/shared"
+    "packages/shared",
+    "packages/cli"
   ],
   "scripts": {
     "dev": "concurrently \"npm run dev -w apps/web\" \"npm run dev -w apps/api\"",
@@ -16,7 +17,11 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node --import tsx --test --test-concurrency=1 apps/api/test/*.test.ts tests/*.test.ts"
+    "test": "node --import tsx --test --test-concurrency=1 apps/api/test/*.test.ts tests/*.test.ts",
+    "cli": "node --import tsx packages/cli/src/index.ts",
+    "cli:build": "tsc -p packages/cli/tsconfig.json",
+    "cli:typecheck": "tsc -p packages/cli/tsconfig.json --noEmit",
+    "cli:test": "node --import tsx --test --test-concurrency=1 packages/cli/test/*.test.ts"
   },
   "devDependencies": {
     "concurrently": "^10.0.7"

@@ -1,0 +1,20 @@
+{
+  "name": "@codemind/cli",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CODEMIND command-line interface for repository intelligence and the NEXUS AI assistant",
+  "type": "module",
+  "bin": {
+    "codemind": "./bin/codemind.js"
+  },
+  "main": "./dist/index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  }
+}

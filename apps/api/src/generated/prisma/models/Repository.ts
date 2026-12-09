@@ -298,6 +298,7 @@ export type RepositoryWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Repository"> | Date | string
   owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   conversations?: Prisma.ConversationListRelationFilter
+  ideWorkspaces?: Prisma.IDEWorkspaceListRelationFilter
 }
 
 export type RepositoryOrderByWithRelationInput = {
@@ -317,6 +318,7 @@ export type RepositoryOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   owner?: Prisma.UserOrderByWithRelationInput
   conversations?: Prisma.ConversationOrderByRelationAggregateInput
+  ideWorkspaces?: Prisma.IDEWorkspaceOrderByRelationAggregateInput
 }
 
 export type RepositoryWhereUniqueInput = Prisma.AtLeast<{
@@ -341,6 +343,7 @@ export type RepositoryWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Repository"> | Date | string
   owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   conversations?: Prisma.ConversationListRelationFilter
+  ideWorkspaces?: Prisma.IDEWorkspaceListRelationFilter
 }, "id" | "ownerId_githubId" | "ownerId_url">
 
 export type RepositoryOrderByWithAggregationInput = {
@@ -401,6 +404,7 @@ export type RepositoryCreateInput = {
   updatedAt?: Date | string
   owner?: Prisma.UserCreateNestedOneWithoutRepositoriesInput
   conversations?: Prisma.ConversationCreateNestedManyWithoutRepositoryInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutRepositoryInput
 }
 
 export type RepositoryUncheckedCreateInput = {
@@ -419,6 +423,7 @@ export type RepositoryUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutRepositoryInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutRepositoryInput
 }
 
 export type RepositoryUpdateInput = {
@@ -437,6 +442,7 @@ export type RepositoryUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneWithoutRepositoriesNestedInput
   conversations?: Prisma.ConversationUpdateManyWithoutRepositoryNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutRepositoryNestedInput
 }
 
 export type RepositoryUncheckedUpdateInput = {
@@ -455,6 +461,7 @@ export type RepositoryUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutRepositoryNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutRepositoryNestedInput
 }
 
 export type RepositoryCreateManyInput = {
@@ -649,6 +656,22 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type RepositoryCreateNestedOneWithoutIdeWorkspacesInput = {
+  create?: Prisma.XOR<Prisma.RepositoryCreateWithoutIdeWorkspacesInput, Prisma.RepositoryUncheckedCreateWithoutIdeWorkspacesInput>
+  connectOrCreate?: Prisma.RepositoryCreateOrConnectWithoutIdeWorkspacesInput
+  connect?: Prisma.RepositoryWhereUniqueInput
+}
+
+export type RepositoryUpdateOneWithoutIdeWorkspacesNestedInput = {
+  create?: Prisma.XOR<Prisma.RepositoryCreateWithoutIdeWorkspacesInput, Prisma.RepositoryUncheckedCreateWithoutIdeWorkspacesInput>
+  connectOrCreate?: Prisma.RepositoryCreateOrConnectWithoutIdeWorkspacesInput
+  upsert?: Prisma.RepositoryUpsertWithoutIdeWorkspacesInput
+  disconnect?: Prisma.RepositoryWhereInput | boolean
+  delete?: Prisma.RepositoryWhereInput | boolean
+  connect?: Prisma.RepositoryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RepositoryUpdateToOneWithWhereWithoutIdeWorkspacesInput, Prisma.RepositoryUpdateWithoutIdeWorkspacesInput>, Prisma.RepositoryUncheckedUpdateWithoutIdeWorkspacesInput>
+}
+
 export type RepositoryCreateNestedOneWithoutConversationsInput = {
   create?: Prisma.XOR<Prisma.RepositoryCreateWithoutConversationsInput, Prisma.RepositoryUncheckedCreateWithoutConversationsInput>
   connectOrCreate?: Prisma.RepositoryCreateOrConnectWithoutConversationsInput
@@ -680,6 +703,7 @@ export type RepositoryCreateWithoutOwnerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   conversations?: Prisma.ConversationCreateNestedManyWithoutRepositoryInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutRepositoryInput
 }
 
 export type RepositoryUncheckedCreateWithoutOwnerInput = {
@@ -697,6 +721,7 @@ export type RepositoryUncheckedCreateWithoutOwnerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutRepositoryInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutRepositoryInput
 }
 
 export type RepositoryCreateOrConnectWithoutOwnerInput = {
@@ -745,6 +770,94 @@ export type RepositoryScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Repository"> | Date | string
 }
 
+export type RepositoryCreateWithoutIdeWorkspacesInput = {
+  id?: string
+  githubId: bigint | number
+  name: string
+  fullName: string
+  description?: string | null
+  url: string
+  language?: string | null
+  stars?: number
+  forks?: number
+  defaultBranch: string
+  isPrivate?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner?: Prisma.UserCreateNestedOneWithoutRepositoriesInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutRepositoryInput
+}
+
+export type RepositoryUncheckedCreateWithoutIdeWorkspacesInput = {
+  id?: string
+  ownerId?: string | null
+  githubId: bigint | number
+  name: string
+  fullName: string
+  description?: string | null
+  url: string
+  language?: string | null
+  stars?: number
+  forks?: number
+  defaultBranch: string
+  isPrivate?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutRepositoryInput
+}
+
+export type RepositoryCreateOrConnectWithoutIdeWorkspacesInput = {
+  where: Prisma.RepositoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.RepositoryCreateWithoutIdeWorkspacesInput, Prisma.RepositoryUncheckedCreateWithoutIdeWorkspacesInput>
+}
+
+export type RepositoryUpsertWithoutIdeWorkspacesInput = {
+  update: Prisma.XOR<Prisma.RepositoryUpdateWithoutIdeWorkspacesInput, Prisma.RepositoryUncheckedUpdateWithoutIdeWorkspacesInput>
+  create: Prisma.XOR<Prisma.RepositoryCreateWithoutIdeWorkspacesInput, Prisma.RepositoryUncheckedCreateWithoutIdeWorkspacesInput>
+  where?: Prisma.RepositoryWhereInput
+}
+
+export type RepositoryUpdateToOneWithWhereWithoutIdeWorkspacesInput = {
+  where?: Prisma.RepositoryWhereInput
+  data: Prisma.XOR<Prisma.RepositoryUpdateWithoutIdeWorkspacesInput, Prisma.RepositoryUncheckedUpdateWithoutIdeWorkspacesInput>
+}
+
+export type RepositoryUpdateWithoutIdeWorkspacesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  githubId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stars?: Prisma.IntFieldUpdateOperationsInput | number
+  forks?: Prisma.IntFieldUpdateOperationsInput | number
+  defaultBranch?: Prisma.StringFieldUpdateOperationsInput | string
+  isPrivate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneWithoutRepositoriesNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutRepositoryNestedInput
+}
+
+export type RepositoryUncheckedUpdateWithoutIdeWorkspacesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stars?: Prisma.IntFieldUpdateOperationsInput | number
+  forks?: Prisma.IntFieldUpdateOperationsInput | number
+  defaultBranch?: Prisma.StringFieldUpdateOperationsInput | string
+  isPrivate?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutRepositoryNestedInput
+}
+
 export type RepositoryCreateWithoutConversationsInput = {
   id?: string
   githubId: bigint | number
@@ -760,6 +873,7 @@ export type RepositoryCreateWithoutConversationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   owner?: Prisma.UserCreateNestedOneWithoutRepositoriesInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutRepositoryInput
 }
 
 export type RepositoryUncheckedCreateWithoutConversationsInput = {
@@ -777,6 +891,7 @@ export type RepositoryUncheckedCreateWithoutConversationsInput = {
   isPrivate?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutRepositoryInput
 }
 
 export type RepositoryCreateOrConnectWithoutConversationsInput = {
@@ -810,6 +925,7 @@ export type RepositoryUpdateWithoutConversationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneWithoutRepositoriesNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutRepositoryNestedInput
 }
 
 export type RepositoryUncheckedUpdateWithoutConversationsInput = {
@@ -827,6 +943,7 @@ export type RepositoryUncheckedUpdateWithoutConversationsInput = {
   isPrivate?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutRepositoryNestedInput
 }
 
 export type RepositoryCreateManyOwnerInput = {
@@ -860,6 +977,7 @@ export type RepositoryUpdateWithoutOwnerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   conversations?: Prisma.ConversationUpdateManyWithoutRepositoryNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutRepositoryNestedInput
 }
 
 export type RepositoryUncheckedUpdateWithoutOwnerInput = {
@@ -877,6 +995,7 @@ export type RepositoryUncheckedUpdateWithoutOwnerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutRepositoryNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutRepositoryNestedInput
 }
 
 export type RepositoryUncheckedUpdateManyWithoutOwnerInput = {
@@ -902,10 +1021,12 @@ export type RepositoryUncheckedUpdateManyWithoutOwnerInput = {
 
 export type RepositoryCountOutputType = {
   conversations: number
+  ideWorkspaces: number
 }
 
 export type RepositoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   conversations?: boolean | RepositoryCountOutputTypeCountConversationsArgs
+  ideWorkspaces?: boolean | RepositoryCountOutputTypeCountIdeWorkspacesArgs
 }
 
 /**
@@ -923,6 +1044,13 @@ export type RepositoryCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
  */
 export type RepositoryCountOutputTypeCountConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ConversationWhereInput
+}
+
+/**
+ * RepositoryCountOutputType without action
+ */
+export type RepositoryCountOutputTypeCountIdeWorkspacesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.IDEWorkspaceWhereInput
 }
 
 
@@ -943,6 +1071,7 @@ export type RepositorySelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   updatedAt?: boolean
   owner?: boolean | Prisma.Repository$ownerArgs<ExtArgs>
   conversations?: boolean | Prisma.Repository$conversationsArgs<ExtArgs>
+  ideWorkspaces?: boolean | Prisma.Repository$ideWorkspacesArgs<ExtArgs>
   _count?: boolean | Prisma.RepositoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["repository"]>
 
@@ -1003,6 +1132,7 @@ export type RepositoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type RepositoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.Repository$ownerArgs<ExtArgs>
   conversations?: boolean | Prisma.Repository$conversationsArgs<ExtArgs>
+  ideWorkspaces?: boolean | Prisma.Repository$ideWorkspacesArgs<ExtArgs>
   _count?: boolean | Prisma.RepositoryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type RepositoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1017,6 +1147,7 @@ export type $RepositoryPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     owner: Prisma.$UserPayload<ExtArgs> | null
     conversations: Prisma.$ConversationPayload<ExtArgs>[]
+    ideWorkspaces: Prisma.$IDEWorkspacePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1429,6 +1560,7 @@ export interface Prisma__RepositoryClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   owner<T extends Prisma.Repository$ownerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Repository$ownerArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   conversations<T extends Prisma.Repository$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Repository$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ideWorkspaces<T extends Prisma.Repository$ideWorkspacesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Repository$ideWorkspacesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IDEWorkspacePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1913,6 +2045,30 @@ export type Repository$conversationsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.ConversationScalarFieldEnum | Prisma.ConversationScalarFieldEnum[]
+}
+
+/**
+ * Repository.ideWorkspaces
+ */
+export type Repository$ideWorkspacesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the IDEWorkspace
+   */
+  select?: Prisma.IDEWorkspaceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the IDEWorkspace
+   */
+  omit?: Prisma.IDEWorkspaceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.IDEWorkspaceInclude<ExtArgs> | null
+  where?: Prisma.IDEWorkspaceWhereInput
+  orderBy?: Prisma.IDEWorkspaceOrderByWithRelationInput | Prisma.IDEWorkspaceOrderByWithRelationInput[]
+  cursor?: Prisma.IDEWorkspaceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.IDEWorkspaceScalarFieldEnum | Prisma.IDEWorkspaceScalarFieldEnum[]
 }
 
 /**

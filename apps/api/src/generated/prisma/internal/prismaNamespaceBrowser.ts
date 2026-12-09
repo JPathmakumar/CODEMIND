@@ -53,9 +53,11 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   GitHubConnection: 'GitHubConnection',
+  NetlifyConnection: 'NetlifyConnection',
   Session: 'Session',
   EmailToken: 'EmailToken',
   Repository: 'Repository',
+  IDEWorkspace: 'IDEWorkspace',
   Conversation: 'Conversation',
   Message: 'Message'
 } as const
@@ -103,6 +105,22 @@ export const GitHubConnectionScalarFieldEnum = {
 export type GitHubConnectionScalarFieldEnum = (typeof GitHubConnectionScalarFieldEnum)[keyof typeof GitHubConnectionScalarFieldEnum]
 
 
+export const NetlifyConnectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  siteId: 'siteId',
+  siteName: 'siteName',
+  siteUrl: 'siteUrl',
+  accessTokenCiphertext: 'accessTokenCiphertext',
+  accessTokenIv: 'accessTokenIv',
+  accessTokenAuthTag: 'accessTokenAuthTag',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NetlifyConnectionScalarFieldEnum = (typeof NetlifyConnectionScalarFieldEnum)[keyof typeof NetlifyConnectionScalarFieldEnum]
+
+
 export const SessionScalarFieldEnum = {
   id: 'id',
   tokenHash: 'tokenHash',
@@ -146,6 +164,22 @@ export const RepositoryScalarFieldEnum = {
 export type RepositoryScalarFieldEnum = (typeof RepositoryScalarFieldEnum)[keyof typeof RepositoryScalarFieldEnum]
 
 
+export const IDEWorkspaceScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  repositoryId: 'repositoryId',
+  name: 'name',
+  layout: 'layout',
+  settings: 'settings',
+  files: 'files',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  archivedAt: 'archivedAt'
+} as const
+
+export type IDEWorkspaceScalarFieldEnum = (typeof IDEWorkspaceScalarFieldEnum)[keyof typeof IDEWorkspaceScalarFieldEnum]
+
+
 export const ConversationScalarFieldEnum = {
   id: 'id',
   ownerId: 'ownerId',
@@ -179,6 +213,13 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullableJsonNullValueInput = {

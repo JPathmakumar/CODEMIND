@@ -24,7 +24,7 @@ export * as $Enums from './enums.js'
 export * from "./enums.js"
 /**
  * ## Prisma Client
- *
+ * 
  * Type-safe database client for TypeScript
  * @example
  * ```
@@ -34,7 +34,7 @@ export * from "./enums.js"
  * // Fetch zero or more Users
  * const users = await prisma.user.findMany()
  * ```
- *
+ * 
  * Read more in our [docs](https://pris.ly/d/client).
  */
 export const PrismaClient = $Class.getPrismaClientClass()
@@ -43,22 +43,27 @@ export { Prisma }
 
 /**
  * Model User
- *
+ * 
  */
 export type User = Prisma.UserModel
 /**
  * Model GitHubConnection
- *
+ * 
  */
 export type GitHubConnection = Prisma.GitHubConnectionModel
 /**
+ * Model NetlifyConnection
+ * 
+ */
+export type NetlifyConnection = Prisma.NetlifyConnectionModel
+/**
  * Model Session
- *
+ * 
  */
 export type Session = Prisma.SessionModel
 /**
  * Model EmailToken
- *
+ * 
  */
 export type EmailToken = Prisma.EmailTokenModel
 /**
@@ -66,6 +71,11 @@ export type EmailToken = Prisma.EmailTokenModel
  * 
  */
 export type Repository = Prisma.RepositoryModel
+/**
+ * Model IDEWorkspace
+ * 
+ */
+export type IDEWorkspace = Prisma.IDEWorkspaceModel
 /**
  * Model Conversation
  * 

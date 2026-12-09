@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.10.0
- * Query Engine version: 0edf323efd1d98336f3f0a68684b56f689b900d3
+ * Prisma Client JS version: 7.10.1
+ * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.10.0",
-  engine: "0edf323efd1d98336f3f0a68684b56f689b900d3"
+  client: "7.10.1",
+  engine: "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8"
 }
 
 /**
@@ -399,9 +399,11 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   User: 'User',
   GitHubConnection: 'GitHubConnection',
+  NetlifyConnection: 'NetlifyConnection',
   Session: 'Session',
   EmailToken: 'EmailToken',
   Repository: 'Repository',
+  IDEWorkspace: 'IDEWorkspace',
   Conversation: 'Conversation',
   Message: 'Message'
 } as const
@@ -419,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "gitHubConnection" | "session" | "emailToken" | "repository" | "conversation" | "message"
+    modelProps: "user" | "gitHubConnection" | "netlifyConnection" | "session" | "emailToken" | "repository" | "iDEWorkspace" | "conversation" | "message"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -568,6 +570,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.GitHubConnectionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.GitHubConnectionCountAggregateOutputType> | number
+        }
+      }
+    }
+    NetlifyConnection: {
+      payload: Prisma.$NetlifyConnectionPayload<ExtArgs>
+      fields: Prisma.NetlifyConnectionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NetlifyConnectionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NetlifyConnectionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NetlifyConnectionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NetlifyConnectionPayload>
+        }
+        findFirst: {
+          args: Prisma.NetlifyConnectionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NetlifyConnectionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NetlifyConnectionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NetlifyConnectionPayload>
+        }
+        findMany: {
+          args: Prisma.NetlifyConnectionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NetlifyConnectionPayload>[]
+        }
+        create: {
+          args: Prisma.NetlifyConnectionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NetlifyConnectionPayload>
+        }
+        createMany: {
+          args: Prisma.NetlifyConnectionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NetlifyConnectionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NetlifyConnectionPayload>[]
+        }
+        delete: {
+          args: Prisma.NetlifyConnectionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NetlifyConnectionPayload>
+        }
+        update: {
+          args: Prisma.NetlifyConnectionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NetlifyConnectionPayload>
+        }
+        deleteMany: {
+          args: Prisma.NetlifyConnectionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NetlifyConnectionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NetlifyConnectionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NetlifyConnectionPayload>[]
+        }
+        upsert: {
+          args: Prisma.NetlifyConnectionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NetlifyConnectionPayload>
+        }
+        aggregate: {
+          args: Prisma.NetlifyConnectionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNetlifyConnection>
+        }
+        groupBy: {
+          args: Prisma.NetlifyConnectionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NetlifyConnectionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NetlifyConnectionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NetlifyConnectionCountAggregateOutputType> | number
         }
       }
     }
@@ -793,6 +869,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    IDEWorkspace: {
+      payload: Prisma.$IDEWorkspacePayload<ExtArgs>
+      fields: Prisma.IDEWorkspaceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.IDEWorkspaceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IDEWorkspacePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.IDEWorkspaceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IDEWorkspacePayload>
+        }
+        findFirst: {
+          args: Prisma.IDEWorkspaceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IDEWorkspacePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.IDEWorkspaceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IDEWorkspacePayload>
+        }
+        findMany: {
+          args: Prisma.IDEWorkspaceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IDEWorkspacePayload>[]
+        }
+        create: {
+          args: Prisma.IDEWorkspaceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IDEWorkspacePayload>
+        }
+        createMany: {
+          args: Prisma.IDEWorkspaceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.IDEWorkspaceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IDEWorkspacePayload>[]
+        }
+        delete: {
+          args: Prisma.IDEWorkspaceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IDEWorkspacePayload>
+        }
+        update: {
+          args: Prisma.IDEWorkspaceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IDEWorkspacePayload>
+        }
+        deleteMany: {
+          args: Prisma.IDEWorkspaceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.IDEWorkspaceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.IDEWorkspaceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IDEWorkspacePayload>[]
+        }
+        upsert: {
+          args: Prisma.IDEWorkspaceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$IDEWorkspacePayload>
+        }
+        aggregate: {
+          args: Prisma.IDEWorkspaceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateIDEWorkspace>
+        }
+        groupBy: {
+          args: Prisma.IDEWorkspaceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IDEWorkspaceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.IDEWorkspaceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.IDEWorkspaceCountAggregateOutputType> | number
+        }
+      }
+    }
     Conversation: {
       payload: Prisma.$ConversationPayload<ExtArgs>
       fields: Prisma.ConversationFieldRefs
@@ -1007,6 +1157,22 @@ export const GitHubConnectionScalarFieldEnum = {
 export type GitHubConnectionScalarFieldEnum = (typeof GitHubConnectionScalarFieldEnum)[keyof typeof GitHubConnectionScalarFieldEnum]
 
 
+export const NetlifyConnectionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  siteId: 'siteId',
+  siteName: 'siteName',
+  siteUrl: 'siteUrl',
+  accessTokenCiphertext: 'accessTokenCiphertext',
+  accessTokenIv: 'accessTokenIv',
+  accessTokenAuthTag: 'accessTokenAuthTag',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NetlifyConnectionScalarFieldEnum = (typeof NetlifyConnectionScalarFieldEnum)[keyof typeof NetlifyConnectionScalarFieldEnum]
+
+
 export const SessionScalarFieldEnum = {
   id: 'id',
   tokenHash: 'tokenHash',
@@ -1050,6 +1216,22 @@ export const RepositoryScalarFieldEnum = {
 export type RepositoryScalarFieldEnum = (typeof RepositoryScalarFieldEnum)[keyof typeof RepositoryScalarFieldEnum]
 
 
+export const IDEWorkspaceScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  repositoryId: 'repositoryId',
+  name: 'name',
+  layout: 'layout',
+  settings: 'settings',
+  files: 'files',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  archivedAt: 'archivedAt'
+} as const
+
+export type IDEWorkspaceScalarFieldEnum = (typeof IDEWorkspaceScalarFieldEnum)[keyof typeof IDEWorkspaceScalarFieldEnum]
+
+
 export const ConversationScalarFieldEnum = {
   id: 'id',
   ownerId: 'ownerId',
@@ -1083,6 +1265,13 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullableJsonNullValueInput = {
@@ -1128,21 +1317,21 @@ export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof Json
  * Reference to a field of type 'String'
  */
 export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
-
+    
 
 
 /**
  * Reference to a field of type 'String[]'
  */
 export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
-
+    
 
 
 /**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-
+    
 
 
 /**
@@ -1202,20 +1391,6 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
- * Reference to a field of type 'MessageRole'
- */
-export type EnumMessageRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageRole'>
-    
-
-
-/**
- * Reference to a field of type 'MessageRole[]'
- */
-export type ListEnumMessageRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageRole[]'>
-    
-
-
-/**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -1226,6 +1401,20 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'MessageRole'
+ */
+export type EnumMessageRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageRole'>
+    
+
+
+/**
+ * Reference to a field of type 'MessageRole[]'
+ */
+export type ListEnumMessageRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MessageRole[]'>
     
 
 
@@ -1395,9 +1584,11 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   gitHubConnection?: Prisma.GitHubConnectionOmit
+  netlifyConnection?: Prisma.NetlifyConnectionOmit
   session?: Prisma.SessionOmit
   emailToken?: Prisma.EmailTokenOmit
   repository?: Prisma.RepositoryOmit
+  iDEWorkspace?: Prisma.IDEWorkspaceOmit
   conversation?: Prisma.ConversationOmit
   message?: Prisma.MessageOmit
 }

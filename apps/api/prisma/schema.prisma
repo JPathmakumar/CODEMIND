@@ -19,7 +19,9 @@ model User {
   emailTokens       EmailToken[]
   repositories      Repository[]
   conversations     Conversation[]
+  ideWorkspaces     IDEWorkspace[]
   githubConnection  GitHubConnection?
+  netlifyConnection NetlifyConnection?
 }
 
 model GitHubConnection {
@@ -31,6 +33,20 @@ model GitHubConnection {
   accessTokenCiphertext String   @db.Text
   accessTokenIv         String
   accessTokenAuthTag    String
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model NetlifyConnection {
+  id                    String   @id @default(uuid())
+  userId                String   @unique
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  siteId                String
+  siteName              String
+  siteUrl               String
+  accessTokenCiphertext String   @db.Text
+  accessTokenIv         String
+  accessTokenAuthTag     String
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
 }
@@ -82,10 +98,29 @@ model Repository {
   updatedAt     DateTime @updatedAt
 
   conversations Conversation[]
+  ideWorkspaces IDEWorkspace[]
 
   @@unique([ownerId, githubId])
   @@unique([ownerId, url])
   @@index([ownerId, createdAt])
+}
+
+model IDEWorkspace {
+  id           String      @id @default(uuid())
+  ownerId      String
+  owner        User        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  repositoryId String?
+  repository   Repository? @relation(fields: [repositoryId], references: [id], onDelete: SetNull)
+  name         String      @default("Untitled workspace")
+  layout       Json        @default("{}")
+  settings     Json        @default("{}")
+  files        Json        @default("{}")
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  archivedAt   DateTime?
+
+  @@index([ownerId, archivedAt, updatedAt])
+  @@index([repositoryId])
 }
 
 enum MessageRole {

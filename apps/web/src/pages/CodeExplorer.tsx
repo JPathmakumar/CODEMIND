@@ -1,500 +1,358 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import Editor, { DiffEditor, loader, type OnMount } from "@monaco-editor/react";
+import * as monaco from "monaco-editor";
+import type { editor } from "monaco-editor";
+import { Braces, ChevronDown, CloudUpload, FileCode2, Folder, GitBranch, GitCommit, MessageSquareText, Moon, PanelLeft, Plus, Save, Search, SplitSquareHorizontal, Sun, Terminal as TerminalIcon, X } from "lucide-react";
+import { createConversation, listRepositories, sendConversationMessage, type RepositoryOption } from "../services/assistant";
+import IdeTerminal from "./IdeTerminal";
+import "./CodeExplorer.css";
 
-import { useEffect, useState } from "react";
-
-import {
-  Folder,
-  FileCode,
-  ChevronRight,
-  Code2,
-  ArrowLeft,
-  Download,
-} from "lucide-react";
-
-import Prism from "prismjs";
-import "prismjs/themes/prism.css";
-import "prismjs/plugins/line-numbers/prism-line-numbers";
-import "prismjs/plugins/line-numbers/prism-line-numbers.css";
-import "prismjs/components/prism-markup";
-import "prismjs/components/prism-css";
-import "prismjs/components/prism-javascript";
-import "prismjs/components/prism-typescript";
-import "prismjs/components/prism-jsx";
-import "prismjs/components/prism-tsx";
-import "prismjs/components/prism-json";
-import "prismjs/components/prism-python";
+loader.config({ monaco });
 
 const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "");
-
-function getLanguageFromFileName(fileName: string): string {
-  const extension = fileName.split(".").pop()?.toLowerCase();
-
-  const languages: Record<string, string> = {
-    js: "javascript",
-    jsx: "jsx",
-    ts: "typescript",
-    tsx: "tsx",
-    json: "json",
-    css: "css",
-    scss: "css",
-    html: "markup",
-    xml: "markup",
-    py: "python",
-  };
-
-  return languages[extension ?? ""] ?? "plaintext";
-}
-
-interface SavedRepository {
-  id: string;
-  name: string;
-  fullName: string;
-  language: string | null;
-}
-
-interface FileEntry {
-  name: string;
-  type: "directory" | "file" | "unsupported";
-  size: number | null;
-}
-
-interface FileMetadata {
-  fileName: string;
-  extension: string;
-  language: string;
-  size: number;
-  lineCount: number;
-}
-
-interface ApiResponse {
-  success?: boolean;
-  message?: string;
-  entries?: FileEntry[];
-  repositories?: SavedRepository[];
-  content?: string;
-  metadata?: FileMetadata;
-}
-
-function formatFileSize(bytes: number): string {
-  if (bytes < 1024) {
-    return `${bytes} B`;
-  }
-
-  if (bytes < 1024 * 1024) {
-    return `${(bytes / 1024).toFixed(1)} KB`;
-  }
-
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
-
-async function readResponse(response: Response): Promise<ApiResponse> {
-  return response.json().catch(() => ({}));
+type Entry = { name: string; type: "directory" | "file" | "unsupported" };
+type Tab = { path: string; content: string; saved: string; group: 0 | 1 };
+type ProposedFile = { path: string; original: string | null; modified: string };
+type NexusProposal = { files: ProposedFile[]; deletions: Array<{ path: string; original: string | null }>; path: string; original: string; modified: string };
+type Workspace = { id: string; name: string; repositoryId: string | null; layout: Record<string, unknown>; settings: Record<string, unknown>; files?: Record<string, string> };
+type Envelope<T> = { success?: boolean; message?: string } & T;
+const languageFor = (path: string) => ({ ts: "typescript", tsx: "typescript", js: "javascript", jsx: "javascript", json: "json", html: "html", css: "css", scss: "scss", md: "markdown", py: "python", java: "java", go: "go", rs: "rust", sql: "sql", yaml: "yaml", yml: "yaml", sh: "shell" }[path.split(".").pop()?.toLowerCase() ?? ""] ?? "plaintext");
+async function api<T>(path: string, init?: RequestInit): Promise<Envelope<T>> {
+  const response = await fetch(`${API_URL}${path}`, { ...init, credentials: "include", headers: { "Content-Type": "application/json", ...init?.headers } });
+  const result = await response.json().catch(() => ({})) as Envelope<T>;
+  if (!response.ok || result.success === false) { const error = new Error(result.message || `Request failed (${response.status})`); Object.assign(error, { status: response.status }); throw error; }
+  return result;
 }
 
 export default function CodeExplorer() {
-  const [repositories, setRepositories] = useState<SavedRepository[]>([]);
-  const [selectedRepository, setSelectedRepository] = useState("");
-  const [entries, setEntries] = useState<FileEntry[]>([]);
-  const [currentPath, setCurrentPath] = useState("");
-
-  const [isLoading, setIsLoading] = useState(true);
-  const [isLoadingFiles, setIsLoadingFiles] = useState(false);
-  const [isPreparingRepository, setIsPreparingRepository] = useState(false);
-
+  const [repos, setRepos] = useState<RepositoryOption[]>([]);
+  const [repoId, setRepoId] = useState("");
+  const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
+  const [workspace, setWorkspace] = useState<Workspace | null>(null);
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [workspaceFiles, setWorkspaceFiles] = useState<Record<string, string>>({});
+  const [deletedFiles, setDeletedFiles] = useState<string[]>([]);
+  const [folder, setFolder] = useState("");
+  const [tabs, setTabs] = useState<Tab[]>([]);
+  const [active, setActive] = useState<[string, string]>(["", ""]);
+  const [split, setSplit] = useState(false);
+  const [sidebar, setSidebar] = useState(true);
+  const [theme, setTheme] = useState<"vs-dark" | "light">("vs-dark");
+  const [status, setStatus] = useState("Ready");
   const [error, setError] = useState("");
-
-  const [selectedFile, setSelectedFile] = useState("");
-  const [fileContent, setFileContent] = useState("");
-  const [isLoadingContent, setIsLoadingContent] = useState(false);
-
-  const [fileMetadata, setFileMetadata] =
-    useState<FileMetadata | null>(null);
-
+  const [aiOpen, setAiOpen] = useState(false);
+  const [aiPrompt, setAiPrompt] = useState("");
+  const [proposal, setProposal] = useState<NexusProposal | null>(null);
+  const [proposalPath, setProposalPath] = useState("");
+  const [lastUndo, setLastUndo] = useState<{ files: ProposedFile[]; deletedFiles: string[] } | null>(null);
+  const [quickOpen, setQuickOpen] = useState(false);
+  const [quickQuery, setQuickQuery] = useState("");
+  const [contextMenu, setContextMenu] = useState<{ path: string; x: number; y: number } | null>(null);
+  const [terminalOpen, setTerminalOpen] = useState(false);
+  const [sandboxNetwork, setSandboxNetwork] = useState(false);
+  const [markers, setMarkers] = useState<editor.IMarker[]>([]);
+  const [problemsOpen, setProblemsOpen] = useState(false);
+  const [commitOpen, setCommitOpen] = useState(false);
+  const [commitMessage, setCommitMessage] = useState("Update workspace");
+  const [netlifyConnection, setNetlifyConnection] = useState<{ siteId: string; siteName: string; siteUrl: string } | null>(null);
+  const [netlifyOpen, setNetlifyOpen] = useState(false);
+  const [netlifyToken, setNetlifyToken] = useState("");
+  const [netlifySiteId, setNetlifySiteId] = useState("");
+  const [buildCommand, setBuildCommand] = useState("npm run build");
+  const [outputDirectory, setOutputDirectory] = useState("dist");
+  const [agentsOpen, setAgentsOpen] = useState(false);
+  const [agentTask, setAgentTask] = useState("Review this workspace and help with the current task");
+  const [agentReports, setAgentReports] = useState<Array<{ agent: string; title: string; report: string }>>([]);
+  const [agentsLoading, setAgentsLoading] = useState(false);
+  const editors = useRef<Array<editor.IStandaloneCodeEditor | null>>([null, null]);
+  const tabsRef = useRef<Tab[]>([]);
+  const saveTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+  const persistTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const current = useMemo(() => tabs.find((tab) => tab.path === active[0]), [tabs, active]);
+  useEffect(() => { tabsRef.current = tabs; }, [tabs]);
   useEffect(() => {
-    if (!fileContent || !selectedFile) return;
-
-    Prism.highlightAll();
-  }, [fileContent, selectedFile]);
-
-  // Load saved repositories.
-  useEffect(() => {
-    async function fetchRepositories() {
-      try {
-        const response = await fetch(`${API_URL}/repositories`, { credentials: "include" });
-        const data = await readResponse(response);
-
-        if (!response.ok || !data.success) {
-          throw new Error(
-            data.message || "Unable to load repositories."
-          );
-        }
-
-        setRepositories(data.repositories ?? []);
-      } catch (err) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Unable to load repositories."
-        );
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    fetchRepositories();
+    const subscription = monaco.editor.onDidChangeMarkers((resources) => {
+      const activePaths = tabsRef.current.map((tab) => tab.path);
+      const next = resources.flatMap((resource) => activePaths.some((path) => decodeURIComponent(resource.path).replace(/^\//, "").endsWith(path)) ? monaco.editor.getModelMarkers({ resource }) : []);
+      setMarkers(next);
+    });
+    return () => subscription.dispose();
   }, []);
 
-  // Load a directory. If the repository has not been downloaded,
-  // download it automatically and retry the directory request.
+  useEffect(() => { void listRepositories().then(setRepos).catch((e) => setError(e.message)); }, []);
+  useEffect(() => { void api<{ connection: { siteId: string; siteName: string; siteUrl: string } | null }>("/ide/netlify/connection").then(({ connection }) => setNetlifyConnection(connection)).catch(() => undefined); }, []);
   useEffect(() => {
-    if (!selectedRepository) {
-      setEntries([]);
-      setIsLoadingFiles(false);
-      setIsPreparingRepository(false);
-      return;
+    if (!repoId) { setWorkspaces([]); setWorkspace(null); return; }
+    let alive = true;
+    void api<{ workspaces: Workspace[] }>("/ide/workspaces").then(({ workspaces: list }) => {
+      if (!alive) return;
+      setWorkspaces(list);
+      const found = list.find((item) => item.repositoryId === repoId);
+      if (found) setWorkspace(found);
+      else void api<{ workspace: Workspace }>("/ide/workspaces", { method: "POST", body: JSON.stringify({ name: repos.find((item) => item.id === repoId)?.fullName ?? "Workspace", repositoryId: repoId }) }).then(({ workspace: created }) => { if (alive) { setWorkspace(created); setWorkspaces((old) => [created, ...old]); } }).catch((e) => setError(e.message));
+    }).catch((e) => setError(e.message));
+    return () => { alive = false; };
+  }, [repoId, repos]);
+  useEffect(() => {
+    if (!workspace) { setTabs([]); setActive(["", ""]); setWorkspaceFiles({}); setDeletedFiles([]); return; }
+    const layout = workspace.layout as { tabs?: string[]; active?: [string, string]; split?: boolean; folder?: string };
+    const settings = workspace.settings as { theme?: "vs-dark" | "light"; sandboxNetwork?: string };
+    setFolder(layout.folder ?? ""); setSplit(Boolean(layout.split)); setActive(layout.active ?? [layout.tabs?.[0] ?? "", ""]); setTheme(settings.theme ?? "vs-dark");
+    setSandboxNetwork(settings.sandboxNetwork === "enabled");
+    let alive = true;
+    void api<{ files: Record<string, string>; deletedFiles: string[] }>(`/ide/workspaces/${workspace.id}/files`).then(async ({ files, deletedFiles: deleted }) => {
+      if (alive) setWorkspaceFiles(files);
+      if (alive) setDeletedFiles(deleted);
+      const restored = await Promise.all((layout.tabs ?? []).map(async (path) => {
+        if (files[path] !== undefined) return { path, content: files[path], saved: files[path], group: (layout.active?.[1] === path ? 1 : 0) as 0 | 1 };
+        if (deleted.includes(path)) return null;
+        try { const q = new URLSearchParams({ path }); const r = await api<{ content: string }>(`/files/${repoId}/content?${q}`); return { path, content: r.content, saved: r.content, group: (layout.active?.[1] === path ? 1 : 0) as 0 | 1 }; } catch { return null; }
+      }));
+      if (alive) setTabs(restored.filter((item): item is Tab => item !== null));
+    }).catch((e) => setError(e.message));
+    return () => { alive = false; };
+  }, [workspace?.id]);
+  useEffect(() => {
+    if (!repoId) { setEntries([]); return; }
+    const q = new URLSearchParams(); if (folder) q.set("path", folder);
+    void api<{ entries: Entry[] }>(`/files/${repoId}?${q}`).then(({ entries: data }) => setEntries(data)).catch((e) => setError(e.message));
+  }, [repoId, folder]);
+
+  const visibleEntries = useMemo(() => {
+    const prefix = folder ? `${folder}/` : "";
+    const deletedNames = new Set(deletedFiles.filter((path) => path.startsWith(prefix) && !path.slice(prefix.length).includes("/")).map((path) => path.slice(prefix.length)));
+    const merged = new Map(entries.filter((entry) => !deletedNames.has(entry.name)).map((entry) => [entry.name, entry]));
+    for (const path of Object.keys(workspaceFiles)) {
+      if (!path.startsWith(prefix)) continue;
+      const remainder = path.slice(prefix.length);
+      if (!remainder) continue;
+      const [name, ...rest] = remainder.split("/");
+      const existing = merged.get(name);
+      if (!existing || rest.length) merged.set(name, { name, type: rest.length || existing?.type === "directory" ? "directory" : "file" });
     }
+    return [...merged.values()].sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : a.type === "directory" ? -1 : 1));
+  }, [entries, workspaceFiles, folder, deletedFiles]);
 
-    let cancelled = false;
+  const persistLayout = useCallback((nextTabs: Tab[], nextActive: [string, string], nextSplit: boolean, nextFolder = folder) => {
+    if (!workspace) return;
+    if (persistTimer.current) clearTimeout(persistTimer.current);
+     persistTimer.current = setTimeout(() => void api(`/ide/workspaces/${workspace.id}`, { method: "PATCH", body: JSON.stringify({ layout: { tabs: nextTabs.map((item) => item.path), active: nextActive, split: nextSplit, folder: nextFolder }, settings: { ...workspace.settings, theme, sandboxNetwork: sandboxNetwork ? "enabled" : "disabled" } }) }).catch((e) => setError(e.message)), 300);
+  }, [workspace, folder, theme, sandboxNetwork]);
 
-    async function fetchFiles() {
-      setIsLoadingFiles(true);
-      setIsPreparingRepository(false);
-      setError("");
-
-      try {
-        const params = new URLSearchParams();
-
-        if (currentPath) {
-          params.set("path", currentPath);
-        }
-
-        const filesUrl =
-          `${API_URL}/files/${selectedRepository}?${params}`;
-
-        let response = await fetch(filesUrl, { credentials: "include" });
-        let data = await readResponse(response);
-
-        // A missing root directory usually means the source code
-        // has not been downloaded yet.
-        if (
-          response.status === 404 &&
-          data.message === "Directory not found." &&
-          currentPath === ""
-        ) {
-          if (cancelled) return;
-
-          setIsPreparingRepository(true);
-
-          const downloadResponse = await fetch(
-            `${API_URL}/repositories/${selectedRepository}/download`,
-            {
-              method: "POST",
-              credentials: "include",
-            }
-          );
-
-          const downloadData = await readResponse(downloadResponse);
-
-          if (
-            !downloadResponse.ok ||
-            downloadData.success === false
-          ) {
-            throw new Error(
-              downloadData.message ||
-                "Unable to download repository source files."
-            );
-          }
-
-          if (cancelled) return;
-
-          // Download completed. Try loading the repository root again.
-          response = await fetch(filesUrl, { credentials: "include" });
-          data = await readResponse(response);
-        }
-
-        if (cancelled) return;
-
-        if (!response.ok || !data.success) {
-          throw new Error(
-            data.message || "Unable to load repository files."
-          );
-        }
-
-        setEntries(data.entries ?? []);
-      } catch (err) {
-        if (cancelled) return;
-
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Unable to load repository files."
-        );
-
-        setEntries([]);
-      } finally {
-        if (!cancelled) {
-          setIsLoadingFiles(false);
-          setIsPreparingRepository(false);
-        }
-      }
-    }
-
-    fetchFiles();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [selectedRepository, currentPath]);
-
-  function openFolder(folderName: string) {
-    setCurrentPath((previousPath) =>
-      previousPath
-        ? `${previousPath}/${folderName}`
-        : folderName
-    );
-
-    setSelectedFile("");
-    setFileContent("");
-    setFileMetadata(null);
-    setError("");
-  }
-
-  function goBack() {
-    setCurrentPath((previousPath) => {
-      const segments = previousPath.split("/");
-      segments.pop();
-      return segments.join("/");
-    });
-
-    setSelectedFile("");
-    setFileContent("");
-    setFileMetadata(null);
-    setError("");
-  }
-
-  function selectRepository(repositoryId: string) {
-    setSelectedRepository(repositoryId);
-    setCurrentPath("");
-    setEntries([]);
-    setSelectedFile("");
-    setFileContent("");
-    setFileMetadata(null);
-    setError("");
-  }
-
-  async function openFile(fileName: string) {
-    if (!selectedRepository) return;
-
-    const filePath = currentPath
-      ? `${currentPath}/${fileName}`
-      : fileName;
-
-    setSelectedFile(filePath);
-    setIsLoadingContent(true);
-    setFileContent("");
-    setFileMetadata(null);
-    setError("");
-
+  const openFile = useCallback(async (path: string, group: 0 | 1 = 0) => {
     try {
-      const params = new URLSearchParams();
-      params.set("path", filePath);
+      let content: string;
+      const persisted = workspace ? await api<{ files: Record<string, string> }>(`/ide/workspaces/${workspace.id}/files`) : null;
+      if (persisted?.files[path] !== undefined) content = persisted.files[path];
+      else { const q = new URLSearchParams({ path }); content = (await api<{ content: string }>(`/files/${repoId}/content?${q}`)).content; }
+      setTabs((old) => { const next = old.some((item) => item.path === path) ? old.map((item) => item.path === path ? { ...item, group } : item) : [...old, { path, content, saved: content, group }]; const act: [string, string] = [...active]; act[group] = path; setActive(act); persistLayout(next, act, split); return next; });
+      setError("");
+    } catch (e) { setError(e instanceof Error ? e.message : "Could not open file"); }
+  }, [workspace, repoId, active, persistLayout, split]);
 
-      const response = await fetch(
-        `${API_URL}/files/${selectedRepository}/content?${params}`
-        , { credentials: "include" }
-      );
+  const saveFile = useCallback(async (path: string) => {
+    const tab = tabsRef.current.find((item) => item.path === path); if (!tab || !workspace) return;
+    setStatus("Saving…");
+    try {
+      await api(`/ide/workspaces/${workspace.id}/files`, { method: "PUT", body: JSON.stringify({ path, content: tab.content }) });
+      setWorkspaceFiles((old) => ({ ...old, [path]: tab.content }));
+      setTabs((old) => old.map((item) => item.path === path ? { ...item, saved: tab.content } : item)); setStatus(`Saved ${path}`);
+    } catch (e) { setStatus("Save failed"); setError(e instanceof Error ? e.message : "Could not save file"); }
+  }, [tabs, workspace]);
 
-      const data = await readResponse(response);
-
-      if (!response.ok || !data.success) {
-        throw new Error(
-          data.message || "Unable to read file."
-        );
+  const changeCode = useCallback((path: string, value: string) => {
+    setTabs((old) => old.map((item) => item.path === path ? { ...item, content: value } : item));
+    if (saveTimers.current[path]) clearTimeout(saveTimers.current[path]);
+    saveTimers.current[path] = setTimeout(() => void saveFile(path), 1200);
+  }, [saveFile]);
+  const bindEditor = (group: 0 | 1): OnMount => (instance, monaco) => {
+    editors.current[group] = instance;
+    instance.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => { const path = active[group]; if (path) void saveFile(path); });
+    instance.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyB, () => setSidebar((open) => !open));
+    instance.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyP, () => { setQuickQuery(""); setQuickOpen(true); });
+  };
+  function activate(path: string, group: 0 | 1) { setActive((old) => { const next: [string, string] = [...old]; next[group] = path; persistLayout(tabs, next, split); return next; }); }
+  function closeTab(path: string) {
+    const next = tabs.filter((item) => item.path !== path); const act: [string, string] = [...active].map((p) => p === path ? (next.find((item) => item.group === 0)?.path ?? "") : p) as [string, string];
+    setTabs(next); setActive(act); persistLayout(next, act, split);
+  }
+  async function createWorkspaceFile() {
+    if (!workspace) return;
+    const path = window.prompt("New workspace file path", folder ? `${folder}/new-file.ts` : "new-file.ts");
+    if (!path) return;
+    try {
+      await api(`/ide/workspaces/${workspace.id}/files`, { method: "PUT", body: JSON.stringify({ path, content: "" }) });
+      setWorkspaceFiles((old) => ({ ...old, [path]: "" }));
+      setDeletedFiles((old) => old.filter((item) => item !== path));
+      await openFile(path);
+      setStatus(`Created ${path}`);
+    } catch (e) { setError(e instanceof Error ? e.message : "Could not create workspace file"); }
+  }
+  async function renameWorkspaceFile(path: string) {
+    if (!workspace) return;
+    const toPath = window.prompt("Rename workspace file", path);
+    if (!toPath || toPath === path) return;
+    try {
+      await api(`/ide/workspaces/${workspace.id}/files/rename`, { method: "POST", body: JSON.stringify({ fromPath: path, toPath }) });
+      setWorkspaceFiles((old) => { const next = { ...old, [toPath]: old[path] }; delete next[path]; return next; });
+      setDeletedFiles((old) => [...new Set([...old, path])].filter((item) => item !== toPath));
+      const nextTabs = tabs.map((item) => item.path === path ? { ...item, path: toPath } : item);
+      const nextActive = active.map((item) => item === path ? toPath : item) as [string, string];
+      setTabs(nextTabs); setActive(nextActive); persistLayout(nextTabs, nextActive, split);
+      setStatus(`Renamed ${path}`);
+    } catch (e) { setError(e instanceof Error ? e.message : "Could not rename workspace file"); }
+  }
+  async function deleteWorkspaceFile(path: string) {
+    if (!workspace || !window.confirm(`Delete workspace file ${path}?`)) return;
+    try {
+      await api(`/ide/workspaces/${workspace.id}/files?${new URLSearchParams({ path })}`, { method: "DELETE" });
+      setWorkspaceFiles((old) => { const next = { ...old }; delete next[path]; return next; });
+      setDeletedFiles((old) => [...new Set([...old, path])]);
+      closeTab(path);
+      setStatus(`Deleted ${path}`);
+    } catch (e) { setError(e instanceof Error ? e.message : "Could not delete workspace file"); }
+  }
+  async function toggleSandboxNetwork() {
+    if (!workspace) return;
+    const enabled = !sandboxNetwork;
+    try {
+      await api(`/ide/execution/${workspace.id}/network`, { method: "PATCH", body: JSON.stringify({ enabled }) });
+      setSandboxNetwork(enabled);
+      setStatus(enabled ? "Sandbox network enabled" : "Sandbox network disabled");
+    } catch (e) { setError(e instanceof Error ? e.message : "Could not update sandbox network access"); }
+  }
+  async function syncSandboxFiles() {
+    if (!workspace) return;
+    const result = await api<{ files: Record<string, string>; deletedFiles: string[]; syncedFiles: number }>(`/ide/execution/${workspace.id}/sync`, { method: "POST" });
+    setWorkspaceFiles(result.files); setDeletedFiles(result.deletedFiles);
+    setTabs((old) => old.filter((tab) => !result.deletedFiles.includes(tab.path)).map((tab) => result.files[tab.path] === undefined ? tab : { ...tab, content: result.files[tab.path], saved: result.files[tab.path] }));
+    setStatus(`Synced ${result.syncedFiles} file changes from sandbox`);
+  }
+  async function commitToGitHub(event: FormEvent) {
+    event.preventDefault();
+    if (!workspace || !commitMessage.trim()) return;
+    try {
+      const files = Object.fromEntries(tabs.map(({ path, content }) => [path, content]));
+      for (const tab of tabs) if (tab.content !== tab.saved) await api(`/ide/workspaces/${workspace.id}/files`, { method: "PUT", body: JSON.stringify({ path: tab.path, content: tab.content }) });
+      const result = await api<{ commit: { sha: string; url: string; branch: string; files: number; deletedFiles: number } }>(`/ide/github/${workspace.id}/commit`, { method: "POST", body: JSON.stringify({ message: commitMessage, files, deletedFiles }) });
+      setTabs((old) => old.map((tab) => ({ ...tab, saved: tab.content })));
+      setWorkspaceFiles((old) => ({ ...old, ...files }));
+      setCommitOpen(false);
+      setStatus(`Committed ${result.commit.sha.slice(0, 7)} to ${result.commit.branch}`);
+      window.open(result.commit.url, "_blank", "noopener,noreferrer");
+    } catch (e) { setError(e instanceof Error ? e.message : "GitHub commit failed"); }
+  }
+  async function connectNetlify(event: FormEvent) {
+    event.preventDefault();
+    try {
+      const result = await api<{ connection: { siteId: string; siteName: string; siteUrl: string } }>("/ide/netlify/connection", { method: "PUT", body: JSON.stringify({ token: netlifyToken, siteId: netlifySiteId }) });
+      setNetlifyConnection(result.connection); setNetlifyToken(""); setNetlifySiteId(""); setStatus(`Connected Netlify site ${result.connection.siteName}`);
+    } catch (e) { setError(e instanceof Error ? e.message : "Netlify connection failed"); }
+  }
+  async function deployToNetlify(event: FormEvent) {
+    event.preventDefault();
+    if (!workspace) return;
+    try {
+      const result = await api<{ deploy: { id: string; state: string; url: string } }>(`/ide/netlify/workspaces/${workspace.id}/deploy`, { method: "POST", body: JSON.stringify({ buildCommand, outputDirectory }) });
+      setNetlifyOpen(false); setStatus(`Netlify deploy ${result.deploy.state}`); window.open(result.deploy.url, "_blank", "noopener,noreferrer");
+    } catch (e) { setError(e instanceof Error ? e.message : "Netlify deploy failed"); }
+  }
+  async function disconnectNetlify() {
+    try { await api("/ide/netlify/connection", { method: "DELETE" }); setNetlifyConnection(null); setNetlifyToken(""); setNetlifySiteId(""); setStatus("Netlify disconnected"); }
+    catch (e) { setError(e instanceof Error ? e.message : "Could not disconnect Netlify"); }
+  }
+  async function runNexusAgents(event: FormEvent) {
+    event.preventDefault();
+    if (!workspace) return;
+    setAgentsLoading(true);
+    try {
+      const safeTabs = tabs.filter(({ path }) => !path.split("/").some((part) => /^\.env(?:\.|$)/i.test(part) || [".npmrc", ".netrc", ".git-credentials"].includes(part.toLowerCase())));
+      const result = await api<{ reports: Array<{ agent: string; title: string; report: string }> }>(`/ide/agents/${workspace.id}/review`, { method: "POST", body: JSON.stringify({ task: agentTask, files: safeTabs.slice(0, 8).map(({ path, content }) => ({ path, content: content.slice(0, 40_000) })) }) });
+      setAgentReports(result.reports);
+    } catch (e) { setError(e instanceof Error ? e.message : "NEXUS agents could not complete the review"); }
+    finally { setAgentsLoading(false); }
+  }
+  async function requestAIEdit() {
+    if (!current || !aiPrompt.trim() || !repoId) return;
+    if (current.path.split("/").some((part) => /^\.env(?:\.|$)/i.test(part) || [".npmrc", ".netrc", ".git-credentials"].includes(part.toLowerCase()))) { setError("NEXUS editing is disabled for credential files so their contents stay private."); return; }
+    setStatus("NEXUS is preparing an edit…");
+    try {
+      const conversation = await createConversation(repoId);
+      const activeEditor = editors.current[active[1] === current.path && split ? 1 : 0];
+      const selection = activeEditor?.getSelection();
+      const selected = selection && !selection.isEmpty() ? activeEditor?.getModel()?.getValueInRange(selection) ?? "" : "";
+      const prompt = `You are CODEMIND NEXUS. Return ONLY JSON: {"files":[{"path":"relative/path","content":"complete contents"}],"deletions":["relative/path"]}. Max 20 paths; do not use absolute paths, traversal, .env, .npmrc, or credential files. Apply: ${aiPrompt}\n\nSelected code:\n${selected}\n\nCurrent file ${current.path}:\n${current.content}`;
+      const result = await sendConversationMessage(conversation.id, prompt, crypto.randomUUID());
+      const raw = result.assistantMessage.content.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+      const parsed = JSON.parse(raw) as { files?: Array<{ path?: unknown; content?: unknown }>; deletions?: unknown[] };
+      if (!Array.isArray(parsed.files) || !Array.isArray(parsed.deletions ?? []) || parsed.files.length + (parsed.deletions?.length ?? 0) < 1 || parsed.files.length + (parsed.deletions?.length ?? 0) > 20) throw new Error("NEXUS returned an invalid change set. Try a more focused request.");
+      const safePath = (path: string) => !path.includes("\\") && !path.startsWith("/") && path.split("/").every((part) => part && part !== "." && part !== "..") && !path.split("/").some((part) => /^\.env(?:\.|$)/i.test(part) || [".npmrc", ".netrc", ".git-credentials"].includes(part.toLowerCase()));
+      const originalFor = async (path: string) => {
+        const openFile = tabs.find((tab) => tab.path === path)?.content;
+        if (openFile !== undefined) return openFile;
+        if (workspaceFiles[path] !== undefined) return workspaceFiles[path];
+        try { return (await api<{ content: string }>(`/files/${repoId}/content?${new URLSearchParams({ path })}`)).content; }
+        catch (error) { if (error instanceof Error && "status" in error && error.status === 404) return null; throw error; }
+      };
+      const files: ProposedFile[] = [];
+      for (const item of parsed.files) {
+        if (typeof item.path !== "string" || typeof item.content !== "string" || item.content.length > 1_000_000 || !safePath(item.path)) throw new Error("NEXUS proposed an unsafe path or oversized file.");
+        files.push({ path: item.path, original: await originalFor(item.path), modified: item.content });
       }
-
-      setFileContent(data.content ?? "");
-      setFileMetadata(data.metadata ?? null);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to read file."
-      );
-    } finally {
-      setIsLoadingContent(false);
-    }
+      const deletions: NexusProposal["deletions"] = [];
+      for (const path of parsed.deletions ?? []) {
+        if (typeof path !== "string" || !safePath(path)) throw new Error("NEXUS proposed an unsafe deletion path.");
+        deletions.push({ path, original: await originalFor(path) });
+      }
+      const first = files[0]; const firstDeletion = deletions[0];
+      setProposal({ files, deletions, path: first?.path ?? firstDeletion?.path ?? "", original: first?.original ?? firstDeletion?.original ?? "", modified: first?.modified ?? "" }); setProposalPath(first?.path ?? firstDeletion?.path ?? ""); setAiOpen(false); setStatus(`Review ${files.length + deletions.length} proposed changes`);
+    } catch (e) { setError(e instanceof Error ? e.message : "NEXUS could not propose an edit"); setStatus("Ready"); }
+  }
+  async function applyProposal() {
+    if (!proposal || !workspace) return;
+    const applied = proposal;
+    const inverseFiles = [...applied.files.filter((file) => file.original !== null).map((file) => ({ path: file.path, content: file.original! })), ...applied.deletions.filter((file) => file.original !== null).map((file) => ({ path: file.path, content: file.original! }))];
+    const inverseDeleted = applied.files.filter((file) => file.original === null).map((file) => file.path);
+    try {
+      await api(`/ide/workspaces/${workspace.id}/files/batch`, { method: "PUT", body: JSON.stringify({ files: applied.files.map(({ path, modified }) => ({ path, content: modified })), deletedFiles: applied.deletions.map(({ path }) => path) }) });
+      setLastUndo({ files: inverseFiles.map(({ path, content }) => ({ path, original: null, modified: content })), deletedFiles: inverseDeleted });
+      setTabs((old) => old.map((item) => { const change = applied.files.find((file) => file.path === item.path); return change ? { ...item, content: change.modified, saved: change.modified } : item; }).filter((item) => !applied.deletions.some((file) => file.path === item.path)));
+      setWorkspaceFiles((old) => { const next = { ...old }; for (const file of applied.files) next[file.path] = file.modified; for (const file of applied.deletions) delete next[file.path]; return next; });
+      setDeletedFiles((old) => [...new Set([...old.filter((path) => !applied.files.some((file) => file.path === path)), ...applied.deletions.map((file) => file.path)])]);
+      setProposal(null); setStatus(`Applied ${applied.files.length + applied.deletions.length} reviewed changes`);
+    } catch (e) { setStatus("Apply failed"); setError(e instanceof Error ? e.message : "Could not apply the proposal"); }
   }
 
-  return (
-    <div className="code-explorer">
-      <header className="explorer-header">
-        <div>
-          <p className="eyebrow">DEVELOPMENT WORKSPACE</p>
-          <h1>Code Explorer</h1>
-          <p>Browse and understand your repository.</p>
-        </div>
-      </header>
+  async function undoLastNexusChange() {
+    if (!workspace || !lastUndo) return;
+    try {
+      await api(`/ide/workspaces/${workspace.id}/files/batch`, { method: "PUT", body: JSON.stringify({ files: lastUndo.files.map(({ path, modified }) => ({ path, content: modified })), deletedFiles: lastUndo.deletedFiles }) });
+      setWorkspaceFiles((old) => { const next = { ...old }; for (const file of lastUndo.files) next[file.path] = file.modified; for (const path of lastUndo.deletedFiles) delete next[path]; return next; });
+      setDeletedFiles((old) => [...new Set([...old.filter((path) => !lastUndo.files.some((file) => file.path === path)), ...lastUndo.deletedFiles])]);
+      setTabs((old) => old.map((item) => { const change = lastUndo.files.find((file) => file.path === item.path); return change ? { ...item, content: change.modified, saved: change.modified } : item; }).filter((item) => !lastUndo.deletedFiles.includes(item.path)));
+      setLastUndo(null); setStatus("Undid the last NEXUS change");
+    } catch (e) { setError(e instanceof Error ? e.message : "Could not undo the last NEXUS change"); }
+  }
 
-      <div className="explorer-layout">
-        <aside className="explorer-sidebar">
-          <h3>EXPLORER</h3>
+  const editorPane = (group: 0 | 1) => {
+    const file = tabs.find((item) => item.path === active[group] && item.group === group);
+    return <section className="ide-group" key={group}>
+      <div className="ide-tabs">{tabs.filter((item) => item.group === group).map((item) => <div key={item.path} className={`ide-tab ${active[group] === item.path ? "active" : ""}`} onClick={() => activate(item.path, group)} onContextMenu={(event) => { event.preventDefault(); setContextMenu({ path: item.path, x: event.clientX, y: event.clientY }); }}><FileCode2 size={13} /><span title={item.path}>{item.path.split("/").pop()}{item.content !== item.saved && <i>●</i>}</span><button onClick={(event) => { event.stopPropagation(); closeTab(item.path); }} aria-label={`Close ${item.path}`}><X size={13} /></button></div>)}<button className="ide-tab-add" onClick={() => setFolder("")} title="Browse files"><Plus size={14} /></button></div>
+      {file ? <Editor key={file.path} path={file.path} language={languageFor(file.path)} theme={theme} value={file.content} onChange={(value) => changeCode(file.path, value ?? "")} onMount={bindEditor(group)} height="100%" options={{ automaticLayout: true, minimap: { enabled: true }, lineNumbers: "on", folding: true, scrollBeyondLastLine: false, tabSize: 2, wordWrap: "off", suggestOnTriggerCharacters: true, quickSuggestions: true, formatOnPaste: true, formatOnType: true, renderWhitespace: "selection", bracketPairColorization: { enabled: true }, fontFamily: "Cascadia Code, Consolas, monospace", fontSize: 13, padding: { top: 10 } }} /> : <div className="ide-empty"><Braces size={28} /><p>Open a file to start editing</p><small>Ctrl+P file navigation · Ctrl+Shift+F search</small></div>}
+    </section>;
+  };
 
-          {isLoading ? (
-            <p>Loading repositories...</p>
-          ) : error && !selectedRepository ? (
-            <p>{error}</p>
-          ) : (
-            <select
-              value={selectedRepository}
-              onChange={(event) =>
-                selectRepository(event.target.value)
-              }
-            >
-              <option value="">Select a repository</option>
-
-              {repositories.map((repository) => (
-                <option key={repository.id} value={repository.id}>
-                  {repository.fullName}
-                </option>
-              ))}
-            </select>
-          )}
-
-          {selectedRepository && (
-            <div className="file-tree">
-              <div className="file-tree-heading">
-                <strong>FILES</strong>
-
-                {currentPath && (
-                  <button onClick={goBack} title="Go back">
-                    <ArrowLeft size={15} />
-                  </button>
-                )}
-              </div>
-
-              {isPreparingRepository ? (
-                <div className="editor-message">
-                  <Download size={20} />
-                  <p>Downloading and preparing repository...</p>
-                  <p>
-                    CODEMIND is retrieving the source files.
-                    This may take a moment for large repositories.
-                  </p>
-                </div>
-              ) : isLoadingFiles ? (
-                <p>Loading files...</p>
-              ) : error ? (
-                <div className="editor-message">
-                  <p>{error}</p>
-                </div>
-              ) : entries.length === 0 ? (
-                <p>This folder is empty.</p>
-              ) : (
-                entries.map((entry) => (
-                  <button
-                    key={entry.name}
-                    className="file-tree-item"
-                    disabled={entry.type === "unsupported"}
-                    onClick={() => {
-                      if (entry.type === "directory") {
-                        openFolder(entry.name);
-                      } else if (entry.type === "file") {
-                        openFile(entry.name);
-                      }
-                    }}
-                  >
-                    {entry.type === "directory" ? (
-                      <>
-                        <ChevronRight size={14} />
-                        <Folder size={16} />
-                      </>
-                    ) : (
-                      <>
-                        <span className="file-tree-spacer" />
-                        <FileCode size={16} />
-                      </>
-                    )}
-
-                    <span>{entry.name}</span>
-                  </button>
-                ))
-              )}
-            </div>
-          )}
-        </aside>
-
-        <main className="code-editor">
-          {selectedFile ? (
-            <div className="editor-content">
-              <div className="editor-tab">
-                <FileCode size={16} />
-                <span>{selectedFile}</span>
-              </div>
-
-              {isLoadingContent ? (
-                <p className="editor-message">
-                  Loading source code...
-                </p>
-              ) : error ? (
-                <p className="editor-message">{error}</p>
-              ) : (
-                <>
-                  {fileMetadata && (
-                    <div className="file-metadata">
-                      <div className="file-metadata-item">
-                        <span>LANGUAGE</span>
-                        <strong>{fileMetadata.language}</strong>
-                      </div>
-
-                      <div className="file-metadata-item">
-                        <span>EXTENSION</span>
-                        <strong>
-                          {fileMetadata.extension === "none"
-                            ? "No extension"
-                            : `.${fileMetadata.extension}`}
-                        </strong>
-                      </div>
-
-                      <div className="file-metadata-item">
-                        <span>FILE SIZE</span>
-                        <strong>
-                          {formatFileSize(fileMetadata.size)}
-                        </strong>
-                      </div>
-
-                      <div className="file-metadata-item">
-                        <span>LINES</span>
-                        <strong>{fileMetadata.lineCount}</strong>
-                      </div>
-                    </div>
-                  )}
-
-                  <pre className="code-content line-numbers">
-                    <code
-                      className={`language-${getLanguageFromFileName(
-                        selectedFile.split("/").pop() ?? selectedFile
-                      )}`}
-                    >
-                      {fileContent}
-                    </code>
-                  </pre>
-                </>
-              )}
-            </div>
-          ) : (
-            <div className="editor-welcome">
-              <Code2 size={48} />
-              <h2>Welcome to Code Explorer</h2>
-              <p>
-                {selectedRepository
-                  ? isPreparingRepository
-                    ? "Preparing your repository source files..."
-                    : "Select a file to start exploring."
-                  : "Select a repository to start exploring."}
-              </p>
-            </div>
-          )}
-        </main>
-      </div>
-    </div>
-  );
+  return <div className={`ide-shell ${theme === "light" ? "ide-light" : ""}`}>
+    <header className="ide-toolbar"><div className="ide-brand"><Braces size={17} /><strong>CODEMIND</strong><span>IDE</span></div><button onClick={() => setSidebar((value) => !value)} title="Toggle explorer (Ctrl+B)"><PanelLeft size={16} /></button><label className="ide-repo"><GitBranch size={14} /><select value={repoId} onChange={(e) => setRepoId(e.target.value)}><option value="">Choose repository</option>{repos.map((repo) => <option key={repo.id} value={repo.id}>{repo.fullName}</option>)}</select><ChevronDown size={13} /></label><div className="ide-spacer"/><button onClick={() => current && void saveFile(current.path)} title="Save (Ctrl+S)"><Save size={15} /></button><button onClick={() => { void editors.current[active[0] ? 0 : 1]?.getAction("editor.action.formatDocument")?.run(); }} title="Format document"><Braces size={15} /></button><button onClick={() => { void editors.current[active[0] ? 0 : 1]?.getAction("actions.find")?.run(); }} title="Find and replace (Ctrl+F / Ctrl+H)"><Search size={16} /></button><button onClick={() => setSplit((value) => { const next = !value; if (next && active[0]) { const tab = tabs.find((item) => item.path === active[0]); if (tab) setTabs((old) => old.map((item) => item.path === tab.path ? { ...item, group: 1 } : item)); setActive(["", active[0]]); } persistLayout(tabs, active, next); return next; })} title="Split editor"><SplitSquareHorizontal size={16} /></button><button onClick={() => setTheme((value) => value === "vs-dark" ? "light" : "vs-dark")} title="Toggle theme">{theme === "vs-dark" ? <Sun size={16} /> : <Moon size={16} />}</button><button className="ide-ai-button" onClick={() => setAiOpen(true)}><MessageSquareText size={15} /> NEXUS</button></header>
+    <div className="ide-workarea">{sidebar && <aside className="ide-sidebar"><div className="ide-sidebar-title"><span>EXPLORER</span><button onClick={() => void createWorkspaceFile()} title="New workspace file" disabled={!workspace}><Plus size={15} /></button></div>{error && <div className="ide-error">{error}<button onClick={() => setError("")}>×</button></div>}{repoId ? <><div className="ide-project-name"><Folder size={14} />{repos.find((item) => item.id === repoId)?.fullName}</div><div className="ide-file-list">{folder && <button className="ide-file-row" onClick={() => setFolder(folder.split("/").slice(0, -1).join("/"))}>↰ ..</button>}{visibleEntries.map((entry) => { const path = folder ? `${folder}/${entry.name}` : entry.name; const isWorkspaceFile = Object.hasOwn(workspaceFiles, path); return <button key={path} className={`ide-file-row ${isWorkspaceFile ? "is-workspace-file" : ""}`} onContextMenu={(event) => { if (entry.type === "file") { event.preventDefault(); setContextMenu({ path, x: event.clientX, y: event.clientY }); } }} onClick={() => entry.type === "directory" ? setFolder(path) : entry.type === "file" ? void openFile(path) : undefined}><span className="ide-file-indent"/>{entry.type === "directory" ? <Folder size={14} /> : <FileCode2 size={14} />}<span>{entry.name}</span></button>; })}</div></> : <p className="ide-hint">Select a repository to browse project files.</p>}<div className="ide-sidebar-bottom"><span>WORKSPACES</span><select value={workspace?.id ?? ""} onChange={(e) => setWorkspace(workspaces.find((item) => item.id === e.target.value) ?? null)}><option value="">Current workspace</option>{workspaces.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></div></aside>}
+       <main className="ide-main"><div className={`ide-editors ${split ? "is-split" : ""}`}>{editorPane(0)}{split && editorPane(1)}</div>{proposal && <div className="ide-review"><header><strong>Review {proposal.files.length + proposal.deletions.length} NEXUS changes</strong><select value={proposalPath} onChange={(event) => { const path = event.target.value; const file = proposal.files.find((item) => item.path === path); const deletion = proposal.deletions.find((item) => item.path === path); setProposalPath(path); setProposal({ ...proposal, path, original: file?.original ?? deletion?.original ?? "", modified: file?.modified ?? "" }); }}>{[...proposal.files.map((file) => file.path), ...proposal.deletions.map((file) => file.path)].map((path) => <option key={path} value={path}>{proposal.deletions.some((item) => item.path === path) ? "Delete · " : "Edit · "}{path}</option>)}</select><button onClick={() => setProposal(null)}>Discard</button><button className="ide-apply" onClick={() => void applyProposal()}>Apply all</button>{lastUndo && <button onClick={() => void undoLastNexusChange()}>Undo last</button>}</header><DiffEditor original={proposal.original} modified={proposal.modified} language={languageFor(proposal.path)} theme={theme} height="min(45vh, 380px)" options={{ readOnly: true, renderSideBySide: true, automaticLayout: true, minimap: { enabled: false } }} /></div>}{problemsOpen && <section className="ide-problems"><header><strong>Problems · {markers.length}</strong><button onClick={() => setProblemsOpen(false)}>×</button></header>{markers.length ? markers.map((marker, index) => <button key={`${marker.resource.toString()}:${marker.startLineNumber}:${index}`} onClick={() => { const path = decodeURIComponent(marker.resource.path).replace(/^\//, ""); void openFile(path); window.setTimeout(() => editors.current[active[1] && split ? 1 : 0]?.revealLineInCenter(marker.startLineNumber), 50); }}><span>{marker.severity === monaco.MarkerSeverity.Error ? "Error" : marker.severity === monaco.MarkerSeverity.Warning ? "Warning" : "Info"}</span><code>{decodeURIComponent(marker.resource.path).replace(/^\//, "")}</code><span>{marker.message}</span><small>{marker.startLineNumber}:{marker.startColumn}</small></button>) : <p>No diagnostics reported for open files.</p>}</section>}<footer className="ide-status"><button onClick={() => setProblemsOpen((value) => !value)}>Problems {markers.length}</button><span><GitBranch size={12} /> main</span><span>{status}</span><span>{current ? languageFor(current.path) : "CODEMIND IDE"}</span></footer></main></div>
+    {workspace && <div className="ide-actions">{netlifyConnection ? <button className="ide-terminal-toggle" onClick={() => setNetlifyOpen(true)} title={`Deploy to ${netlifyConnection.siteName}`}><CloudUpload size={15} /> Deploy</button> : <button className="ide-terminal-toggle" onClick={() => setNetlifyOpen(true)}>Connect Netlify</button>}<button className="ide-terminal-toggle" onClick={() => setCommitOpen(true)} title="Review and commit workspace changes"><GitCommit size={15} /> Commit &amp; Push</button><button className="ide-terminal-toggle" onClick={() => void toggleSandboxNetwork()} title="Toggle outbound network access for this workspace">Network {sandboxNetwork ? "On" : "Off"}</button><button className="ide-terminal-toggle" onClick={() => setTerminalOpen(true)} title="Open sandbox terminal and preview"><TerminalIcon size={15} /> Terminal</button><button className="ide-terminal-toggle" onClick={() => { setAgentReports([]); setAgentsOpen(true); }}>NEXUS agents</button></div>}
+    {terminalOpen && workspace && <IdeTerminal workspaceId={workspace.id} onSync={syncSandboxFiles} onClose={() => setTerminalOpen(false)} />}
+    {agentsOpen && <div className="ide-modal-backdrop" onClick={() => !agentsLoading && setAgentsOpen(false)}><form className="ide-ai-modal ide-agent-modal" onSubmit={(event) => void runNexusAgents(event)} onClick={(event) => event.stopPropagation()}><div><strong>NEXUS multi-agent review</strong><button type="button" disabled={agentsLoading} onClick={() => setAgentsOpen(false)}><X size={15}/></button></div><p>Four independent AI reviews run for architecture, security, debugging, and testing. No files are changed.</p><textarea value={agentTask} onChange={(event) => setAgentTask(event.target.value)} maxLength={2000}/><button className="ide-apply" type="submit" disabled={!agentTask.trim() || agentsLoading}>{agentsLoading ? "Agents reviewing…" : "Run four agents"}</button>{agentReports.map((report) => <article key={report.agent}><h3>{report.title}</h3><pre>{report.report}</pre></article>)}</form></div>}
+    {netlifyOpen && <div className="ide-modal-backdrop" onClick={() => setNetlifyOpen(false)}><form className="ide-ai-modal" onSubmit={(event) => netlifyConnection ? void deployToNetlify(event) : void connectNetlify(event)} onClick={(event) => event.stopPropagation()}><div><strong>{netlifyConnection ? `Deploy to ${netlifyConnection.siteName}` : "Connect Netlify"}</strong><button type="button" onClick={() => { setNetlifyOpen(false); setNetlifyToken(""); }}><X size={15}/></button></div>{netlifyConnection ? <><p>Connected site: <a href={netlifyConnection.siteUrl} target="_blank" rel="noreferrer">{netlifyConnection.siteUrl}</a>. Build runs in the isolated workspace sandbox; deployment credentials stay on the API server.</p><label>Build command<input value={buildCommand} onChange={(event) => setBuildCommand(event.target.value)} maxLength={1000}/></label><label>Output directory<input value={outputDirectory} onChange={(event) => setOutputDirectory(event.target.value)} maxLength={200}/></label><button className="ide-apply" type="submit">Build and deploy</button><button type="button" onClick={() => void disconnectNetlify()}>Disconnect Netlify</button></> : <><p>Enter a Netlify personal access token and the site’s project ID. The token is verified and encrypted on the server; it is never stored in this browser.</p><label>Personal access token<input type="password" autoComplete="new-password" value={netlifyToken} onChange={(event) => setNetlifyToken(event.target.value)} maxLength={500}/></label><label>Netlify site ID<input value={netlifySiteId} onChange={(event) => setNetlifySiteId(event.target.value)} maxLength={200}/></label><button className="ide-apply" type="submit" disabled={!netlifyToken || !netlifySiteId}>Verify and connect</button></>}</form></div>}
+    {commitOpen && <div className="ide-modal-backdrop" onClick={() => setCommitOpen(false)}><form className="ide-ai-modal" onSubmit={(event) => void commitToGitHub(event)} onClick={(event) => event.stopPropagation()}><div><strong>Commit workspace to GitHub</strong><button type="button" onClick={() => setCommitOpen(false)}><X size={15}/></button></div><p>Creates a commit on the connected repository’s default branch. It includes saved workspace files and deletion markers. Confirm the diff in the review panel before committing.</p><input autoFocus value={commitMessage} onChange={(event) => setCommitMessage(event.target.value)} maxLength={200} placeholder="Commit message"/><button className="ide-apply" type="submit" disabled={!commitMessage.trim()}>Create commit</button></form></div>}
+    {contextMenu && <><button className="ide-context-dismiss" aria-label="Close context menu" onClick={() => setContextMenu(null)} /><div className="ide-context-menu" style={{ left: contextMenu.x, top: contextMenu.y }}>{Object.hasOwn(workspaceFiles, contextMenu.path) && <button onClick={() => { const path = contextMenu.path; setContextMenu(null); void renameWorkspaceFile(path); }}>Rename workspace file…</button>}<button onClick={() => { const path = contextMenu.path; setContextMenu(null); void deleteWorkspaceFile(path); }}>Delete file from workspace</button><button onClick={() => { closeTab(contextMenu.path); setContextMenu(null); }}>Close</button><button onClick={() => { setTabs((old) => old.filter((item) => item.path === contextMenu.path)); setActive([contextMenu.path, ""]); setSplit(false); setContextMenu(null); }}>Close other tabs</button><button onClick={() => { setSplit(true); setTabs((old) => old.map((item) => item.path === contextMenu.path ? { ...item, group: 1 } : item)); setActive(["", contextMenu.path]); setContextMenu(null); }}>Move to right group</button></div></>}
+    {quickOpen && <div className="ide-modal-backdrop" onClick={() => setQuickOpen(false)}><div className="ide-quick-open" onClick={(e) => e.stopPropagation()}><input autoFocus value={quickQuery} onChange={(e) => setQuickQuery(e.target.value)} placeholder="Search open files…" onKeyDown={(e) => { if (e.key === "Escape") setQuickOpen(false); if (e.key === "Enter") { const candidate = tabs.find((tab) => tab.path.toLowerCase().includes(quickQuery.toLowerCase())); if (candidate) { activate(candidate.path, 0); setQuickOpen(false); } } }} />{tabs.filter((tab) => tab.path.toLowerCase().includes(quickQuery.toLowerCase())).slice(0, 8).map((tab) => <button key={tab.path} onClick={() => { activate(tab.path, 0); setQuickOpen(false); }}><FileCode2 size={14}/>{tab.path}</button>)}<small>Ctrl+P · Navigate open files</small></div></div>}
+    {aiOpen && <div className="ide-modal-backdrop" onClick={() => setAiOpen(false)}><form className="ide-ai-modal" onSubmit={(e) => { e.preventDefault(); void requestAIEdit(); }} onClick={(e) => e.stopPropagation()}><div><strong>NEXUS · Edit current file</strong><button type="button" onClick={() => setAiOpen(false)}><X size={15}/></button></div><p>Current file: <code>{current?.path ?? "No file open"}</code>. NEXUS will create a proposed edit for review.</p><textarea autoFocus value={aiPrompt} onChange={(e) => setAiPrompt(e.target.value)} placeholder="Describe the change you want…"/><button className="ide-apply" type="submit" disabled={!current || !aiPrompt.trim()}>Generate review diff</button></form></div>}
+  </div>;
 }

@@ -8,6 +8,11 @@ import filesRouter from "./routes/files.js";
 import analysisRouter from "./routes/analysis.js";
 import assistantRouter from "./routes/assistant.js";
 import authRouter from "./routes/auth.js";
+import ideWorkspacesRouter from "./routes/ide-workspaces.js";
+import ideExecutionRouter from "./routes/ide-execution.js";
+import ideGitHubRouter from "./routes/ide-github.js";
+import netlifyRouter from "./routes/netlify.js";
+import ideAgentsRouter from "./routes/ide-agents.js";
 import { authenticate, requireAuth } from "./auth.js";
 
 export const app = express();
@@ -43,6 +48,11 @@ app.use("/api/repositories", requireAuth, repositoriesRouter);
 app.use("/api/files", requireAuth, filesRouter);
 app.use("/api/analysis", requireAuth, analysisRouter);
 app.use("/api/assistant", requireAuth, assistantRouter);
+app.use("/api/ide/workspaces", requireAuth, ideWorkspacesRouter);
+app.use("/api/ide/execution", requireAuth, ideExecutionRouter);
+app.use("/api/ide/github", requireAuth, ideGitHubRouter);
+app.use("/api/ide/netlify", requireAuth, netlifyRouter);
+app.use("/api/ide/agents", requireAuth, ideAgentsRouter);
 
 app.get("/api/health", (_req, res) => {
   res.json({
