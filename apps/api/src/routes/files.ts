@@ -5,11 +5,13 @@ import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { fileURLToPath } from "node:url";
 import { ownerId } from "../auth.js";
+import { listProjectFiles, ProjectFileLimitError, projectFileLimits } from "../services/project-files.service.js";
+import { isWorkspaceExcludedPath } from "../utils/ide-workspace-sync.js";
 
 const router = Router();
 
-const MAX_DIRECTORY_ENTRIES = 500;
 const MAX_FILE_SIZE = 1 * 1024 * 1024; // 1 MB
+const storageDirectory = fileURLToPath(new URL("../../storage/repositories/", import.meta.url));
 
 function detectFileLanguage(extension: string): string {
   const languages: Record<string, string> = {
@@ -73,14 +75,7 @@ router.get("/:repositoryId", async (req, res) => {
       });
     }
 
-    const storageDirectory = fileURLToPath(
-  new URL("../../storage/repositories/", import.meta.url)
-);
-
-const storageRoot = path.resolve(
-  storageDirectory,
-  repository.id
-);
+    const storageRoot = path.resolve(storageDirectory, repository.id);
 
     const requestedPath = query.data.path;
 
@@ -125,12 +120,10 @@ if (
   });
 }
 
-    const entries = await fs.readdir(targetDirectory, {
-      withFileTypes: true,
-    });
+    const entries = await fs.readdir(targetDirectory, { withFileTypes: true });
 
     const results = await Promise.all(
-      entries.slice(0, MAX_DIRECTORY_ENTRIES).map(async (entry) => {
+      entries.filter((entry) => !isWorkspaceExcludedPath(entry.name)).map(async (entry) => {
         const entryPath = path.join(targetDirectory, entry.name);
         const metadata = await fs.lstat(entryPath);
 
@@ -145,13 +138,17 @@ if (
         };
       })
     );
+    results.sort((left, right) => left.type === right.type
+      ? left.name.localeCompare(right.name)
+      : left.type === "directory" ? -1 : 1);
 
     return res.json({
       success: true,
       repository: repository.fullName,
       path: requestedPath,
       entries: results,
-      truncated: entries.length > MAX_DIRECTORY_ENTRIES,
+      truncated: false,
+      totalEntries: results.length,
     });
   } catch (error) {
     if (
@@ -172,6 +169,40 @@ if (
       success: false,
       message: "Unable to browse repository files.",
     });
+  }
+});
+
+router.get("/:repositoryId/tree", async (req, res) => {
+  const params = paramsSchema.safeParse(req.params);
+  if (!params.success) return res.status(400).json({ success: false, message: "Invalid repository ID." });
+
+  const repository = await prisma.repository.findFirst({
+    where: { id: params.data.repositoryId, ownerId: ownerId(req) },
+    select: { id: true, fullName: true },
+  });
+  if (!repository) return res.status(404).json({ success: false, message: "Repository not found." });
+
+  const root = path.resolve(storageDirectory, repository.id);
+  try {
+    const rootMetadata = await fs.lstat(root);
+    if (rootMetadata.isSymbolicLink() || !rootMetadata.isDirectory()) {
+      return res.status(403).json({ success: false, message: "Repository storage is not a regular directory." });
+    }
+    const listing = await listProjectFiles(root);
+    return res.json({ success: true, repository: repository.fullName, ...listing });
+  } catch (error) {
+    if (error instanceof ProjectFileLimitError) {
+      return res.status(413).json({
+        success: false,
+        message: error.message,
+        limits: projectFileLimits,
+      });
+    }
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT") {
+      return res.status(404).json({ success: false, message: "Repository files are not available. Download the repository first." });
+    }
+    console.error("Recursive project file listing failed:", error);
+    return res.status(500).json({ success: false, message: "Unable to list project files." });
   }
 });
 
@@ -223,11 +254,12 @@ router.get("/:repositoryId/content", async (req, res) => {
           !segment ||
           segment === "." ||
           segment === ".."
-      )
+      ) ||
+      isWorkspaceExcludedPath(requestedPath)
     ) {
       return res.status(400).json({
         success: false,
-        message: "Invalid file path.",
+        message: "Invalid or excluded project file path.",
       });
     }
 

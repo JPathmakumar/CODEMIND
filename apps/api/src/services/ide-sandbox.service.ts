@@ -3,9 +3,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Sandbox } from "@vercel/sandbox";
 import { prisma } from "../lib/prisma.js";
+import { isWorkspaceExcludedPath } from "../utils/ide-workspace-sync.js";
 
 const repositoryStorage = fileURLToPath(new URL("../../storage/repositories/", import.meta.url));
-const ignoredDirectories = new Set([".git", ".ssh", "node_modules", "dist", "build", "coverage", ".next", ".turbo", ".vite"]);
 const MAX_FILES = 4000;
 const MAX_TOTAL_BYTES = 25 * 1024 * 1024;
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
@@ -23,10 +23,6 @@ function safeRelativePath(value: string) {
     value.split("/").every((part) => part !== "" && part !== "." && part !== "..");
 }
 
-function containsCredentialFile(value: string) {
-  return value.split("/").some((part) => /^\.env(?:\.|$)/i.test(part) || [".npmrc", ".netrc", ".git-credentials"].includes(part.toLowerCase()));
-}
-
 export async function collectRepositoryFiles(repositoryId: string) {
   const root = path.resolve(repositoryStorage, repositoryId);
   const files = new Map<string, Buffer>();
@@ -35,11 +31,9 @@ export async function collectRepositoryFiles(repositoryId: string) {
   async function visit(directory: string, relativeDirectory = "") {
     const entries = await readdir(directory, { withFileTypes: true });
     for (const entry of entries) {
-      if (containsCredentialFile(entry.name)) continue;
-      if (ignoredDirectories.has(entry.name)) continue;
       if (entry.name.includes("\\") || entry.name.includes("\0")) continue;
       const relativePath = relativeDirectory ? `${relativeDirectory}/${entry.name}` : entry.name;
-      if (!safeRelativePath(relativePath) || containsCredentialFile(relativePath)) continue;
+      if (!safeRelativePath(relativePath) || isWorkspaceExcludedPath(relativePath)) continue;
       const absolutePath = path.join(directory, entry.name);
       const metadata = await lstat(absolutePath);
       if (metadata.isSymbolicLink()) continue;
@@ -48,7 +42,9 @@ export async function collectRepositoryFiles(repositoryId: string) {
         continue;
       }
       if (!metadata.isFile()) continue;
-      if (metadata.size > MAX_FILE_BYTES) continue;
+      if (metadata.size > MAX_FILE_BYTES) {
+        throw new Error(`Project file exceeds the 2 MB sandbox limit: ${relativePath}`);
+      }
       if (files.size >= MAX_FILES || totalBytes + metadata.size > MAX_TOTAL_BYTES) {
         throw new Error("Repository is too large to prepare in a sandbox (limits: 4,000 files and 25 MB).");
       }
@@ -93,16 +89,15 @@ export async function getWorkspaceSandbox(workspace: WorkspaceRecord) {
 }
 
 export async function prepareWorkspaceSandbox(workspace: WorkspaceRecord) {
-  if (!workspace.repositoryId) throw new Error("Choose a repository before starting a sandbox.");
   const sandbox = await getWorkspaceSandbox(workspace);
-  const files = await collectRepositoryFiles(workspace.repositoryId);
+  const files = workspace.repositoryId ? await collectRepositoryFiles(workspace.repositoryId) : new Map<string, Buffer>();
   const settings = workspace.settings && typeof workspace.settings === "object" && !Array.isArray(workspace.settings) ? workspace.settings as Record<string, unknown> : {};
   const deletedFiles = Array.isArray(settings.deletedFiles) ? settings.deletedFiles : [];
   const safeDeletions = deletedFiles.filter((relativePath): relativePath is string => typeof relativePath === "string" && safeRelativePath(relativePath));
   for (const relativePath of safeDeletions) files.delete(relativePath);
   if (workspace.files && typeof workspace.files === "object" && !Array.isArray(workspace.files)) {
     for (const [relativePath, content] of Object.entries(workspace.files as Record<string, unknown>)) {
-      if (!safeRelativePath(relativePath) || containsCredentialFile(relativePath) || typeof content !== "string") continue;
+      if (!safeRelativePath(relativePath) || isWorkspaceExcludedPath(relativePath) || typeof content !== "string") continue;
       const bytes = Buffer.byteLength(content, "utf8");
       if (bytes > MAX_FILE_BYTES) throw new Error(`Workspace file is too large to sync: ${relativePath}`);
       files.set(relativePath, Buffer.from(content, "utf8"));

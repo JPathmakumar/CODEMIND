@@ -22,9 +22,11 @@ router.post("/:id/review", async (req, res) => {
   if (!parsed.success) return res.status(400).json({ success: false, message: "Agent review details are invalid." });
   if (parsed.data.files.some(({ path }) => isCredentialPath(path))) return res.status(400).json({ success: false, message: "Credential files cannot be sent to NEXUS review agents." });
   const workspace = await prisma.iDEWorkspace.findFirst({ where: { id: req.params.id, ownerId: ownerId(req), archivedAt: null }, select: { id: true, repositoryId: true, files: true } });
-  if (!workspace || !workspace.repositoryId) return res.status(404).json({ success: false, message: "Repository workspace not found." });
-  const repository = await prisma.repository.findFirst({ where: { id: workspace.repositoryId, ownerId: ownerId(req) }, select: { id: true } });
-  if (!repository) return res.status(404).json({ success: false, message: "Repository not found." });
+  if (!workspace) return res.status(404).json({ success: false, message: "Workspace not found." });
+  if (workspace.repositoryId) {
+    const repository = await prisma.repository.findFirst({ where: { id: workspace.repositoryId, ownerId: ownerId(req) }, select: { id: true } });
+    if (!repository) return res.status(404).json({ success: false, message: "Repository not found." });
+  }
   const saved = workspace.files && typeof workspace.files === "object" && !Array.isArray(workspace.files) ? workspace.files as Record<string, unknown> : {};
   const safeSaved = Object.entries(saved).filter(([path]) => !isCredentialPath(path)).slice(0, 8);
   const context = parsed.data.files.map(({ path, content }) => `${path}\n${content}`).join("\n\n---\n\n") || safeSaved.map(([path, content]) => `${path}\n${String(content).slice(0, 40_000)}`).join("\n\n---\n\n");

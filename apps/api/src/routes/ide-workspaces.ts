@@ -6,6 +6,7 @@ import { z } from "zod";
 import type { Prisma } from "../generated/prisma/client.js";
 import { ownerId } from "../auth.js";
 import { prisma } from "../lib/prisma.js";
+import { isWorkspaceCredentialPath, isWorkspaceGeneratedPath } from "../utils/ide-workspace-sync.js";
 
 const router = Router();
 const repositoryStorage = fileURLToPath(new URL("../../storage/repositories/", import.meta.url));
@@ -13,6 +14,23 @@ const repositoryStorage = fileURLToPath(new URL("../../storage/repositories/", i
 function isSafeWorkspacePath(value: string) {
   return !value.includes("\\") && !value.includes("\0") && !value.startsWith("/") &&
     value.split("/").every((part) => part !== "" && part !== "." && part !== "..");
+}
+function publicFiles(value: unknown) {
+  const storedFiles = value && typeof value === "object" && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : {};
+  const files: Record<string, string> = {};
+  let credentialFiles = 0;
+  let generatedPaths = 0;
+  for (const [path, content] of Object.entries(storedFiles)) {
+    if (isWorkspaceCredentialPath(path)) { credentialFiles += 1; continue; }
+    if (isWorkspaceGeneratedPath(path)) { generatedPaths += 1; continue; }
+    if (typeof content === "string") files[path] = content;
+  }
+  return { files, excluded: { credentialFiles, generatedPaths } };
+}
+function publicWorkspace<T extends { files: unknown }>(workspace: T) {
+  return { ...workspace, files: publicFiles(workspace.files).files };
 }
 async function readRepositoryFile(repositoryId: string | null, relativePath: string) {
   if (!repositoryId || !isSafeWorkspacePath(relativePath)) return null;
@@ -50,6 +68,21 @@ const updateWorkspaceSchema = createWorkspaceSchema.partial().refine(
   "At least one workspace property must be provided.",
 );
 
+function starterFiles(name: string): Record<string, string> {
+  const packageName = name.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "nexus-project";
+  return {
+    "README.md": `# ${name}\n\nA project created in CODEMIND NEXUS IDE.\n`,
+    "package.json": `${JSON.stringify({
+      name: packageName,
+      version: "1.0.0",
+      private: true,
+      type: "module",
+      scripts: { start: "node src/index.js", test: "node --test" },
+    }, null, 2)}\n`,
+    "src/index.js": 'console.log("Hello from your NEXUS workspace!");\n',
+  };
+}
+
 function ownedWorkspaceId(value: unknown) {
   return workspaceIdSchema.safeParse(value);
 }
@@ -73,7 +106,7 @@ router.get("/", async (req, res) => {
     orderBy: [{ updatedAt: "desc" }, { createdAt: "desc" }],
     include: { repository: { select: { id: true, fullName: true } } },
   });
-  return res.json({ success: true, workspaces });
+  return res.json({ success: true, workspaces: workspaces.map(publicWorkspace) });
 });
 
 router.post("/", async (req, res) => {
@@ -92,10 +125,11 @@ router.post("/", async (req, res) => {
       repositoryId: parsed.data.repositoryId,
       layout: (parsed.data.layout ?? {}) as Prisma.InputJsonValue,
       settings: (parsed.data.settings ?? {}) as Prisma.InputJsonValue,
+      ...(parsed.data.repositoryId ? {} : { files: starterFiles(parsed.data.name ?? "Untitled workspace") }),
     },
     include: { repository: { select: { id: true, fullName: true } } },
   });
-  return res.status(201).json({ success: true, workspace });
+  return res.status(201).json({ success: true, workspace: publicWorkspace(workspace) });
 });
 
 router.get("/:id", async (req, res) => {
@@ -106,7 +140,7 @@ router.get("/:id", async (req, res) => {
     include: { repository: { select: { id: true, fullName: true } } },
   });
   if (!workspace) return res.status(404).json({ success: false, message: "Workspace not found." });
-  return res.json({ success: true, workspace });
+  return res.json({ success: true, workspace: publicWorkspace(workspace) });
 });
 
 router.get("/:id/files", async (req, res) => {
@@ -116,7 +150,8 @@ router.get("/:id/files", async (req, res) => {
   if (!workspace) return res.status(404).json({ success: false, message: "Workspace not found." });
   const settings = workspace.settings && typeof workspace.settings === "object" && !Array.isArray(workspace.settings) ? workspace.settings as Record<string, unknown> : {};
   const deletedFiles = Array.isArray(settings.deletedFiles) ? settings.deletedFiles.filter((path): path is string => typeof path === "string") : [];
-  return res.json({ success: true, files: workspace.files, deletedFiles });
+  const listing = publicFiles(workspace.files);
+  return res.json({ success: true, ...listing, deletedFiles });
 });
 
 router.put("/:id/files/batch", async (req, res) => {
@@ -180,7 +215,7 @@ router.patch("/:id", async (req, res) => {
     },
     include: { repository: { select: { id: true, fullName: true } } },
   });
-  return res.json({ success: true, workspace });
+  return res.json({ success: true, workspace: publicWorkspace(workspace) });
 });
 
 router.post("/:id/archive", async (req, res) => {

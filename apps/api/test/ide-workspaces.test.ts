@@ -51,8 +51,11 @@ test("IDE workspaces validate input, enforce ownership, and archive without dele
       body: JSON.stringify({ name: "Project Alpha", layout: { tabs: ["src/main.tsx"] } }),
     });
     assert.equal(created.status, 201);
-    const payload = await created.json() as { workspace: { id: string; ownerId: string } };
+    const payload = await created.json() as { workspace: { id: string; ownerId: string; files: Record<string, string> } };
     assert.equal(payload.workspace.ownerId, userA.id);
+    assert.match(payload.workspace.files["README.md"], /Project Alpha/);
+    assert.equal(JSON.parse(payload.workspace.files["package.json"]).scripts.start, "node src/index.js");
+    assert.match(payload.workspace.files["src/index.js"], /Hello from your NEXUS workspace/);
 
     const filePath = "src/main.ts";
     const fileContent = "export const answer = 42;\n";
@@ -62,8 +65,42 @@ test("IDE workspaces validate input, enforce ownership, and archive without dele
       body: JSON.stringify({ path: filePath, content: fileContent }),
     });
     assert.equal(savedFile.status, 200);
+    const savedCredential = await request(tokenA, `${base}/${payload.workspace.id}/files`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ path: ".env.local", content: "TOKEN=do-not-return" }),
+    });
+    assert.equal(savedCredential.status, 200);
     const loadedFiles = await request(tokenA, `${base}/${payload.workspace.id}/files`);
-    assert.equal((await loadedFiles.json() as { files: Record<string, string> }).files[filePath], fileContent);
+    const fileListing = await loadedFiles.json() as { files: Record<string, string>; excluded: { credentialFiles: number } };
+    const publicFiles = fileListing.files;
+    assert.equal(publicFiles[filePath], fileContent);
+    assert.equal(publicFiles[".env.local"], undefined);
+    assert.equal(fileListing.excluded.credentialFiles, 1);
+    const publicWorkspaceList = await request(tokenA, base);
+    const listedWorkspace = (await publicWorkspaceList.json() as { workspaces: Array<{ files: Record<string, string> }> }).workspaces
+      .find((item) => item.files["README.md"] !== undefined);
+    assert.equal(listedWorkspace?.files[".env.local"], undefined);
+    const storedWorkspace = await prisma.iDEWorkspace.findUnique({ where: { id: payload.workspace.id }, select: { files: true } });
+    assert.equal((storedWorkspace?.files as Record<string, string>)[".env.local"], "TOKEN=do-not-return");
+    const renamedFile = await request(tokenA, `${base}/${payload.workspace.id}/files/rename`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ fromPath: filePath, toPath: "src/answer.ts" }),
+    });
+    assert.equal(renamedFile.status, 200);
+    const secondWorkspaceResponse = await request(tokenA, base, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: "Project Beta" }),
+    });
+    assert.equal(secondWorkspaceResponse.status, 201);
+    const secondWorkspace = (await secondWorkspaceResponse.json() as { workspace: { id: string; files: Record<string, string> } }).workspace;
+    assert.notEqual(secondWorkspace.id, payload.workspace.id);
+    assert.ok(secondWorkspace.files["src/index.js"]);
+    const isolatedFiles = await request(tokenA, `${base}/${secondWorkspace.id}/files`);
+    assert.equal((await isolatedFiles.json() as { files: Record<string, string> }).files["src/answer.ts"], undefined);
+    assert.equal((await request(tokenA, `${base}/${payload.workspace.id}/files?path=src%2Fanswer.ts`, { method: "DELETE" })).status, 200);
     assert.equal((await request(tokenB, `${base}/${payload.workspace.id}/files`)).status, 404);
     assert.equal((await request(tokenA, `${base}/${payload.workspace.id}/files`, {
       method: "PUT",
@@ -81,9 +118,9 @@ test("IDE workspaces validate input, enforce ownership, and archive without dele
     assert.deepEqual((await otherList.json() as { workspaces: unknown[] }).workspaces, []);
 
     assert.equal((await request(tokenA, `${base}/${payload.workspace.id}/archive`, { method: "POST" })).status, 200);
-    assert.deepEqual((await (await request(tokenA, base)).json() as { workspaces: unknown[] }).workspaces, []);
+    assert.deepEqual((await (await request(tokenA, base)).json() as { workspaces: Array<{ id: string }> }).workspaces.map(({ id }) => id), [secondWorkspace.id]);
     assert.equal((await request(tokenA, `${base}/${payload.workspace.id}/restore`, { method: "POST" })).status, 200);
-    assert.equal((await (await request(tokenA, base)).json() as { workspaces: unknown[] }).workspaces.length, 1);
+    assert.equal((await (await request(tokenA, base)).json() as { workspaces: unknown[] }).workspaces.length, 2);
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
     await prisma.user.deleteMany({ where: { id: { in: [userA.id, userB.id] } } });

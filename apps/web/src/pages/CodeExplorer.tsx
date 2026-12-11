@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import Editor, { DiffEditor, loader, type OnMount } from "@monaco-editor/react";
 import * as monaco from "monaco-editor";
 import type { editor } from "monaco-editor";
-import { Braces, ChevronDown, CloudUpload, FileCode2, Folder, GitBranch, GitCommit, MessageSquareText, Moon, PanelLeft, Plus, Save, Search, SplitSquareHorizontal, Sun, Terminal as TerminalIcon, X } from "lucide-react";
+import { Braces, ChevronDown, ChevronRight, CloudUpload, FileCode2, Folder, FolderOpen, GitBranch, GitCommit, MessageSquareText, Moon, PanelLeft, Plus, Save, Search, SplitSquareHorizontal, Sun, Terminal as TerminalIcon, X } from "lucide-react";
 import { createConversation, listRepositories, sendConversationMessage, type RepositoryOption } from "../services/assistant";
 import IdeTerminal from "./IdeTerminal";
 import "./CodeExplorer.css";
@@ -10,13 +10,29 @@ import "./CodeExplorer.css";
 loader.config({ monaco });
 
 const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "");
-type Entry = { name: string; type: "directory" | "file" | "unsupported" };
+type Entry = { path: string; name: string; type: "directory" | "file"; size: number | null };
+type FileTree = {
+  entries: Entry[];
+  fileCount: number;
+  totalBytes: number;
+  excluded: { credentialFiles: number; generatedDirectories: number; largeFiles: number; nonTextFiles: number };
+  limits: { maxFiles: number; maxEntries: number; maxFileBytes: number; maxTotalBytes: number };
+};
+type ExplorerRow = Entry & { depth: number };
 type Tab = { path: string; content: string; saved: string; group: 0 | 1 };
 type ProposedFile = { path: string; original: string | null; modified: string };
 type NexusProposal = { files: ProposedFile[]; deletions: Array<{ path: string; original: string | null }>; path: string; original: string; modified: string };
 type Workspace = { id: string; name: string; repositoryId: string | null; layout: Record<string, unknown>; settings: Record<string, unknown>; files?: Record<string, string> };
 type Envelope<T> = { success?: boolean; message?: string } & T;
 const languageFor = (path: string) => ({ ts: "typescript", tsx: "typescript", js: "javascript", jsx: "javascript", json: "json", html: "html", css: "css", scss: "scss", md: "markdown", py: "python", java: "java", go: "go", rs: "rust", sql: "sql", yaml: "yaml", yml: "yaml", sh: "shell" }[path.split(".").pop()?.toLowerCase() ?? ""] ?? "plaintext");
+const excludedWorkspacePath = (path: string) => path.split("/").some((part) => {
+  const name = part.toLowerCase();
+  return name === ".env" || (/^\.env\./.test(name) && !/^\.env\..*\.(?:example|sample|template|defaults?)$/.test(name) && !/\.env\.(?:example|sample|template|defaults?)$/.test(name)) ||
+    [".npmrc", ".netrc", ".git-credentials", "credentials.json"].includes(name) ||
+    /(?:^|[-_.])credentials?\.json$/.test(name) || /^(?:client[_-]?secret|service[_-]?account(?:[_-]?key)?|firebase-adminsdk(?:[-_].*)?|secrets?|token)\.json$/.test(name) ||
+    /^id_(?:rsa|ed25519|ecdsa|dsa)$/.test(name) ||
+    /\.(?:pem|key|p12|pfx)$/.test(name);
+});
 async function api<T>(path: string, init?: RequestInit): Promise<Envelope<T>> {
   const response = await fetch(`${API_URL}${path}`, { ...init, credentials: "include", headers: { "Content-Type": "application/json", ...init?.headers } });
   const result = await response.json().catch(() => ({})) as Envelope<T>;
@@ -29,10 +45,12 @@ export default function CodeExplorer() {
   const [repoId, setRepoId] = useState("");
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
-  const [entries, setEntries] = useState<Entry[]>([]);
+  const [fileTree, setFileTree] = useState<FileTree | null>(null);
   const [workspaceFiles, setWorkspaceFiles] = useState<Record<string, string>>({});
+  const [workspaceExcluded, setWorkspaceExcluded] = useState({ credentialFiles: 0, generatedPaths: 0 });
   const [deletedFiles, setDeletedFiles] = useState<string[]>([]);
   const [folder, setFolder] = useState("");
+  const [expandedFolders, setExpandedFolders] = useState<string[]>([]);
   const [tabs, setTabs] = useState<Tab[]>([]);
   const [active, setActive] = useState<[string, string]>(["", ""]);
   const [split, setSplit] = useState(false);
@@ -67,6 +85,7 @@ export default function CodeExplorer() {
   const editors = useRef<Array<editor.IStandaloneCodeEditor | null>>([null, null]);
   const tabsRef = useRef<Tab[]>([]);
   const saveTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+  const saveRequests = useRef<Record<string, Promise<unknown>>>({});
   const persistTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const current = useMemo(() => tabs.find((tab) => tab.path === active[0]), [tabs, active]);
   useEffect(() => { tabsRef.current = tabs; }, [tabs]);
@@ -80,9 +99,24 @@ export default function CodeExplorer() {
   }, []);
 
   useEffect(() => { void listRepositories().then(setRepos).catch((e) => setError(e.message)); }, []);
+  useEffect(() => {
+    let alive = true;
+    void api<{ workspaces: Workspace[] }>("/ide/workspaces").then(({ workspaces: list }) => {
+      if (!alive) return;
+      setWorkspaces(list);
+      const savedId = localStorage.getItem("codemind-ide-workspace");
+      const selected = list.find((item) => item.id === savedId) ?? list[0] ?? null;
+      setWorkspace(selected);
+      setRepoId(selected?.repositoryId ?? "");
+    }).catch((e) => { if (alive) setError(e.message); });
+    return () => { alive = false; };
+  }, []);
+  useEffect(() => {
+    if (workspace) localStorage.setItem("codemind-ide-workspace", workspace.id);
+  }, [workspace?.id]);
   useEffect(() => { void api<{ connection: { siteId: string; siteName: string; siteUrl: string } | null }>("/ide/netlify/connection").then(({ connection }) => setNetlifyConnection(connection)).catch(() => undefined); }, []);
   useEffect(() => {
-    if (!repoId) { setWorkspaces([]); setWorkspace(null); return; }
+    if (!repoId) { setFileTree(null); return; }
     let alive = true;
     void api<{ workspaces: Workspace[] }>("/ide/workspaces").then(({ workspaces: list }) => {
       if (!alive) return;
@@ -94,18 +128,20 @@ export default function CodeExplorer() {
     return () => { alive = false; };
   }, [repoId, repos]);
   useEffect(() => {
-    if (!workspace) { setTabs([]); setActive(["", ""]); setWorkspaceFiles({}); setDeletedFiles([]); return; }
-    const layout = workspace.layout as { tabs?: string[]; active?: [string, string]; split?: boolean; folder?: string };
+    if (!workspace) { setTabs([]); setActive(["", ""]); setWorkspaceFiles({}); setWorkspaceExcluded({ credentialFiles: 0, generatedPaths: 0 }); setDeletedFiles([]); return; }
+    const layout = workspace.layout as { tabs?: string[]; active?: [string, string]; split?: boolean; folder?: string; expandedFolders?: string[] };
     const settings = workspace.settings as { theme?: "vs-dark" | "light"; sandboxNetwork?: string };
-    setFolder(layout.folder ?? ""); setSplit(Boolean(layout.split)); setActive(layout.active ?? [layout.tabs?.[0] ?? "", ""]); setTheme(settings.theme ?? "vs-dark");
+    setFolder(layout.folder ?? ""); setExpandedFolders(layout.expandedFolders ?? []); setSplit(Boolean(layout.split)); setActive(layout.active ?? [layout.tabs?.[0] ?? "", ""]); setTheme(settings.theme ?? "vs-dark");
     setSandboxNetwork(settings.sandboxNetwork === "enabled");
     let alive = true;
-    void api<{ files: Record<string, string>; deletedFiles: string[] }>(`/ide/workspaces/${workspace.id}/files`).then(async ({ files, deletedFiles: deleted }) => {
+    void api<{ files: Record<string, string>; deletedFiles: string[]; excluded?: { credentialFiles: number; generatedPaths: number } }>(`/ide/workspaces/${workspace.id}/files`).then(async ({ files, deletedFiles: deleted, excluded }) => {
       if (alive) setWorkspaceFiles(files);
+      if (alive && excluded) setWorkspaceExcluded(excluded);
       if (alive) setDeletedFiles(deleted);
       const restored = await Promise.all((layout.tabs ?? []).map(async (path) => {
         if (files[path] !== undefined) return { path, content: files[path], saved: files[path], group: (layout.active?.[1] === path ? 1 : 0) as 0 | 1 };
         if (deleted.includes(path)) return null;
+        if (!repoId) return null;
         try { const q = new URLSearchParams({ path }); const r = await api<{ content: string }>(`/files/${repoId}/content?${q}`); return { path, content: r.content, saved: r.content, group: (layout.active?.[1] === path ? 1 : 0) as 0 | 1 }; } catch { return null; }
       }));
       if (alive) setTabs(restored.filter((item): item is Tab => item !== null));
@@ -113,38 +149,69 @@ export default function CodeExplorer() {
     return () => { alive = false; };
   }, [workspace?.id]);
   useEffect(() => {
-    if (!repoId) { setEntries([]); return; }
-    const q = new URLSearchParams(); if (folder) q.set("path", folder);
-    void api<{ entries: Entry[] }>(`/files/${repoId}?${q}`).then(({ entries: data }) => setEntries(data)).catch((e) => setError(e.message));
-  }, [repoId, folder]);
+    if (!repoId) { setFileTree(null); return; }
+    let alive = true;
+    void api<FileTree>(`/files/${repoId}/tree`).then((tree) => {
+      if (alive) { setFileTree(tree); setError(""); }
+    }).catch((e) => { if (alive) setError(e.message); });
+    return () => { alive = false; };
+  }, [repoId]);
 
-  const visibleEntries = useMemo(() => {
-    const prefix = folder ? `${folder}/` : "";
-    const deletedNames = new Set(deletedFiles.filter((path) => path.startsWith(prefix) && !path.slice(prefix.length).includes("/")).map((path) => path.slice(prefix.length)));
-    const merged = new Map(entries.filter((entry) => !deletedNames.has(entry.name)).map((entry) => [entry.name, entry]));
-    for (const path of Object.keys(workspaceFiles)) {
-      if (!path.startsWith(prefix)) continue;
-      const remainder = path.slice(prefix.length);
-      if (!remainder) continue;
-      const [name, ...rest] = remainder.split("/");
-      const existing = merged.get(name);
-      if (!existing || rest.length) merged.set(name, { name, type: rest.length || existing?.type === "directory" ? "directory" : "file" });
+  const explorerTree = useMemo(() => {
+    const nodes = new Map<string, Entry>();
+    for (const entry of fileTree?.entries ?? []) nodes.set(entry.path, entry);
+    const deleted = new Set(deletedFiles);
+    for (const [path, content] of Object.entries(workspaceFiles)) {
+      if (excludedWorkspacePath(path)) continue;
+      const parts = path.split("/");
+      for (let index = 1; index < parts.length; index += 1) {
+        const directoryPath = parts.slice(0, index).join("/");
+        if (!nodes.has(directoryPath)) nodes.set(directoryPath, { path: directoryPath, name: parts[index - 1], type: "directory", size: null });
+      }
+      if (!deleted.has(path)) nodes.set(path, { path, name: parts[parts.length - 1], type: "file", size: new TextEncoder().encode(content).byteLength });
     }
-    return [...merged.values()].sort((a, b) => (a.type === b.type ? a.name.localeCompare(b.name) : a.type === "directory" ? -1 : 1));
-  }, [entries, workspaceFiles, folder, deletedFiles]);
 
-  const persistLayout = useCallback((nextTabs: Tab[], nextActive: [string, string], nextSplit: boolean, nextFolder = folder) => {
+    const childrenByParent = new Map<string, Entry[]>();
+    for (const entry of nodes.values()) {
+      if ([...deleted].some((deletedPath) => entry.path === deletedPath || entry.path.startsWith(`${deletedPath}/`))) continue;
+      const parent = entry.path.includes("/") ? entry.path.slice(0, entry.path.lastIndexOf("/")) : "";
+      const siblings = childrenByParent.get(parent) ?? [];
+      siblings.push(entry);
+      childrenByParent.set(parent, siblings);
+    }
+    for (const siblings of childrenByParent.values()) siblings.sort((left, right) =>
+      left.type === right.type ? left.name.localeCompare(right.name) : left.type === "directory" ? -1 : 1);
+
+    const rows: ExplorerRow[] = [];
+    const appendChildren = (parent: string, depth: number) => {
+      for (const entry of childrenByParent.get(parent) ?? []) {
+        rows.push({ ...entry, depth });
+        if (entry.type === "directory" && expandedFolders.includes(entry.path)) appendChildren(entry.path, depth + 1);
+      }
+    };
+    appendChildren("", 0);
+    const allEntries = [...childrenByParent.values()].flat();
+    return {
+      rows,
+      fileCount: allEntries.filter((entry) => entry.type === "file").length,
+      totalBytes: allEntries.reduce((total, entry) => total + (entry.type === "file" ? entry.size ?? 0 : 0), 0),
+    };
+  }, [fileTree, workspaceFiles, deletedFiles, expandedFolders]);
+  const { rows: explorerRows, fileCount: visibleFileCount, totalBytes: visibleBytes } = explorerTree;
+
+  const persistLayout = useCallback((nextTabs: Tab[], nextActive: [string, string], nextSplit: boolean, nextFolder = folder, nextExpandedFolders = expandedFolders) => {
     if (!workspace) return;
     if (persistTimer.current) clearTimeout(persistTimer.current);
-     persistTimer.current = setTimeout(() => void api(`/ide/workspaces/${workspace.id}`, { method: "PATCH", body: JSON.stringify({ layout: { tabs: nextTabs.map((item) => item.path), active: nextActive, split: nextSplit, folder: nextFolder }, settings: { ...workspace.settings, theme, sandboxNetwork: sandboxNetwork ? "enabled" : "disabled" } }) }).catch((e) => setError(e.message)), 300);
-  }, [workspace, folder, theme, sandboxNetwork]);
+     persistTimer.current = setTimeout(() => void api(`/ide/workspaces/${workspace.id}`, { method: "PATCH", body: JSON.stringify({ layout: { tabs: nextTabs.map((item) => item.path), active: nextActive, split: nextSplit, folder: nextFolder, expandedFolders: nextExpandedFolders }, settings: { ...workspace.settings, theme, sandboxNetwork: sandboxNetwork ? "enabled" : "disabled" } }) }).catch((e) => setError(e.message)), 300);
+  }, [workspace, folder, expandedFolders, theme, sandboxNetwork]);
 
   const openFile = useCallback(async (path: string, group: 0 | 1 = 0) => {
     try {
       let content: string;
       const persisted = workspace ? await api<{ files: Record<string, string> }>(`/ide/workspaces/${workspace.id}/files`) : null;
       if (persisted?.files[path] !== undefined) content = persisted.files[path];
-      else { const q = new URLSearchParams({ path }); content = (await api<{ content: string }>(`/files/${repoId}/content?${q}`)).content; }
+      else if (repoId) { const q = new URLSearchParams({ path }); content = (await api<{ content: string }>(`/files/${repoId}/content?${q}`)).content; }
+      else throw new Error("This file is not available in the selected workspace.");
       setTabs((old) => { const next = old.some((item) => item.path === path) ? old.map((item) => item.path === path ? { ...item, group } : item) : [...old, { path, content, saved: content, group }]; const act: [string, string] = [...active]; act[group] = path; setActive(act); persistLayout(next, act, split); return next; });
       setError("");
     } catch (e) { setError(e instanceof Error ? e.message : "Could not open file"); }
@@ -153,17 +220,20 @@ export default function CodeExplorer() {
   const saveFile = useCallback(async (path: string) => {
     const tab = tabsRef.current.find((item) => item.path === path); if (!tab || !workspace) return;
     setStatus("Saving…");
+    const request = api(`/ide/workspaces/${workspace.id}/files`, { method: "PUT", body: JSON.stringify({ path, content: tab.content }) });
+    saveRequests.current[path] = request;
     try {
-      await api(`/ide/workspaces/${workspace.id}/files`, { method: "PUT", body: JSON.stringify({ path, content: tab.content }) });
+      await request;
       setWorkspaceFiles((old) => ({ ...old, [path]: tab.content }));
       setTabs((old) => old.map((item) => item.path === path ? { ...item, saved: tab.content } : item)); setStatus(`Saved ${path}`);
     } catch (e) { setStatus("Save failed"); setError(e instanceof Error ? e.message : "Could not save file"); }
-  }, [tabs, workspace]);
+    finally { if (saveRequests.current[path] === request) delete saveRequests.current[path]; }
+  }, [workspace]);
 
   const changeCode = useCallback((path: string, value: string) => {
     setTabs((old) => old.map((item) => item.path === path ? { ...item, content: value } : item));
     if (saveTimers.current[path]) clearTimeout(saveTimers.current[path]);
-    saveTimers.current[path] = setTimeout(() => void saveFile(path), 1200);
+    saveTimers.current[path] = setTimeout(() => { delete saveTimers.current[path]; void saveFile(path); }, 1200);
   }, [saveFile]);
   const bindEditor = (group: 0 | 1): OnMount => (instance, monaco) => {
     editors.current[group] = instance;
@@ -175,6 +245,26 @@ export default function CodeExplorer() {
   function closeTab(path: string) {
     const next = tabs.filter((item) => item.path !== path); const act: [string, string] = [...active].map((p) => p === path ? (next.find((item) => item.group === 0)?.path ?? "") : p) as [string, string];
     setTabs(next); setActive(act); persistLayout(next, act, split);
+  }
+  async function createWorkspace() {
+    const name = window.prompt("Project name", "Untitled workspace");
+    if (name === null) return;
+    try {
+      const result = await api<{ workspace: Workspace }>("/ide/workspaces", { method: "POST", body: JSON.stringify({ name }) });
+      setWorkspace(result.workspace);
+      setWorkspaces((old) => [result.workspace, ...old]);
+      setRepoId("");
+      setFolder("");
+      setStatus(`Created ${result.workspace.name}`);
+      setError("");
+    } catch (e) { setError(e instanceof Error ? e.message : "Could not create workspace"); }
+  }
+  function selectWorkspace(id: string) {
+    const selected = workspaces.find((item) => item.id === id) ?? null;
+    setWorkspace(selected);
+    if (!selected) localStorage.removeItem("codemind-ide-workspace");
+    setRepoId(selected?.repositoryId ?? "");
+    setFolder("");
   }
   async function createWorkspaceFile() {
     if (!workspace) return;
@@ -193,6 +283,8 @@ export default function CodeExplorer() {
     const toPath = window.prompt("Rename workspace file", path);
     if (!toPath || toPath === path) return;
     try {
+      if (saveTimers.current[path]) { clearTimeout(saveTimers.current[path]); delete saveTimers.current[path]; }
+      await saveRequests.current[path];
       await api(`/ide/workspaces/${workspace.id}/files/rename`, { method: "POST", body: JSON.stringify({ fromPath: path, toPath }) });
       setWorkspaceFiles((old) => { const next = { ...old, [toPath]: old[path] }; delete next[path]; return next; });
       setDeletedFiles((old) => [...new Set([...old, path])].filter((item) => item !== toPath));
@@ -205,6 +297,8 @@ export default function CodeExplorer() {
   async function deleteWorkspaceFile(path: string) {
     if (!workspace || !window.confirm(`Delete workspace file ${path}?`)) return;
     try {
+      if (saveTimers.current[path]) { clearTimeout(saveTimers.current[path]); delete saveTimers.current[path]; }
+      await saveRequests.current[path];
       await api(`/ide/workspaces/${workspace.id}/files?${new URLSearchParams({ path })}`, { method: "DELETE" });
       setWorkspaceFiles((old) => { const next = { ...old }; delete next[path]; return next; });
       setDeletedFiles((old) => [...new Set([...old, path])]);
@@ -266,18 +360,18 @@ export default function CodeExplorer() {
     if (!workspace) return;
     setAgentsLoading(true);
     try {
-      const safeTabs = tabs.filter(({ path }) => !path.split("/").some((part) => /^\.env(?:\.|$)/i.test(part) || [".npmrc", ".netrc", ".git-credentials"].includes(part.toLowerCase())));
+      const safeTabs = tabs.filter(({ path }) => !excludedWorkspacePath(path));
       const result = await api<{ reports: Array<{ agent: string; title: string; report: string }> }>(`/ide/agents/${workspace.id}/review`, { method: "POST", body: JSON.stringify({ task: agentTask, files: safeTabs.slice(0, 8).map(({ path, content }) => ({ path, content: content.slice(0, 40_000) })) }) });
       setAgentReports(result.reports);
     } catch (e) { setError(e instanceof Error ? e.message : "NEXUS agents could not complete the review"); }
     finally { setAgentsLoading(false); }
   }
   async function requestAIEdit() {
-    if (!current || !aiPrompt.trim() || !repoId) return;
-    if (current.path.split("/").some((part) => /^\.env(?:\.|$)/i.test(part) || [".npmrc", ".netrc", ".git-credentials"].includes(part.toLowerCase()))) { setError("NEXUS editing is disabled for credential files so their contents stay private."); return; }
+    if (!current || !aiPrompt.trim()) return;
+    if (excludedWorkspacePath(current.path)) { setError("NEXUS editing is disabled for credential files so their contents stay private."); return; }
     setStatus("NEXUS is preparing an edit…");
     try {
-      const conversation = await createConversation(repoId);
+      const conversation = await createConversation(repoId || null);
       const activeEditor = editors.current[active[1] === current.path && split ? 1 : 0];
       const selection = activeEditor?.getSelection();
       const selected = selection && !selection.isEmpty() ? activeEditor?.getModel()?.getValueInRange(selection) ?? "" : "";
@@ -286,11 +380,12 @@ export default function CodeExplorer() {
       const raw = result.assistantMessage.content.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
       const parsed = JSON.parse(raw) as { files?: Array<{ path?: unknown; content?: unknown }>; deletions?: unknown[] };
       if (!Array.isArray(parsed.files) || !Array.isArray(parsed.deletions ?? []) || parsed.files.length + (parsed.deletions?.length ?? 0) < 1 || parsed.files.length + (parsed.deletions?.length ?? 0) > 20) throw new Error("NEXUS returned an invalid change set. Try a more focused request.");
-      const safePath = (path: string) => !path.includes("\\") && !path.startsWith("/") && path.split("/").every((part) => part && part !== "." && part !== "..") && !path.split("/").some((part) => /^\.env(?:\.|$)/i.test(part) || [".npmrc", ".netrc", ".git-credentials"].includes(part.toLowerCase()));
+      const safePath = (path: string) => !path.includes("\\") && !path.startsWith("/") && path.split("/").every((part) => part && part !== "." && part !== "..") && !excludedWorkspacePath(path);
       const originalFor = async (path: string) => {
         const openFile = tabs.find((tab) => tab.path === path)?.content;
         if (openFile !== undefined) return openFile;
         if (workspaceFiles[path] !== undefined) return workspaceFiles[path];
+        if (!repoId) return null;
         try { return (await api<{ content: string }>(`/files/${repoId}/content?${new URLSearchParams({ path })}`)).content; }
         catch (error) { if (error instanceof Error && "status" in error && error.status === 404) return null; throw error; }
       };
@@ -342,11 +437,46 @@ export default function CodeExplorer() {
     </section>;
   };
 
+  const toggleDirectory = (path: string) => {
+    const next = expandedFolders.includes(path)
+      ? expandedFolders.filter((item) => item !== path)
+      : [...expandedFolders, path];
+    setExpandedFolders(next);
+    const nextFolder = folder === path || folder.startsWith(`${path}/`)
+      ? path.split("/").slice(0, -1).join("/")
+      : path;
+    setFolder(nextFolder);
+    persistLayout(tabs, active, split, nextFolder, next);
+  };
+  const renderExplorerRows = () => explorerRows.map((entry) => {
+    const isWorkspaceFile = Object.hasOwn(workspaceFiles, entry.path);
+    const isExpanded = expandedFolders.includes(entry.path);
+    return <button
+      key={entry.path}
+      className={`ide-file-row ${isWorkspaceFile ? "is-workspace-file" : ""}`}
+      aria-expanded={entry.type === "directory" ? isExpanded : undefined}
+      onContextMenu={(event) => {
+        if (entry.type === "file") {
+          event.preventDefault();
+          setContextMenu({ path: entry.path, x: event.clientX, y: event.clientY });
+        }
+      }}
+      onClick={() => entry.type === "directory" ? toggleDirectory(entry.path) : void openFile(entry.path)}
+    >
+      <span className="ide-file-indent" style={{ width: `${5 + entry.depth * 14}px`, flexBasis: `${5 + entry.depth * 14}px` }} />
+      {entry.type === "directory"
+        ? isExpanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />
+        : null}
+      {entry.type === "directory" ? isExpanded ? <FolderOpen size={14} /> : <Folder size={14} /> : <FileCode2 size={14} />}
+      <span>{entry.name}</span>
+    </button>;
+  });
+
   return <div className={`ide-shell ${theme === "light" ? "ide-light" : ""}`}>
-    <header className="ide-toolbar"><div className="ide-brand"><Braces size={17} /><strong>CODEMIND</strong><span>IDE</span></div><button onClick={() => setSidebar((value) => !value)} title="Toggle explorer (Ctrl+B)"><PanelLeft size={16} /></button><label className="ide-repo"><GitBranch size={14} /><select value={repoId} onChange={(e) => setRepoId(e.target.value)}><option value="">Choose repository</option>{repos.map((repo) => <option key={repo.id} value={repo.id}>{repo.fullName}</option>)}</select><ChevronDown size={13} /></label><div className="ide-spacer"/><button onClick={() => current && void saveFile(current.path)} title="Save (Ctrl+S)"><Save size={15} /></button><button onClick={() => { void editors.current[active[0] ? 0 : 1]?.getAction("editor.action.formatDocument")?.run(); }} title="Format document"><Braces size={15} /></button><button onClick={() => { void editors.current[active[0] ? 0 : 1]?.getAction("actions.find")?.run(); }} title="Find and replace (Ctrl+F / Ctrl+H)"><Search size={16} /></button><button onClick={() => setSplit((value) => { const next = !value; if (next && active[0]) { const tab = tabs.find((item) => item.path === active[0]); if (tab) setTabs((old) => old.map((item) => item.path === tab.path ? { ...item, group: 1 } : item)); setActive(["", active[0]]); } persistLayout(tabs, active, next); return next; })} title="Split editor"><SplitSquareHorizontal size={16} /></button><button onClick={() => setTheme((value) => value === "vs-dark" ? "light" : "vs-dark")} title="Toggle theme">{theme === "vs-dark" ? <Sun size={16} /> : <Moon size={16} />}</button><button className="ide-ai-button" onClick={() => setAiOpen(true)}><MessageSquareText size={15} /> NEXUS</button></header>
-    <div className="ide-workarea">{sidebar && <aside className="ide-sidebar"><div className="ide-sidebar-title"><span>EXPLORER</span><button onClick={() => void createWorkspaceFile()} title="New workspace file" disabled={!workspace}><Plus size={15} /></button></div>{error && <div className="ide-error">{error}<button onClick={() => setError("")}>×</button></div>}{repoId ? <><div className="ide-project-name"><Folder size={14} />{repos.find((item) => item.id === repoId)?.fullName}</div><div className="ide-file-list">{folder && <button className="ide-file-row" onClick={() => setFolder(folder.split("/").slice(0, -1).join("/"))}>↰ ..</button>}{visibleEntries.map((entry) => { const path = folder ? `${folder}/${entry.name}` : entry.name; const isWorkspaceFile = Object.hasOwn(workspaceFiles, path); return <button key={path} className={`ide-file-row ${isWorkspaceFile ? "is-workspace-file" : ""}`} onContextMenu={(event) => { if (entry.type === "file") { event.preventDefault(); setContextMenu({ path, x: event.clientX, y: event.clientY }); } }} onClick={() => entry.type === "directory" ? setFolder(path) : entry.type === "file" ? void openFile(path) : undefined}><span className="ide-file-indent"/>{entry.type === "directory" ? <Folder size={14} /> : <FileCode2 size={14} />}<span>{entry.name}</span></button>; })}</div></> : <p className="ide-hint">Select a repository to browse project files.</p>}<div className="ide-sidebar-bottom"><span>WORKSPACES</span><select value={workspace?.id ?? ""} onChange={(e) => setWorkspace(workspaces.find((item) => item.id === e.target.value) ?? null)}><option value="">Current workspace</option>{workspaces.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></div></aside>}
+    <header className="ide-toolbar"><div className="ide-brand"><Braces size={17} /><strong>CODEMIND</strong><span>IDE</span></div><button onClick={() => setSidebar((value) => !value)} title="Toggle explorer (Ctrl+B)"><PanelLeft size={16} /></button><button onClick={() => void createWorkspace()} title="Create a standalone project"><Plus size={15} /> New project</button><label className="ide-repo" title="Optionally open a GitHub-linked workspace"><GitBranch size={14} /><select value={repoId} onChange={(e) => { setRepoId(e.target.value); if (!e.target.value) { setWorkspace(null); localStorage.removeItem("codemind-ide-workspace"); } }}><option value="">GitHub repository (optional)</option>{repos.map((repo) => <option key={repo.id} value={repo.id}>{repo.fullName}</option>)}</select><ChevronDown size={13} /></label><div className="ide-spacer"/><button onClick={() => current && void saveFile(current.path)} title="Save (Ctrl+S)"><Save size={15} /></button><button onClick={() => { void editors.current[active[0] ? 0 : 1]?.getAction("editor.action.formatDocument")?.run(); }} title="Format document"><Braces size={15} /></button><button onClick={() => { void editors.current[active[0] ? 0 : 1]?.getAction("actions.find")?.run(); }} title="Find and replace (Ctrl+F / Ctrl+H)"><Search size={16} /></button><button onClick={() => setSplit((value) => { const next = !value; if (next && active[0]) { const tab = tabs.find((item) => item.path === active[0]); if (tab) setTabs((old) => old.map((item) => item.path === tab.path ? { ...item, group: 1 } : item)); setActive(["", active[0]]); } persistLayout(tabs, active, next); return next; })} title="Split editor"><SplitSquareHorizontal size={16} /></button><button onClick={() => setTheme((value) => value === "vs-dark" ? "light" : "vs-dark")} title="Toggle theme">{theme === "vs-dark" ? <Sun size={16} /> : <Moon size={16} />}</button><button className="ide-ai-button" onClick={() => setAiOpen(true)}><MessageSquareText size={15} /> NEXUS</button></header>
+    <div className="ide-workarea">{sidebar && <aside className="ide-sidebar"><div className="ide-sidebar-title"><span>EXPLORER</span><button onClick={() => void createWorkspaceFile()} title="New workspace file" disabled={!workspace}><Plus size={15} /></button></div>{error && <div className="ide-error">{error}<button onClick={() => setError("")}>×</button></div>}{workspace ? <><div className="ide-project-name"><Folder size={14} />{repos.find((item) => item.id === workspace.repositoryId)?.fullName ?? workspace.name}</div><div className="ide-tree-summary"><span>{visibleFileCount.toLocaleString()} files · {(visibleBytes / (1024 * 1024)).toFixed(2)} MB</span><small>{fileTree ? `Repository listing limits: ${fileTree.limits.maxFiles.toLocaleString()} files, ${fileTree.limits.maxEntries.toLocaleString()} entries, ${fileTree.limits.maxFileBytes / (1024 * 1024)} MB/file, ${fileTree.limits.maxTotalBytes / (1024 * 1024)} MB total` : "Workspace files are listed in full; editor limit: 1 MB/file. Sandbox sync: 4,000 files, 25 MB total, 2 MB/file."}</small>{fileTree && Object.values(fileTree.excluded).some((count) => count > 0) && <small>Repository exclusions: {fileTree.excluded.credentialFiles} credential files, {fileTree.excluded.generatedDirectories} generated folders, {fileTree.excluded.largeFiles} large files, {fileTree.excluded.nonTextFiles} non-text files</small>}{(workspaceExcluded.credentialFiles > 0 || workspaceExcluded.generatedPaths > 0) && <small>Workspace exclusions: {workspaceExcluded.credentialFiles} credential files and {workspaceExcluded.generatedPaths} generated paths hidden</small>}</div><div className="ide-file-list">{renderExplorerRows()}</div></> : <p className="ide-hint">Create a project to start coding. GitHub is optional.</p>}<div className="ide-sidebar-bottom"><span>WORKSPACES</span><select value={workspace?.id ?? ""} onChange={(e) => selectWorkspace(e.target.value)}><option value="">Select workspace</option>{workspaces.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select><button onClick={() => void createWorkspace()}><Plus size={13} /> New project</button></div></aside>}
        <main className="ide-main"><div className={`ide-editors ${split ? "is-split" : ""}`}>{editorPane(0)}{split && editorPane(1)}</div>{proposal && <div className="ide-review"><header><strong>Review {proposal.files.length + proposal.deletions.length} NEXUS changes</strong><select value={proposalPath} onChange={(event) => { const path = event.target.value; const file = proposal.files.find((item) => item.path === path); const deletion = proposal.deletions.find((item) => item.path === path); setProposalPath(path); setProposal({ ...proposal, path, original: file?.original ?? deletion?.original ?? "", modified: file?.modified ?? "" }); }}>{[...proposal.files.map((file) => file.path), ...proposal.deletions.map((file) => file.path)].map((path) => <option key={path} value={path}>{proposal.deletions.some((item) => item.path === path) ? "Delete · " : "Edit · "}{path}</option>)}</select><button onClick={() => setProposal(null)}>Discard</button><button className="ide-apply" onClick={() => void applyProposal()}>Apply all</button>{lastUndo && <button onClick={() => void undoLastNexusChange()}>Undo last</button>}</header><DiffEditor original={proposal.original} modified={proposal.modified} language={languageFor(proposal.path)} theme={theme} height="min(45vh, 380px)" options={{ readOnly: true, renderSideBySide: true, automaticLayout: true, minimap: { enabled: false } }} /></div>}{problemsOpen && <section className="ide-problems"><header><strong>Problems · {markers.length}</strong><button onClick={() => setProblemsOpen(false)}>×</button></header>{markers.length ? markers.map((marker, index) => <button key={`${marker.resource.toString()}:${marker.startLineNumber}:${index}`} onClick={() => { const path = decodeURIComponent(marker.resource.path).replace(/^\//, ""); void openFile(path); window.setTimeout(() => editors.current[active[1] && split ? 1 : 0]?.revealLineInCenter(marker.startLineNumber), 50); }}><span>{marker.severity === monaco.MarkerSeverity.Error ? "Error" : marker.severity === monaco.MarkerSeverity.Warning ? "Warning" : "Info"}</span><code>{decodeURIComponent(marker.resource.path).replace(/^\//, "")}</code><span>{marker.message}</span><small>{marker.startLineNumber}:{marker.startColumn}</small></button>) : <p>No diagnostics reported for open files.</p>}</section>}<footer className="ide-status"><button onClick={() => setProblemsOpen((value) => !value)}>Problems {markers.length}</button><span><GitBranch size={12} /> main</span><span>{status}</span><span>{current ? languageFor(current.path) : "CODEMIND IDE"}</span></footer></main></div>
-    {workspace && <div className="ide-actions">{netlifyConnection ? <button className="ide-terminal-toggle" onClick={() => setNetlifyOpen(true)} title={`Deploy to ${netlifyConnection.siteName}`}><CloudUpload size={15} /> Deploy</button> : <button className="ide-terminal-toggle" onClick={() => setNetlifyOpen(true)}>Connect Netlify</button>}<button className="ide-terminal-toggle" onClick={() => setCommitOpen(true)} title="Review and commit workspace changes"><GitCommit size={15} /> Commit &amp; Push</button><button className="ide-terminal-toggle" onClick={() => void toggleSandboxNetwork()} title="Toggle outbound network access for this workspace">Network {sandboxNetwork ? "On" : "Off"}</button><button className="ide-terminal-toggle" onClick={() => setTerminalOpen(true)} title="Open sandbox terminal and preview"><TerminalIcon size={15} /> Terminal</button><button className="ide-terminal-toggle" onClick={() => { setAgentReports([]); setAgentsOpen(true); }}>NEXUS agents</button></div>}
+    {workspace && <div className="ide-actions">{workspace.repositoryId && (netlifyConnection ? <button className="ide-terminal-toggle" onClick={() => setNetlifyOpen(true)} title={`Deploy to ${netlifyConnection.siteName}`}><CloudUpload size={15} /> Deploy</button> : <button className="ide-terminal-toggle" onClick={() => setNetlifyOpen(true)}>Connect Netlify</button>)}{workspace.repositoryId && <button className="ide-terminal-toggle" onClick={() => setCommitOpen(true)} title="Review and commit workspace changes"><GitCommit size={15} /> Commit &amp; Push</button>}<button className="ide-terminal-toggle" onClick={() => void toggleSandboxNetwork()} title="Toggle outbound network access for this workspace">Network {sandboxNetwork ? "On" : "Off"}</button><button className="ide-terminal-toggle" onClick={() => setTerminalOpen(true)} title="Open sandbox terminal and preview"><TerminalIcon size={15} /> Terminal</button><button className="ide-terminal-toggle" onClick={() => { setAgentReports([]); setAgentsOpen(true); }}>NEXUS agents</button></div>}
     {terminalOpen && workspace && <IdeTerminal workspaceId={workspace.id} onSync={syncSandboxFiles} onClose={() => setTerminalOpen(false)} />}
     {agentsOpen && <div className="ide-modal-backdrop" onClick={() => !agentsLoading && setAgentsOpen(false)}><form className="ide-ai-modal ide-agent-modal" onSubmit={(event) => void runNexusAgents(event)} onClick={(event) => event.stopPropagation()}><div><strong>NEXUS multi-agent review</strong><button type="button" disabled={agentsLoading} onClick={() => setAgentsOpen(false)}><X size={15}/></button></div><p>Four independent AI reviews run for architecture, security, debugging, and testing. No files are changed.</p><textarea value={agentTask} onChange={(event) => setAgentTask(event.target.value)} maxLength={2000}/><button className="ide-apply" type="submit" disabled={!agentTask.trim() || agentsLoading}>{agentsLoading ? "Agents reviewing…" : "Run four agents"}</button>{agentReports.map((report) => <article key={report.agent}><h3>{report.title}</h3><pre>{report.report}</pre></article>)}</form></div>}
     {netlifyOpen && <div className="ide-modal-backdrop" onClick={() => setNetlifyOpen(false)}><form className="ide-ai-modal" onSubmit={(event) => netlifyConnection ? void deployToNetlify(event) : void connectNetlify(event)} onClick={(event) => event.stopPropagation()}><div><strong>{netlifyConnection ? `Deploy to ${netlifyConnection.siteName}` : "Connect Netlify"}</strong><button type="button" onClick={() => { setNetlifyOpen(false); setNetlifyToken(""); }}><X size={15}/></button></div>{netlifyConnection ? <><p>Connected site: <a href={netlifyConnection.siteUrl} target="_blank" rel="noreferrer">{netlifyConnection.siteUrl}</a>. Build runs in the isolated workspace sandbox; deployment credentials stay on the API server.</p><label>Build command<input value={buildCommand} onChange={(event) => setBuildCommand(event.target.value)} maxLength={1000}/></label><label>Output directory<input value={outputDirectory} onChange={(event) => setOutputDirectory(event.target.value)} maxLength={200}/></label><button className="ide-apply" type="submit">Build and deploy</button><button type="button" onClick={() => void disconnectNetlify()}>Disconnect Netlify</button></> : <><p>Enter a Netlify personal access token and the site’s project ID. The token is verified and encrypted on the server; it is never stored in this browser.</p><label>Personal access token<input type="password" autoComplete="new-password" value={netlifyToken} onChange={(event) => setNetlifyToken(event.target.value)} maxLength={500}/></label><label>Netlify site ID<input value={netlifySiteId} onChange={(event) => setNetlifySiteId(event.target.value)} maxLength={200}/></label><button className="ide-apply" type="submit" disabled={!netlifyToken || !netlifySiteId}>Verify and connect</button></>}</form></div>}

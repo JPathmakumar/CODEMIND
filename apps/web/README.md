@@ -1,5 +1,11 @@
 # React + TypeScript + Vite
 
+## NEXUS IDE
+
+Open **NEXUS IDE** from the CODEMIND dashboard and choose **New project** to create a standalone workspace; no GitHub connection is required. Workspaces and editor state are saved to the authenticated account. The IDE uses Monaco for editing and the API's Vercel Sandbox integration for terminal sessions. Sandbox outbound networking is disabled by default.
+
+The explorer recursively lists the complete eligible project tree and merges repository files with workspace edits and deletion markers. It preserves safe hidden configuration files, reports repository listing and sandbox limits, and filters credentials, generated folders, binary files, and oversized files where they are unsafe or unsupported.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

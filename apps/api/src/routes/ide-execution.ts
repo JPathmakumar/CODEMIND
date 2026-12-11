@@ -1,8 +1,10 @@
 import { Router, type Request, type Response } from "express";
 import { z } from "zod";
+import type { Prisma } from "../generated/prisma/client.js";
 import { ownerId } from "../auth.js";
 import { prisma } from "../lib/prisma.js";
 import { collectRepositoryFiles, getOwnedWorkspace, getWorkspaceSandbox, prepareWorkspaceSandbox } from "../services/ide-sandbox.service.js";
+import { isWorkspaceExcludedPath, reconcileEmptyStandaloneWorkspace } from "../utils/ide-workspace-sync.js";
 
 const router = Router();
 const workspaceIdSchema = z.string().uuid();
@@ -16,7 +18,6 @@ const maxFiles = 4000;
 const maxBytes = 25 * 1024 * 1024;
 const maxFileBytes = 2 * 1024 * 1024;
 const safeRelativePath = (value: string) => Boolean(value) && !value.includes("\\") && !value.includes("\0") && !value.startsWith("/") && value.split("/").every((part) => part && part !== "." && part !== "..");
-const credentialPath = (value: string) => value.split("/").some((part) => /^\.env(?:\.|$)/i.test(part) || [".npmrc", ".netrc", ".git-credentials"].includes(part.toLowerCase()));
 
 async function loadWorkspace(req: Request, res: Response) {
   const parsedId = workspaceIdSchema.safeParse(req.params.id);
@@ -61,19 +62,26 @@ router.post("/:id/sync", async (req, res) => {
   try {
     const workspace = await loadWorkspace(req, res);
     if (!workspace) return;
-    if (!workspace.repositoryId) return res.status(409).json({ success: false, message: "Choose a repository before syncing terminal changes." });
     const sandbox = await getWorkspaceSandbox(workspace);
     const listing = await sandbox.runCommand({ cmd: "find", args: [".", "-type", "f", "-not", "-path", "./.git/*", "-not", "-path", "./.ssh/*", "-not", "-path", "./node_modules/*", "-not", "-path", "./dist/*", "-not", "-path", "./build/*", "-not", "-path", "./coverage/*", "-not", "-path", "./.next/*", "-not", "-path", "./.turbo/*", "-not", "-path", "./.vite/*", "-print"], cwd: "/vercel/sandbox", timeoutMs: 60_000 });
     if (listing.exitCode !== 0) return res.status(502).json({ success: false, message: "Could not read files from the sandbox." });
     const workspaceSettings = workspace.settings && typeof workspace.settings === "object" && !Array.isArray(workspace.settings) ? workspace.settings as Record<string, unknown> : {};
     const alreadyDeleted = new Set(Array.isArray(workspaceSettings.deletedFiles) ? workspaceSettings.deletedFiles.filter((path): path is string => typeof path === "string") : []);
-    const listedPaths = (await listing.stdout()).split(/\r?\n/).map((value) => value.trim().replace(/^\.\//, "")).filter((value) => safeRelativePath(value) && !credentialPath(value));
-    if (!listedPaths.length) return res.status(409).json({ success: false, message: "The sandbox workspace is empty; refusing to overwrite saved workspace files." });
+    const listedPaths = (await listing.stdout()).split(/\r?\n/).map((value) => value.trim().replace(/^\.\//, "")).filter((value) => safeRelativePath(value) && !isWorkspaceExcludedPath(value));
+    if (!listedPaths.length) {
+      if (workspace.repositoryId) return res.status(409).json({ success: false, message: "The sandbox workspace is empty; refusing to overwrite saved workspace files." });
+      const result = reconcileEmptyStandaloneWorkspace(workspace.files, [...alreadyDeleted]);
+      await prisma.iDEWorkspace.update({
+        where: { id: workspace.id },
+        data: { files: result.files as Prisma.InputJsonValue, settings: { ...workspaceSettings, deletedFiles: result.deletedFiles } as Prisma.InputJsonValue },
+      });
+      return res.json({ success: true, ...result, syncedFiles: 0 });
+    }
     const paths = listedPaths.filter((path) => !alreadyDeleted.has(path));
     if (paths.length > maxFiles) return res.status(413).json({ success: false, message: "Sandbox has too many files to sync (maximum 4,000)." });
     if (!paths.length) return res.json({ success: true, files: workspace.files ?? {}, deletedFiles: [...alreadyDeleted], syncedFiles: 0 });
     const [base, stored] = await Promise.all([
-      collectRepositoryFiles(workspace.repositoryId),
+      workspace.repositoryId ? collectRepositoryFiles(workspace.repositoryId) : Promise.resolve(new Map<string, Buffer>()),
       prisma.iDEWorkspace.findFirst({ where: { id: workspace.id, ownerId: ownerId(req) }, select: { files: true, settings: true } }),
     ]);
     if (!stored) return res.status(404).json({ success: false, message: "Workspace not found." });
@@ -93,14 +101,17 @@ router.post("/:id/sync", async (req, res) => {
     const present = readablePaths;
     const files: Record<string, string> = {};
     for (const [path, content] of Object.entries(existingFiles)) {
-      if (credentialPath(path) && typeof content === "string") { files[path] = content; continue; }
+      if (isWorkspaceExcludedPath(path) && typeof content === "string") { files[path] = content; continue; }
       if (present.has(path) && base.has(path) && !synced.has(path) && typeof content === "string" && !base.get(path)!.equals(Buffer.from(content, "utf8"))) files[path] = content;
-      if (!present.has(path) && !base.has(path) && typeof content === "string") files[path] = content;
+      if (workspace.repositoryId && !present.has(path) && !base.has(path) && typeof content === "string") files[path] = content;
     }
     for (const [path, content] of synced) files[path] = content;
     const settings = stored.settings && typeof stored.settings === "object" && !Array.isArray(stored.settings) ? stored.settings as Record<string, unknown> : {};
     const deleted = new Set(Array.isArray(settings.deletedFiles) ? settings.deletedFiles.filter((path): path is string => typeof path === "string") : []);
     for (const path of base.keys()) if (!present.has(path)) deleted.add(path);
+    if (!workspace.repositoryId) {
+      for (const path of Object.keys(existingFiles)) if (!present.has(path) && !isWorkspaceExcludedPath(path)) deleted.add(path);
+    }
     for (const path of present) deleted.delete(path);
     await prisma.iDEWorkspace.update({ where: { id: workspace.id }, data: { files, settings: { ...settings, deletedFiles: [...deleted] } } });
     return res.json({ success: true, files, deletedFiles: [...deleted], syncedFiles: synced.size });

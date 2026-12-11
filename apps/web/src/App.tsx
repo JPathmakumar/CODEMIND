@@ -57,7 +57,7 @@ function Dashboard() {
       <div className="welcome-section">
         <div><p className="eyebrow">YOUR WORKSPACE</p><h1>Welcome to CODEMIND</h1>
           <p className="welcome-description">Understand your codebase. Build smarter.</p></div>
-        <NavLink className="create-button" to="/repositories"><Plus size={17} /> Connect repository</NavLink>
+        <div className="welcome-actions"><NavLink className="create-button" to="/explorer"><Plus size={17} /> Create a project</NavLink><NavLink className="create-button" to="/repositories"><FolderGit2 size={16} /> Connect repository</NavLink></div>
       </div>
 
       {error && <div className="dashboard-notice" role="status">{error} Some overview data may be unavailable.</div>}
@@ -90,7 +90,7 @@ function Dashboard() {
 const navigation = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/repositories", label: "Repositories", icon: FolderGit2 },
-  { to: "/explorer", label: "Code Explorer", icon: Search },
+  { to: "/explorer", label: "NEXUS IDE", icon: Search },
   { to: "/architecture", label: "Architecture", icon: Network },
   { to: "/assistant", label: "NEXUS AI", icon: MessageSquare },
   { to: "/settings", label: "Settings", icon: Settings },
