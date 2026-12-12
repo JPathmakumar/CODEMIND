@@ -3,6 +3,8 @@ export interface NexusHistoryMessage {
   content: string;
 }
 
+
+
 export class NexusProviderError extends Error {
   constructor(
     message: string,
