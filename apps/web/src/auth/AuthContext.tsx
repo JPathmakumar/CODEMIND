@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
 
 export interface AuthUser { id: string; email: string; emailVerifiedAt?: string | null; createdAt?: string }
 interface AuthContextValue {
@@ -27,6 +28,7 @@ export async function authRequest<T>(path: string, init?: RequestInit): Promise<
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
   const refresh = async () => {
@@ -41,8 +43,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const current = await authRequest<AuthUser>("/login", { method: "POST", body: JSON.stringify({ email, password }) });
       setUser(current); return current;
     },
-    async logout() { await authRequest<void>("/logout", { method: "POST" }); setUser(null); },
-  }), [user, loading]);
+    async logout() {
+      await authRequest<void>("/logout", { method: "POST" });
+      setUser(null);
+      navigate("/", { replace: true });
+    },
+  }), [user, loading, navigate]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

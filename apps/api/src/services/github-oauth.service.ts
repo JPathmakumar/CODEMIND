@@ -1,7 +1,8 @@
 import { createCipheriv, createDecipheriv, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { safeAuthenticatedPath } from "./auth-redirect.service.js";
 
 export type GitHubOAuthIntent = "login" | "link";
-export interface GitHubOAuthState { intent: GitHubOAuthIntent; expiresAt: number; userId?: string; nonce: string }
+export interface GitHubOAuthState { intent: GitHubOAuthIntent; expiresAt: number; userId?: string; returnTo?: string; nonce: string }
 export interface GitHubIdentity { id: number; login: string; email: string; verifiedEmail: string }
 
 function required(name: string) {
@@ -28,9 +29,15 @@ export function githubCallbackUrl() {
   return url.toString();
 }
 
-export function createGitHubOAuthState(intent: GitHubOAuthIntent, userId?: string) {
+export function createGitHubOAuthState(intent: GitHubOAuthIntent, userId?: string, returnTo?: string) {
   if (intent === "link" && !userId) throw new Error("An authenticated user is required to link GitHub.");
-  const payload: GitHubOAuthState = { intent, userId, expiresAt: Date.now() + 10 * 60 * 1000, nonce: randomBytes(32).toString("base64url") };
+  const payload: GitHubOAuthState = {
+    intent,
+    userId,
+    returnTo: intent === "login" ? safeAuthenticatedPath(returnTo) : undefined,
+    expiresAt: Date.now() + 10 * 60 * 1000,
+    nonce: randomBytes(32).toString("base64url"),
+  };
   const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
   const signature = createHmac("sha256", oauthSecret()).update(encoded).digest("base64url");
   return `${encoded}.${signature}`;
@@ -47,7 +54,8 @@ export function verifyGitHubOAuthState(state: string): GitHubOAuthState | null {
     const payload = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as GitHubOAuthState;
     if (!payload || !["login", "link"].includes(payload.intent) || typeof payload.expiresAt !== "number" || payload.expiresAt <= Date.now() ||
       typeof payload.nonce !== "string" || !/^[A-Za-z0-9_-]{40,}$/.test(payload.nonce) ||
-      (payload.intent === "link" && typeof payload.userId !== "string")) return null;
+      (payload.intent === "link" && typeof payload.userId !== "string") ||
+      (payload.returnTo !== undefined && safeAuthenticatedPath(payload.returnTo) !== payload.returnTo)) return null;
     return payload;
   } catch { return null; }
 }

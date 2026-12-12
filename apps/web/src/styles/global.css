@@ -928,6 +928,44 @@ a {
   gap: 7px;
 }
 
+.repository-sync-progress {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+  padding: 14px;
+  border: 1px solid var(--cm-border, #e5e7eb);
+  border-radius: 10px;
+  background: var(--cm-surface, #fff);
+  color: var(--cm-muted, #6b7280);
+  font-size: 13px;
+}
+
+.repository-sync-progress strong {
+  color: var(--cm-text, #111827);
+}
+
+.repository-sync-progress progress {
+  width: 100%;
+}
+
+.repository-sync-error {
+  color: #b91c1c;
+}
+
+.repository-sync-button {
+  padding: 9px 12px;
+  border: 1px solid var(--cm-border, #e5e7eb);
+  border-radius: 8px;
+  background: var(--cm-surface, #fff);
+  color: var(--cm-text, #111827);
+  cursor: pointer;
+}
+
+.repository-sync-button:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
 .repository-delete-button {
   display: inline-flex;
   align-items: center;

@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createGitHubOAuthState, decryptGitHubToken, encryptGitHubToken, exchangeGitHubCode, getGitHubIdentity, verifyGitHubOAuthState } from "../src/services/github-oauth.service.js";
+import { safeAuthenticatedPath } from "../src/services/auth-redirect.service.js";
 
-test("GitHub OAuth state is signed, expiring, and bound to its intent and user", () => {
+test("GitHub OAuth state is signed, expiring, and bound to intent, user, and safe return path", () => {
   const previousSecret = process.env.GITHUB_OAUTH_STATE_SECRET;
   process.env.GITHUB_OAUTH_STATE_SECRET = "a-test-state-secret-that-is-at-least-32-bytes-long";
   try {
@@ -11,6 +12,14 @@ test("GitHub OAuth state is signed, expiring, and bound to its intent and user",
     assert.equal(verifyGitHubOAuthState(`${state}x`), null);
     assert.equal(verifyGitHubOAuthState("broken"), null);
     assert.throws(() => createGitHubOAuthState("link"));
+    const loginState = createGitHubOAuthState("login", undefined, "/ide?file=src%2Fapp.ts#editor");
+    assert.equal(verifyGitHubOAuthState(loginState)?.returnTo, "/ide?file=src%2Fapp.ts#editor");
+    assert.equal(verifyGitHubOAuthState(createGitHubOAuthState("login", undefined, "//example.com"))?.returnTo, undefined);
+    assert.equal(safeAuthenticatedPath("/"), undefined);
+    assert.equal(safeAuthenticatedPath("/login?next=/ide"), undefined);
+    assert.equal(safeAuthenticatedPath("//example.com"), undefined);
+    assert.equal(safeAuthenticatedPath("/\\example.com"), undefined);
+    assert.equal(safeAuthenticatedPath("/ide?file=src%2Fapp.ts#editor"), "/ide?file=src%2Fapp.ts#editor");
   } finally {
     if (previousSecret === undefined) delete process.env.GITHUB_OAUTH_STATE_SECRET;
     else process.env.GITHUB_OAUTH_STATE_SECRET = previousSecret;

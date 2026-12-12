@@ -64,6 +64,9 @@ test("sessions enforce authentication and isolate repositories, files, and NEXUS
     assert.equal(invalidRegistration.status, 400);
     const verification = await fetch(`${base}/auth/verify-email`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token: verificationToken }) });
     assert.equal(verification.status, 200);
+    const verificationCookie = verification.headers.get("set-cookie")?.split(";")[0];
+    assert.match(verificationCookie ?? "", /^codemind_session=/);
+    assert.equal((await fetch(`${base}/auth/me`, { headers: { cookie: verificationCookie! } })).status, 200);
     const registeredUser = await prisma.user.findUniqueOrThrow({ where: { email: userA.email } });
     userA.id = registeredUser.id;
     assert.ok(registeredUser.emailVerifiedAt);

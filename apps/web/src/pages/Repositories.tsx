@@ -12,6 +12,7 @@ import {
   AlertTriangle,
   X,
 } from "lucide-react";
+import { synchronizeGitHubRepository, type RepositorySyncProgress } from "../services/repository-sync";
 
 interface RepositoryResponse {
   success: boolean;
@@ -26,6 +27,7 @@ interface RepositoryResponse {
     forks: number;
     defaultBranch: string;
     isPrivate: boolean;
+    codemindId?: string;
   };
   message?: string;
 }
@@ -70,6 +72,18 @@ function Repositories() {
   const [githubConnected, setGithubConnected] = useState(false);
   const [githubError, setGithubError] = useState("");
   const [importingGitHubId, setImportingGitHubId] = useState("");
+  const [repositorySyncProgress, setRepositorySyncProgress] = useState<RepositorySyncProgress | null>(null);
+  const [repositorySyncError, setRepositorySyncError] = useState("");
+
+  async function synchronizeRepository(repositoryId: string) {
+    setRepositorySyncProgress(null);
+    setRepositorySyncError("");
+    try {
+      await synchronizeGitHubRepository(repositoryId, setRepositorySyncProgress);
+    } catch (reason) {
+      setRepositorySyncError(reason instanceof Error ? reason.message : "Repository synchronization failed.");
+    }
+  }
 
   async function fetchRepositories() {
     try {
@@ -97,7 +111,7 @@ function Repositories() {
   }
 
   useEffect(() => {
-    fetchRepositories();
+    void Promise.resolve().then(fetchRepositories);
     fetch(`${API_URL}/repositories/github`, { credentials: "include" }).then(async (response) => {
       const data = await response.json();
       if (response.status === 409 && data.code === "GITHUB_NOT_CONNECTED") return;
@@ -115,6 +129,8 @@ function Repositories() {
       if (!response.ok || !data.success) throw new Error(data.message || "Unable to import the repository.");
       setConnectedRepository(data.repository ?? null);
       setIsFetching(true); await fetchRepositories();
+      if (!data.repository?.codemindId) throw new Error("The repository was saved, but its CODEMIND workspace ID was not returned.");
+      await synchronizeRepository(data.repository.codemindId);
     } catch (reason) { setError(reason instanceof Error ? reason.message : "Unable to import the repository."); }
     finally { setImportingGitHubId(""); }
   }
@@ -160,6 +176,8 @@ function Repositories() {
       await fetchRepositories();
 
       setRepositoryUrl("");
+      if (!data.repository?.codemindId) throw new Error("The repository was saved, but its CODEMIND workspace ID was not returned.");
+      await synchronizeRepository(data.repository.codemindId);
     } catch (err) {
       setError(
         err instanceof Error
@@ -266,7 +284,7 @@ function Repositories() {
             onClick={handleConnect}
             disabled={isLoading}
           >
-            {isLoading ? "Connecting..." : "Connect repository"}
+            {isLoading ? "Connecting and syncing…" : "Connect repository"}
             {!isLoading && <ArrowRight size={17} />}
           </button>
 
@@ -324,6 +342,22 @@ function Repositories() {
                 <span>Default branch</span>
                 <strong>{connectedRepository.defaultBranch}</strong>
               </div>
+              <div className="repository-sync-progress" role="status" aria-live="polite">
+                <strong>{repositorySyncProgress?.repository ?? connectedRepository.fullName}</strong>
+                <span>{repositorySyncProgress?.message ?? "Preparing repository synchronization…"}</span>
+                {repositorySyncProgress?.stage === "downloading" && (
+                  <progress
+                    max={repositorySyncProgress.totalDownloadBytes ?? undefined}
+                    value={repositorySyncProgress.totalDownloadBytes ? repositorySyncProgress.downloadedBytes : undefined}
+                    aria-label="Repository download progress"
+                  />
+                )}
+                {repositorySyncProgress?.stage === "extracting" && (
+                  <small>Extracted {repositorySyncProgress.extractedFiles.toLocaleString()} files · {repositorySyncProgress.totalEntries.toLocaleString()} entries processed · {repositorySyncProgress.skippedFiles.toLocaleString()} excluded</small>
+                )}
+                <small>Limits: 1 GB archive, 2 GB extracted, 100 MB per file, 100,000 archive entries.</small>
+                {repositorySyncError && <span className="repository-sync-error" role="alert">{repositorySyncError}</span>}
+              </div>
 
               <a
                 href={connectedRepository.url}
@@ -367,8 +401,26 @@ function Repositories() {
 
       <section className="github-repository-picker">
         <div className="github-repository-heading"><div><p className="eyebrow">AUTHENTICATED CONNECTION</p><h2>Your GitHub repositories</h2><p>Repositories are loaded with your GitHub access and saved only to your CODEMIND account.</p></div>{githubConnected && <a href="/settings">Manage connection</a>}</div>
-        {!githubConnected ? <p>{githubError || <>Connect GitHub in <a href="/settings">Settings</a> to list private and public repositories available to your account.</>}</p> : githubRepositories.length ? <div className="github-repository-list">{githubRepositories.map((repository) => <article className="github-repository-row" key={repository.id}><div><strong>{repository.fullName}</strong><small>{repository.isPrivate ? "Private" : "Public"}{repository.language ? ` · ${repository.language}` : ""}</small></div><button className="import-button" disabled={Boolean(importingGitHubId)} onClick={() => void importGitHubRepository(repository)}>{importingGitHubId === repository.id ? "Importing…" : "Import"}</button></article>)}</div> : <p>No accessible repositories were found in this GitHub account.</p>}
+        {!githubConnected ? <p>{githubError || <>Connect GitHub in <a href="/settings">Settings</a> to list private and public repositories available to your account.</>}</p> : githubRepositories.length ? <div className="github-repository-list">{githubRepositories.map((repository) => <article className="github-repository-row" key={repository.id}><div><strong>{repository.fullName}</strong><small>{repository.isPrivate ? "Private" : "Public"}{repository.language ? ` · ${repository.language}` : ""}</small></div><button className="import-button" disabled={Boolean(importingGitHubId)} onClick={() => void importGitHubRepository(repository)}>{importingGitHubId === repository.id ? "Importing and syncing…" : "Import"}</button></article>)}</div> : <p>No accessible repositories were found in this GitHub account.</p>}
       </section>
+      {repositorySyncProgress && !connectedRepository && (
+        <section className="repository-sync-progress" role="status" aria-live="polite">
+          <strong>{repositorySyncProgress.repository}</strong>
+          <span>{repositorySyncProgress.message}</span>
+          {repositorySyncProgress.stage === "downloading" && (
+            <progress
+              max={repositorySyncProgress.totalDownloadBytes ?? undefined}
+              value={repositorySyncProgress.totalDownloadBytes ? repositorySyncProgress.downloadedBytes : undefined}
+              aria-label="Repository download progress"
+            />
+          )}
+          {repositorySyncProgress.stage === "extracting" && (
+            <small>Extracted {repositorySyncProgress.extractedFiles.toLocaleString()} files · {repositorySyncProgress.totalEntries.toLocaleString()} entries processed · {repositorySyncProgress.skippedFiles.toLocaleString()} excluded</small>
+          )}
+          <small>Limits: 1 GB archive, 2 GB extracted, 100 MB per file, 100,000 archive entries.</small>
+          {repositorySyncError && <span className="repository-sync-error" role="alert">{repositorySyncError}</span>}
+        </section>
+      )}
 
       {deleteSuccess && (
         <div className="repository-message success" role="status">
@@ -457,6 +509,15 @@ function Repositories() {
                     View on GitHub
                     <ExternalLink size={15} />
                   </a>
+
+                  <button
+                    type="button"
+                    className="repository-sync-button"
+                    disabled={repositorySyncProgress?.status === "running"}
+                    onClick={() => void synchronizeRepository(repo.id)}
+                  >
+                    {repositorySyncProgress?.repositoryId === repo.id && repositorySyncProgress.status === "running" ? "Syncing…" : "Sync"}
+                  </button>
 
                   <button
                     type="button"

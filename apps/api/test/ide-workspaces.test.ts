@@ -70,19 +70,30 @@ test("IDE workspaces validate input, enforce ownership, and archive without dele
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ path: ".env.local", content: "TOKEN=do-not-return" }),
     });
-    assert.equal(savedCredential.status, 200);
+    assert.equal(savedCredential.status, 400);
     const loadedFiles = await request(tokenA, `${base}/${payload.workspace.id}/files`);
     const fileListing = await loadedFiles.json() as { files: Record<string, string>; excluded: { credentialFiles: number } };
     const publicFiles = fileListing.files;
     assert.equal(publicFiles[filePath], fileContent);
     assert.equal(publicFiles[".env.local"], undefined);
-    assert.equal(fileListing.excluded.credentialFiles, 1);
+    assert.equal(fileListing.excluded.credentialFiles, 0);
     const publicWorkspaceList = await request(tokenA, base);
     const listedWorkspace = (await publicWorkspaceList.json() as { workspaces: Array<{ files: Record<string, string> }> }).workspaces
       .find((item) => item.files["README.md"] !== undefined);
     assert.equal(listedWorkspace?.files[".env.local"], undefined);
     const storedWorkspace = await prisma.iDEWorkspace.findUnique({ where: { id: payload.workspace.id }, select: { files: true } });
-    assert.equal((storedWorkspace?.files as Record<string, string>)[".env.local"], "TOKEN=do-not-return");
+    assert.equal((storedWorkspace?.files as Record<string, string>)[".env.local"], undefined);
+    const rootPage = await request(tokenA, `${base}/${payload.workspace.id}/tree?limit=1`);
+    const rootPayload = await rootPage.json() as { entries: Array<{ path: string; type: string; content?: string }>; cursor: number | null; hasMore: boolean };
+    assert.equal(rootPage.status, 200);
+    assert.equal(rootPayload.entries.length, 1);
+    assert.equal(rootPayload.entries[0].content, undefined);
+    assert.equal(rootPayload.hasMore, true);
+    const nestedPage = await request(tokenA, `${base}/${payload.workspace.id}/tree?path=src`);
+    const nestedPayload = await nestedPage.json() as { entries: Array<{ path: string; type: string }> };
+    assert.ok(nestedPayload.entries.some((entry) => entry.path === "src/index.js" && entry.type === "file"));
+    const lazyFile = await request(tokenA, `${base}/${payload.workspace.id}/file?path=src%2Findex.js`);
+    assert.match((await lazyFile.json() as { content: string }).content, /Hello from your NEXUS workspace/);
     const renamedFile = await request(tokenA, `${base}/${payload.workspace.id}/files/rename`, {
       method: "POST",
       headers: { "content-type": "application/json" },

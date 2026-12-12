@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { hashToken, ownerId, requireAuth, SESSION_COOKIE, sessionCookie } from "../auth.js";
 import { sendAuthEmail } from "../services/auth-email.service.js";
+import { safeAuthenticatedPath } from "../services/auth-redirect.service.js";
 import { hashPassword, verifyPassword } from "../services/password.service.js";
 import {
   createGitHubAuthorizationUrl, createGitHubOAuthState, decryptGitHubToken,
@@ -14,7 +15,7 @@ const router = Router();
 const SESSION_DAYS = 7;
 const tokenSchema = z.object({ token: z.string().min(32).max(256) });
 const emailSchema = z.string().trim().email().max(254).transform((email) => email.toLowerCase());
-const registerSchema = z.object({ email: emailSchema, password: z.string().min(12).max(128) });
+const registerSchema = z.object({ email: emailSchema, password: z.string().min(12).max(128), next: z.string().max(2048).optional() });
 const loginSchema = z.object({ email: emailSchema, password: z.string().min(1).max(128) });
 const resetSchema = z.object({ token: z.string().min(32).max(256), password: z.string().min(12).max(128) });
 const GITHUB_STATE_COOKIE = "codemind_github_oauth_state";
@@ -41,7 +42,7 @@ async function createSession(res: import("express").Response, userId: string) {
   res.append("Set-Cookie", sessionCookie(rawToken, SESSION_DAYS * 24 * 60 * 60));
 }
 
-async function issueEmailToken(userId: string, purpose: "VERIFY_EMAIL" | "RESET_PASSWORD") {
+async function issueEmailToken(userId: string, purpose: "VERIFY_EMAIL" | "RESET_PASSWORD", returnTo?: string) {
   await prisma.emailToken.deleteMany({ where: { userId, purpose } });
   const token = randomBytes(32).toString("base64url");
   const expiresAt = new Date(Date.now() + (purpose === "VERIFY_EMAIL" ? 24 : 1) * 60 * 60 * 1000);
@@ -49,8 +50,12 @@ async function issueEmailToken(userId: string, purpose: "VERIFY_EMAIL" | "RESET_
   const base = (process.env.WEB_ORIGIN || process.env.NETLIFY_SITE_URL || "http://localhost:5173").replace(/\/$/, "");
   const action = purpose === "VERIFY_EMAIL" ? "verify-email" : "reset-password";
   const subject = purpose === "VERIFY_EMAIL" ? "Verify your CODEMIND email" : "Reset your CODEMIND password";
+  const actionUrl = new URL(`/${action}`, `${base}/`);
+  actionUrl.searchParams.set("token", token);
+  const safeReturnTo = safeAuthenticatedPath(returnTo);
+  if (safeReturnTo) actionUrl.searchParams.set("next", safeReturnTo);
   await sendAuthEmail((await prisma.user.findUniqueOrThrow({ where: { id: userId } })).email, subject,
-    `Use this link within ${purpose === "VERIFY_EMAIL" ? "24 hours" : "1 hour"}: ${base}/${action}?token=${token}`);
+    `Use this link within ${purpose === "VERIFY_EMAIL" ? "24 hours" : "1 hour"}: ${actionUrl.toString()}`);
 }
 
 router.post("/register", async (req, res) => {
@@ -58,7 +63,7 @@ router.post("/register", async (req, res) => {
   if (!body.success) return res.status(400).json({ success: false, message: "Enter a valid email and a password of at least 12 characters." });
   try {
     const user = await prisma.user.create({ data: { email: body.data.email, passwordHash: await hashPassword(body.data.password) } });
-    try { await issueEmailToken(user.id, "VERIFY_EMAIL"); }
+    try { await issueEmailToken(user.id, "VERIFY_EMAIL", safeAuthenticatedPath(body.data.next)); }
     catch (error) { console.error("Verification email delivery failed:", error); return res.status(503).json({ success: false, message: "Your account was created, but the verification email could not be sent. Use resend verification after email service is restored." }); }
     return res.status(201).json({ success: true, message: "Check your email for a verification link." });
   } catch (error) {
@@ -75,20 +80,26 @@ router.post("/verify-email", async (req, res) => {
   try {
     const token = await prisma.emailToken.findFirst({ where: { tokenHash: hashToken(body.data.token), purpose: "VERIFY_EMAIL", expiresAt: { gt: now } } });
     if (!token) return res.status(400).json({ success: false, message: "Verification link is invalid or expired." });
-    await prisma.$transaction([
-      prisma.user.update({ where: { id: token.userId }, data: { emailVerifiedAt: now } }),
-      prisma.emailToken.delete({ where: { id: token.id } }),
-    ]);
-    return res.json({ success: true, message: "Email verified. You can now sign in." });
+    const user = await prisma.$transaction(async (transaction) => {
+      const verifiedUser = await transaction.user.update({
+        where: { id: token.userId },
+        data: { emailVerifiedAt: now },
+        select: { id: true, email: true },
+      });
+      await transaction.emailToken.delete({ where: { id: token.id } });
+      return verifiedUser;
+    });
+    await createSession(res, user.id);
+    return res.json({ success: true, message: "Email verified.", user });
   } catch (error) { console.error("Email verification failed:", error); return res.status(500).json({ success: false, message: "Unable to verify your email." }); }
 });
 
 router.post("/resend-verification", async (req, res) => {
-  const body = z.object({ email: emailSchema }).safeParse(req.body);
+  const body = z.object({ email: emailSchema, next: z.string().max(2048).optional() }).safeParse(req.body);
   if (!body.success) return res.status(400).json({ success: false, message: "Enter a valid email address." });
   try {
     const user = await prisma.user.findUnique({ where: { email: body.data.email } });
-    if (user && !user.emailVerifiedAt) await issueEmailToken(user.id, "VERIFY_EMAIL");
+    if (user && !user.emailVerifiedAt) await issueEmailToken(user.id, "VERIFY_EMAIL", safeAuthenticatedPath(body.data.next));
     return res.json({ success: true, message: "If the account needs verification, a link has been sent." });
   } catch (error) { console.error("Verification resend failed:", error); return res.status(503).json({ success: false, message: "Unable to send verification email." }); }
 });
@@ -107,17 +118,25 @@ router.post("/login", async (req, res) => {
 
 router.get("/github/start", (req, res) => {
   const intent = req.query.intent === "link" ? "link" : "login";
+  const returnTo = intent === "login" ? safeAuthenticatedPath(req.query.next) : undefined;
   if (intent === "link" && !req.user) return res.redirect(frontendUrl("/login?github_error=sign_in_required"));
   try {
-    const state = createGitHubOAuthState(intent, intent === "link" ? ownerId(req) : undefined);
+    const state = createGitHubOAuthState(intent, intent === "link" ? ownerId(req) : undefined, returnTo);
     const authorizationUrl = createGitHubAuthorizationUrl(state);
     res.setHeader("Set-Cookie", stateCookie(state));
     return res.redirect(authorizationUrl);
   } catch (error) {
     console.error("GitHub OAuth configuration error:", error);
-    return res.redirect(frontendUrl(`${intent === "link" ? "/profile" : "/login"}?github_error=not_configured`));
+    const errorPath = intent === "link" ? "/profile?github_error=not_configured" : githubLoginErrorPath("not_configured", returnTo);
+    return res.redirect(frontendUrl(errorPath));
   }
 });
+
+function githubLoginErrorPath(error: string, returnTo?: string) {
+  const query = new URLSearchParams({ github_error: error });
+  if (returnTo) query.set("next", returnTo);
+  return `/login?${query.toString()}`;
+}
 
 router.get("/github/callback", async (req, res) => {
   const stateValue = typeof req.query.state === "string" ? req.query.state : "";
@@ -131,10 +150,15 @@ router.get("/github/callback", async (req, res) => {
   try { state = verifyGitHubOAuthState(stateValue); }
   catch { state = null; }
   if (!state) return res.redirect(frontendUrl("/login?github_error=state_invalid"));
-  if (typeof req.query.error === "string") return res.redirect(frontendUrl(`${state.intent === "link" ? "/profile" : "/login"}?github_error=cancelled`));
+  if (typeof req.query.error === "string") {
+    const errorPath = state.intent === "link" ? "/profile?github_error=cancelled" : githubLoginErrorPath("cancelled", state.returnTo);
+    return res.redirect(frontendUrl(errorPath));
+  }
   const code = typeof req.query.code === "string" && req.query.code.length <= 512 ? req.query.code : "";
   if (!code || (state.intent === "link" && (!req.user || req.user.id !== state.userId))) {
-    return res.redirect(frontendUrl(`${state.intent === "link" ? "/profile" : "/login"}?github_error=${code ? "session_changed" : "code_missing"}`));
+    const error = code ? "session_changed" : "code_missing";
+    const errorPath = state.intent === "link" ? `/profile?github_error=${error}` : githubLoginErrorPath(error, state.returnTo);
+    return res.redirect(frontendUrl(errorPath));
   }
 
   try {
@@ -160,12 +184,12 @@ router.get("/github/callback", async (req, res) => {
       await prisma.gitHubConnection.update({ where: { githubUserId: BigInt(identity.id) }, data: { username: identity.login, ...encrypted } });
       const user = await prisma.user.findUniqueOrThrow({ where: { id: linkedAccount.userId }, select: { id: true } });
       await createSession(res, user.id);
-      return res.redirect(frontendUrl("/"));
+      return res.redirect(frontendUrl(state.returnTo ?? "/dashboard"));
     }
 
     // Never link by email alone: the person must sign in first and start an authenticated link flow.
     if (await prisma.user.findUnique({ where: { email: identity.email }, select: { id: true } })) {
-      return res.redirect(frontendUrl("/login?github_error=link_required"));
+      return res.redirect(frontendUrl(githubLoginErrorPath("link_required", state.returnTo)));
     }
     const user = await prisma.user.create({ data: {
       email: identity.email,
@@ -173,10 +197,11 @@ router.get("/github/callback", async (req, res) => {
       githubConnection: { create: { githubUserId: BigInt(identity.id), username: identity.login, ...encrypted } },
     }, select: { id: true } });
     await createSession(res, user.id);
-    return res.redirect(frontendUrl("/"));
+    return res.redirect(frontendUrl(state.returnTo ?? "/dashboard"));
   } catch (error) {
     console.error("GitHub OAuth callback failed:", error);
-    return res.redirect(frontendUrl(`${state.intent === "link" ? "/profile" : "/login"}?github_error=failed`));
+    const errorPath = state.intent === "link" ? "/profile?github_error=failed" : githubLoginErrorPath("failed", state.returnTo);
+    return res.redirect(frontendUrl(errorPath));
   }
 });
 
@@ -205,17 +230,22 @@ router.delete("/github", requireAuth, async (req, res) => {
 
 router.post("/logout", async (req, res) => {
   const token = req.headers.cookie?.split(";").map((part) => part.trim()).find((part) => part.startsWith(`${SESSION_COOKIE}=`))?.slice(SESSION_COOKIE.length + 1);
-  if (token) await prisma.session.deleteMany({ where: { tokenHash: hashToken(token) } }).catch((error) => console.error("Session revocation failed:", error));
+  try {
+    if (token) await prisma.session.deleteMany({ where: { tokenHash: hashToken(token) } });
+  } catch (error) {
+    console.error("Session revocation failed:", error);
+    return res.status(500).json({ success: false, message: "Unable to sign out. Please try again." });
+  }
   res.setHeader("Set-Cookie", sessionCookie("", 0));
   return res.json({ success: true });
 });
 
 router.post("/forgot-password", async (req, res) => {
-  const body = z.object({ email: emailSchema }).safeParse(req.body);
+  const body = z.object({ email: emailSchema, next: z.string().max(2048).optional() }).safeParse(req.body);
   if (!body.success) return res.status(400).json({ success: false, message: "Enter a valid email address." });
   try {
     const user = await prisma.user.findUnique({ where: { email: body.data.email } });
-    if (user) await issueEmailToken(user.id, "RESET_PASSWORD");
+    if (user) await issueEmailToken(user.id, "RESET_PASSWORD", safeAuthenticatedPath(body.data.next));
     return res.json({ success: true, message: "If an account exists for that email, a password reset link has been sent." });
   } catch (error) { console.error("Password reset email failed:", error); return res.status(503).json({ success: false, message: "Unable to send the password reset email." }); }
 });

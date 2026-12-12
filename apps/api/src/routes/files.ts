@@ -5,13 +5,20 @@ import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { fileURLToPath } from "node:url";
 import { ownerId } from "../auth.js";
-import { listProjectFiles, ProjectFileLimitError, projectFileLimits } from "../services/project-files.service.js";
+import { listProjectDirectory, projectDirectoryLimits, searchProjectFiles } from "../services/project-files.service.js";
 import { isWorkspaceExcludedPath } from "../utils/ide-workspace-sync.js";
 
 const router = Router();
 
 const MAX_FILE_SIZE = 1 * 1024 * 1024; // 1 MB
 const storageDirectory = fileURLToPath(new URL("../../storage/repositories/", import.meta.url));
+
+function listingErrorCode(error: unknown) {
+  if (typeof error === "object" && error !== null && "code" in error && typeof error.code === "string") {
+    return error.code;
+  }
+  return error instanceof Error ? error.name : "UnknownError";
+}
 
 function detectFileLanguage(extension: string): string {
   const languages: Record<string, string> = {
@@ -175,6 +182,18 @@ if (
 router.get("/:repositoryId/tree", async (req, res) => {
   const params = paramsSchema.safeParse(req.params);
   if (!params.success) return res.status(400).json({ success: false, message: "Invalid repository ID." });
+  const query = z.object({
+    path: z.string().max(1000).optional().default(""),
+    cursor: z.coerce.number().int().min(0).optional().default(0),
+    limit: z.coerce.number().int().min(1).max(projectDirectoryLimits.maxPageSize).optional().default(projectDirectoryLimits.pageSize),
+  }).safeParse(req.query);
+  if (!query.success) return res.status(400).json({ success: false, message: "Invalid project directory page." });
+  const directoryParts = query.data.path ? query.data.path.split("/") : [];
+  if (query.data.path.includes("\\") || query.data.path.includes("\0") || query.data.path.startsWith("/") ||
+      directoryParts.some((part) => !part || part === "." || part === "..") ||
+      (query.data.path && isWorkspaceExcludedPath(query.data.path))) {
+    return res.status(400).json({ success: false, message: "Invalid or excluded project directory path." });
+  }
 
   const repository = await prisma.repository.findFirst({
     where: { id: params.data.repositoryId, ownerId: ownerId(req) },
@@ -188,21 +207,86 @@ router.get("/:repositoryId/tree", async (req, res) => {
     if (rootMetadata.isSymbolicLink() || !rootMetadata.isDirectory()) {
       return res.status(403).json({ success: false, message: "Repository storage is not a regular directory." });
     }
-    const listing = await listProjectFiles(root);
-    return res.json({ success: true, repository: repository.fullName, ...listing });
-  } catch (error) {
-    if (error instanceof ProjectFileLimitError) {
-      return res.status(413).json({
-        success: false,
-        message: error.message,
-        limits: projectFileLimits,
+    let currentPath = root;
+    for (const part of query.data.path.split("/").filter(Boolean)) {
+      currentPath = path.join(currentPath, part);
+      const metadata = await fs.lstat(currentPath);
+      if (metadata.isSymbolicLink() || !metadata.isDirectory()) {
+        return res.status(403).json({ success: false, message: "Access to this directory is not allowed." });
+      }
+    }
+    const listing = await listProjectDirectory(root, query.data.path, query.data.cursor, query.data.limit);
+    if (listing.hasMore || query.data.cursor > 0) {
+      console.info("Repository directory listing page", {
+        cursor: query.data.cursor,
+        returned: listing.entries.length,
+        eligibleEntries: listing.totalEntries,
+        hasMore: listing.hasMore,
+        excluded: listing.excluded,
       });
     }
+    return res.json({ success: true, repository: repository.fullName, path: query.data.path, ...listing });
+  } catch (error) {
     if (typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT") {
-      return res.status(404).json({ success: false, message: "Repository files are not available. Download the repository first." });
+      return res.status(409).json({
+        success: false,
+        code: "REPOSITORY_NOT_SYNCHRONIZED",
+        message: "Repository files are not synchronized yet. Select Sync GitHub in the IDE and retry.",
+      });
     }
-    console.error("Recursive project file listing failed:", error);
+    console.error("Recursive project file listing failed", {
+      cursor: query.data.cursor,
+      limit: query.data.limit,
+      errorCode: listingErrorCode(error),
+    });
     return res.status(500).json({ success: false, message: "Unable to list project files." });
+  }
+});
+
+router.get("/:repositoryId/search", async (req, res) => {
+  const params = paramsSchema.safeParse(req.params);
+  if (!params.success) return res.status(400).json({ success: false, message: "Invalid repository ID." });
+  const query = z.object({
+    q: z.string().trim().min(1).max(200),
+    cursor: z.coerce.number().int().min(0).optional().default(0),
+    limit: z.coerce.number().int().min(1).max(projectDirectoryLimits.maxPageSize).optional().default(50),
+  }).safeParse(req.query);
+  if (!query.success) return res.status(400).json({ success: false, message: "Invalid project search query." });
+  const repository = await prisma.repository.findFirst({
+    where: { id: params.data.repositoryId, ownerId: ownerId(req) },
+    select: { id: true, fullName: true },
+  });
+  if (!repository) return res.status(404).json({ success: false, message: "Repository not found." });
+
+  const root = path.resolve(storageDirectory, repository.id);
+  try {
+    const rootMetadata = await fs.lstat(root);
+    if (rootMetadata.isSymbolicLink() || !rootMetadata.isDirectory()) {
+      return res.status(403).json({ success: false, message: "Repository storage is not a regular directory." });
+    }
+    const results = await searchProjectFiles(root, query.data.q, query.data.cursor, query.data.limit);
+    if (results.hasMore || query.data.cursor > 0) {
+      console.info("Repository filename search page", {
+        cursor: query.data.cursor,
+        returned: results.entries.length,
+        hasMore: results.hasMore,
+      });
+    }
+    return res.json({ success: true, repository: repository.fullName, ...results });
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT") {
+      return res.status(409).json({
+        success: false,
+        code: "REPOSITORY_NOT_SYNCHRONIZED",
+        message: "Repository files are not synchronized yet. Select Sync GitHub in the IDE and retry.",
+      });
+    }
+    console.error("Project filename search failed", {
+      cursor: query.data.cursor,
+      limit: query.data.limit,
+      errorCode: listingErrorCode(error),
+    });
+    return res.status(500).json({ success: false, message: "Unable to search project files." });
   }
 });
 

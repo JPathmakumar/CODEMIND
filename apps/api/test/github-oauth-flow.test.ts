@@ -57,8 +57,10 @@ test("GitHub OAuth registration, login, safe linking, repository isolation, and 
     throw new Error(`Unexpected network request in GitHub OAuth test: ${url}`);
   };
 
-  async function start(intent: "login" | "link", sessionCookie?: string) {
-    const response = await originalFetch(`${base}/auth/github/start?intent=${intent}`, { redirect: "manual", headers: sessionCookie ? { cookie: sessionCookie } : {} });
+  async function start(intent: "login" | "link", sessionCookie?: string, next?: string) {
+    const query = new URLSearchParams({ intent });
+    if (next) query.set("next", next);
+    const response = await originalFetch(`${base}/auth/github/start?${query}`, { redirect: "manual", headers: sessionCookie ? { cookie: sessionCookie } : {} });
     assert.equal(response.status, 302);
     const location = new URL(response.headers.get("location")!);
     const state = location.searchParams.get("state");
@@ -88,7 +90,7 @@ test("GitHub OAuth registration, login, safe linking, repository isolation, and 
     const registrationStart = await start("login");
     const registration = await callback(registrationStart.state, registrationStart.cookie, 410001);
     assert.equal(registration.status, 302);
-    assert.equal(new URL(registration.headers.get("location")!).pathname, "/");
+    assert.equal(new URL(registration.headers.get("location")!).pathname, "/dashboard");
     const githubUser = await prisma.user.findUniqueOrThrow({ where: { email: "gh-410001@example.test" }, include: { gitHubConnection: true } });
     assert.equal(githubUser.passwordHash, null);
     assert.equal(githubUser.emailVerifiedAt?.getTime() !== undefined, true);
@@ -100,9 +102,13 @@ test("GitHub OAuth registration, login, safe linking, repository isolation, and 
     assert.equal(authMe.status, 200);
 
     // Existing GitHub identity signs in to the same CODEMIND account.
-    const loginStart = await start("login");
+    const loginStart = await start("login", undefined, "/ide?file=src%2Fapp.ts#editor");
     const login = await callback(loginStart.state, loginStart.cookie, 410001);
     assert.equal(login.status, 302);
+    const loginDestination = new URL(login.headers.get("location")!);
+    assert.equal(loginDestination.pathname, "/ide");
+    assert.equal(loginDestination.search, "?file=src%2Fapp.ts");
+    assert.equal(loginDestination.hash, "#editor");
     const loginSession = login.headers.getSetCookie().find((value) => value.startsWith("codemind_session="))?.split(";")[0];
     assert.ok(loginSession);
     const githubReposResponse = await originalFetch(`${base}/repositories/github`, { headers: { cookie: loginSession } });
@@ -120,9 +126,10 @@ test("GitHub OAuth registration, login, safe linking, repository isolation, and 
     // Same email from GitHub does not silently attach a provider to an existing password account.
     const collidingIdentityId = 410004;
     await prisma.user.update({ where: { id: emailOwner.user.id }, data: { email: `gh-${collidingIdentityId}@example.test` } });
-    const collisionStart = await start("login");
+    const collisionStart = await start("login", undefined, "/ide");
     const collision = await callback(collisionStart.state, collisionStart.cookie, collidingIdentityId);
     assert.equal(new URL(collision.headers.get("location")!).searchParams.get("github_error"), "link_required");
+    assert.equal(new URL(collision.headers.get("location")!).searchParams.get("next"), "/ide");
     assert.equal(await prisma.gitHubConnection.findUnique({ where: { userId: emailOwner.user.id } }), null);
 
     // Explicit authenticated linking attaches to the signed-in account; duplicate linking is denied.

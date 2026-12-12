@@ -5,10 +5,11 @@ import fs from "node:fs";
 import { createWriteStream } from "node:fs";
 import { pipeline } from "node:stream/promises";
 import { Readable } from "node:stream";
+import { isWorkspaceCredentialPath } from "../utils/ide-workspace-sync.js";
 
-const MAX_ENTRIES = 25000;
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB per file
-const MAX_TOTAL_SIZE = 100 * 1024 * 1024; // 100 MB extracted
+const MAX_ENTRIES = 100000;
+const MAX_FILE_SIZE = 100 * 1024 * 1024; // 100 MB per file
+const MAX_TOTAL_SIZE = 2 * 1024 * 1024 * 1024; // 2 GB extracted
 const MAX_COMPRESSION_RATIO = 100;
 
 const EXCLUDED_DIRECTORIES = new Set([
@@ -20,20 +21,7 @@ const EXCLUDED_DIRECTORIES = new Set([
   ".next",
   ".nuxt",
   ".cache",
-  "vendor",
 ]);
-
-const SECRET_FILE_PATTERNS = [
-  /^\.env($|\.)/i,
-  /\.pem$/i,
-  /\.key$/i,
-  /\.p12$/i,
-  /\.pfx$/i,
-  /id_rsa/i,
-  /id_ed25519/i,
-  /credentials/i,
-  /secrets?/i,
-];
 
 export interface ExtractionResult {
   extractedFiles: number;
@@ -42,9 +30,18 @@ export interface ExtractionResult {
   rootDirectory: string;
 }
 
+export interface ExtractionProgress {
+  processedEntries: number;
+  totalEntries: number;
+  extractedFiles: number;
+  skippedFiles: number;
+  extractedBytes: number;
+}
+
+type ArchiveInput = Buffer | string;
+
 function shouldSkipFile(relativePath: string): boolean {
   const segments = relativePath.split(/[\\/]/);
-  const fileName = segments[segments.length - 1];
 
   if (
     segments.some((segment) =>
@@ -54,7 +51,7 @@ function shouldSkipFile(relativePath: string): boolean {
     return true;
   }
 
-  if (SECRET_FILE_PATTERNS.some((pattern) => pattern.test(fileName))) {
+  if (isWorkspaceCredentialPath(relativePath)) {
     return true;
   }
 
@@ -83,33 +80,32 @@ function isSymbolicLink(mode: number): boolean {
   return (mode & 0o170000) === 0o120000;
 }
 
-function openArchive(buffer: Buffer): Promise<yauzl.ZipFile> {
+function openArchive(input: ArchiveInput): Promise<yauzl.ZipFile> {
   return new Promise((resolve, reject) => {
-    yauzl.fromBuffer(
-      buffer,
-      {
-        lazyEntries: true,
-        decodeStrings: true,
-        validateEntrySizes: true,
-        strictFileNames: true,
-      },
-      (error, zipFile) => {
-        if (error || !zipFile) {
-          reject(error || new Error("Invalid ZIP archive."));
-          return;
-        }
-
-        resolve(zipFile);
+    const options = {
+      lazyEntries: true,
+      decodeStrings: true,
+      validateEntrySizes: true,
+      strictFileNames: true,
+    };
+    const callback = (error: Error | null, zipFile?: yauzl.ZipFile) => {
+      if (error || !zipFile) {
+        reject(error || new Error("Invalid ZIP archive."));
+        return;
       }
-    );
+      resolve(zipFile);
+    };
+    if (typeof input === "string") yauzl.open(input, options, callback);
+    else yauzl.fromBuffer(input, options, callback);
   });
 }
 
 export async function extractRepositoryArchive(
-  buffer: Buffer,
-  destination: string
+  input: ArchiveInput,
+  destination: string,
+  options: { stripRootDirectory?: boolean; onProgress?: (progress: ExtractionProgress) => void } = {},
 ): Promise<ExtractionResult> {
-  if (buffer.length === 0) {
+  if (Buffer.isBuffer(input) && input.length === 0) {
     throw new Error("Cannot extract an empty archive.");
   }
 
@@ -119,7 +115,7 @@ export async function extractRepositoryArchive(
     recursive: true,
   });
 
-  const zipFile = await openArchive(buffer);
+  const zipFile = await openArchive(input);
 
   let extractedFiles = 0;
   let skippedFiles = 0;
@@ -178,9 +174,7 @@ export async function extractRepositoryArchive(
 
       totalEntries++;
 
-if (totalEntries > MAX_ENTRIES) {
-  throw new Error("Archive contains too many entries.");
-}
+      if (totalEntries > MAX_ENTRIES) throw new Error("Archive contains more than the 100,000-entry extraction limit.");
 
       const rawName = entry.fileName;
 
@@ -188,9 +182,19 @@ if (totalEntries > MAX_ENTRIES) {
         throw new Error("Archive contains an unsafe file path.");
       }
 
-      const relativePath = rawName.replace(/\/$/, "");
+      const archivePath = options.stripRootDirectory
+        ? rawName.slice(rawName.indexOf("/") + 1)
+        : rawName;
+      const relativePath = archivePath.replace(/\/$/, "");
 
       if (!relativePath) {
+        options.onProgress?.({
+          processedEntries: totalEntries,
+          totalEntries: zipFile.entryCount,
+          extractedFiles,
+          skippedFiles,
+          extractedBytes: totalBytes,
+        });
         zipFile.readEntry();
         return;
       }
@@ -199,12 +203,26 @@ if (totalEntries > MAX_ENTRIES) {
 
       if (isSymbolicLink(mode)) {
         skippedFiles++;
+        options.onProgress?.({
+          processedEntries: totalEntries,
+          totalEntries: zipFile.entryCount,
+          extractedFiles,
+          skippedFiles,
+          extractedBytes: totalBytes,
+        });
         zipFile.readEntry();
         return;
       }
 
       if (shouldSkipFile(relativePath)) {
         skippedFiles++;
+        options.onProgress?.({
+          processedEntries: totalEntries,
+          totalEntries: zipFile.entryCount,
+          extractedFiles,
+          skippedFiles,
+          extractedBytes: totalBytes,
+        });
         zipFile.readEntry();
         return;
       }
@@ -228,12 +246,19 @@ if (totalEntries > MAX_ENTRIES) {
           recursive: true,
         });
 
+        options.onProgress?.({
+          processedEntries: totalEntries,
+          totalEntries: zipFile.entryCount,
+          extractedFiles,
+          skippedFiles,
+          extractedBytes: totalBytes,
+        });
         zipFile.readEntry();
         return;
       }
 
       if (entry.uncompressedSize > MAX_FILE_SIZE) {
-        throw new Error("An archive file exceeds the 10 MB limit.");
+        throw new Error("An archive file exceeds the 100 MB per-file extraction limit.");
       }
 
       if (entry.uncompressedSize > 0 && entry.compressedSize === 0) {
@@ -249,7 +274,7 @@ if (totalEntries > MAX_ENTRIES) {
       }
 
       if (totalBytes + entry.uncompressedSize > MAX_TOTAL_SIZE) {
-        throw new Error("Extracted archive exceeds the 100 MB limit.");
+        throw new Error("Extracted repository exceeds the 2 GB extraction limit.");
       }
 
       if (extractedPaths.has(targetPath)) {
@@ -286,7 +311,7 @@ if (totalEntries > MAX_ENTRIES) {
 
         if (fileBytes > MAX_FILE_SIZE) {
           readStream.destroy(
-            new Error("Extracted file exceeds the 10 MB limit.")
+            new Error("Extracted file exceeds the 100 MB per-file limit.")
           );
           return;
         }
@@ -309,6 +334,13 @@ if (totalEntries > MAX_ENTRIES) {
 
         totalBytes += fileBytes;
         extractedFiles++;
+        options.onProgress?.({
+          processedEntries: totalEntries,
+          totalEntries: zipFile.entryCount,
+          extractedFiles,
+          skippedFiles,
+          extractedBytes: totalBytes,
+        });
       } catch (error) {
         await fs.promises.rm(targetPath, { force: true });
         throw error;

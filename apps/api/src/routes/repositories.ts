@@ -1,5 +1,4 @@
-import { randomUUID } from "node:crypto";
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import { z } from "zod";
 import { getRepositoryInfo } from "../services/github.service.js";
 import { Octokit } from "octokit";
@@ -9,9 +8,8 @@ import path from "node:path";
 import fs from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-import { downloadRepositoryArchive } from "../services/github-download.service.js";
-import { extractRepositoryArchive } from "../services/archive-extraction.service.js";
 import { ownerId } from "../auth.js";
+import { repositorySyncManager, repositoryStorageDirectory, type RepositorySyncInput } from "../services/repository-sync.service.js";
 
 const router = Router();
 
@@ -94,7 +92,7 @@ router.post("/import", async (req, res) => {
     const data = await getRepositoryInfo(owner, cleanRepository, token);
     const repo = data.repository;
 
-    await prisma.repository.upsert({
+    const savedRepository = await prisma.repository.upsert({
       where: {
         ownerId_githubId: { ownerId: ownerId(req), githubId: BigInt(repo.id) },
       },
@@ -124,10 +122,21 @@ router.post("/import", async (req, res) => {
         defaultBranch: repo.defaultBranch,
         isPrivate: repo.isPrivate,
       },
+      select: { id: true },
+    });
+    repositorySyncManager.start({
+      repositoryId: savedRepository.id,
+      fullName: repo.fullName,
+      owner,
+      name: cleanRepository,
+      branch: repo.defaultBranch,
+      isPrivate: repo.isPrivate,
+      token,
     });
 
     return res.json({
       ...data,
+      repository: { ...repo, codemindId: savedRepository.id },
       saved: true,
     });
 
@@ -204,14 +213,13 @@ router.delete("/:id", async (req, res) => {
     });
 
     // Remove the downloaded source-code directory.
-    const storageDirectory = fileURLToPath(
-      new URL("../../storage/repositories/", import.meta.url)
-    );
+    const storageDirectory = fileURLToPath(repositoryStorageDirectory);
 
     const destination = path.resolve(
       storageDirectory,
       repository.id
     );
+    const syncState = `${destination}.sync.json`;
 
     let sourceFilesDeleted = true;
 
@@ -220,6 +228,7 @@ router.delete("/:id", async (req, res) => {
         recursive: true,
         force: true,
       });
+      await fs.rm(syncState, { force: true });
     } catch (error) {
       sourceFilesDeleted = false;
       console.error(
@@ -247,150 +256,89 @@ router.delete("/:id", async (req, res) => {
   }
 });
 
+type RepositorySyncContext =
+  | { response: { status: number; body: { success: false; code?: string; message: string } } }
+  | { repository: RepositorySyncInput };
+
+async function findRepositoryForSync(repositoryId: string, userId: string): Promise<RepositorySyncContext> {
+  const repository = await prisma.repository.findFirst({
+    where: { id: repositoryId, ownerId: userId },
+    select: { id: true, fullName: true, defaultBranch: true, isPrivate: true },
+  });
+  if (!repository) return { response: { status: 404, body: { success: false, message: "Repository not found." } } };
+  const parts = repository.fullName.split("/");
+  if (parts.length !== 2 || !parts[0] || !parts[1]) {
+    return { response: { status: 409, body: { success: false, message: "Saved repository metadata is invalid." } } };
+  }
+  const connection = await prisma.gitHubConnection.findUnique({ where: { userId } });
+  let token: string | undefined;
+  try {
+    token = connection ? decryptGitHubToken(connection) : undefined;
+  } catch {
+    token = undefined;
+  }
+  return {
+    repository: {
+      repositoryId: repository.id,
+      fullName: repository.fullName,
+      owner: parts[0],
+      name: parts[1],
+      branch: repository.defaultBranch,
+      isPrivate: repository.isPrivate,
+      token,
+    },
+  };
+}
+
+async function prepareSyncJob(req: Request, res: Response) {
+  const idResult = z.string().uuid().safeParse(req.params.id);
+  if (!idResult.success) {
+    res.status(400).json({ success: false, message: "Invalid repository ID." });
+    return null;
+  }
+  const context = await findRepositoryForSync(idResult.data, ownerId(req));
+  if ("response" in context) {
+    res.status(context.response.status).json(context.response.body);
+    return null;
+  }
+  return repositorySyncManager.start(context.repository);
+}
+
+router.post("/:id/sync", async (req, res) => {
+  const job = await prepareSyncJob(req, res);
+  if (!job) return;
+  res.status(200).set({
+    "Content-Type": "application/x-ndjson; charset=utf-8",
+    "Cache-Control": "no-cache, no-transform",
+    "X-Accel-Buffering": "no",
+  });
+  res.flushHeaders();
+  const unsubscribe = job.subscribe((progress) => {
+    if (!res.destroyed) res.write(`${JSON.stringify(progress)}\n`);
+  });
+  res.once("close", unsubscribe);
+  await job.outcome;
+  unsubscribe();
+  if (!res.writableEnded) res.end();
+});
 
 router.post("/:id/download", async (req, res) => {
-  const idResult = z.string().uuid().safeParse(req.params.id);
-
-  if (!idResult.success) {
-    return res.status(400).json({
+  const job = await prepareSyncJob(req, res);
+  if (!job) return;
+  const outcome = await job.outcome;
+  if (!outcome.success) {
+    return res.status(outcome.statusCode).json({
       success: false,
-      message: "Invalid repository ID.",
+      code: outcome.code,
+      message: outcome.message,
     });
   }
-
-  try {
-    const repository = await prisma.repository.findFirst({
-      where: { id: idResult.data, ownerId: ownerId(req) },
-    });
-
-    if (!repository) {
-      return res.status(404).json({
-        success: false,
-        message: "Repository not found.",
-      });
-    }
-
-    const githubUrl = new URL(repository.url);
-    const parts = githubUrl.pathname.split("/").filter(Boolean);
-
-    if (
-      githubUrl.hostname !== "github.com" ||
-      parts.length !== 2
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "Saved repository URL is invalid.",
-      });
-    }
-
-    const [owner, repositoryName] = parts;
-
-    const connection = await prisma.gitHubConnection.findUnique({ where: { userId: ownerId(req) } });
-    const token = connection ? decryptGitHubToken(connection) : undefined;
-    const archive = await downloadRepositoryArchive(
-      owner,
-      repositoryName,
-      repository.defaultBranch,
-      token,
-    );
-
-    const storageDirectory = fileURLToPath(
-      new URL("../../storage/repositories/", import.meta.url)
-    );
-
-    const destination = path.resolve(
-      storageDirectory,
-      repository.id
-    );
-
-        // Create unique staging and backup directories.
-    const staging = `${destination}.staging-${randomUUID()}`;
-    const backup = `${destination}.backup-${randomUUID()}`;
-
-    let oldRepositoryMoved = false;
-
-    try {
-      // Extract the new repository without touching the existing copy.
-      const extraction = await extractRepositoryArchive(
-        archive.buffer,
-        staging
-      );
-
-      // Move the existing repository to a temporary backup.
-      try {
-        await fs.rename(destination, backup);
-        oldRepositoryMoved = true;
-      } catch (error) {
-        if (
-          typeof error === "object" &&
-          error !== null &&
-          "code" in error &&
-          error.code !== "ENOENT"
-        ) {
-          throw error;
-        }
-      }
-
-      try {
-        // Activate the newly extracted repository.
-        await fs.rename(staging, destination);
-      } catch (error) {
-        // Restore the previous repository if activation fails.
-        if (oldRepositoryMoved) {
-          await fs.rename(backup, destination);
-          oldRepositoryMoved = false;
-        }
-
-        throw error;
-      }
-
-      // Remove the old backup after successful replacement.
-      if (oldRepositoryMoved) {
-        await fs.rm(backup, {
-          recursive: true,
-          force: true,
-        });
-      }
-
-      return res.json({
-        success: true,
-        message: "Repository source code downloaded successfully.",
-        repository: {
-          id: repository.id,
-          fullName: repository.fullName,
-        },
-        archive: {
-          size: archive.size,
-          fileName: archive.fileName,
-        },
-        extraction: {
-          extractedFiles: extraction.extractedFiles,
-          skippedFiles: extraction.skippedFiles,
-          totalBytes: extraction.totalBytes,
-        },
-      });
-    } catch (error) {
-      // Clean up an incomplete staging directory.
-      await fs.rm(staging, {
-        recursive: true,
-        force: true,
-      });
-
-      throw error;
-    }
-  } catch (error) {
-    console.error("Repository download failed:", error);
-
-    const message =
-      error instanceof Error
-        ? error.message
-        : "Unable to download repository.";
-
-    return res.status(500).json({
-      success: false,
-      message,
-    });
-  }
+  return res.json({
+    success: true,
+    message: outcome.result.alreadySynchronized ? "Repository is already synchronized." : "Repository source code synchronized successfully.",
+    repository: { id: job.progress.repositoryId, fullName: job.progress.repository },
+    extraction: outcome.result.extraction,
+  });
 });
 
 
