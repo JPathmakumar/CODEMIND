@@ -3,6 +3,12 @@ export interface NexusHistoryMessage {
   content: string;
 }
 
+export interface NexusAIConfiguration {
+  provider?: "ollama" | "gemini";
+  model?: string;
+  geminiApiKey?: string;
+}
+
 
 
 export class NexusProviderError extends Error {
@@ -41,11 +47,12 @@ function withRepositoryContext(
 async function askOllama(
   contents: string,
   history: NexusHistoryMessage[],
+  configuration?: NexusAIConfiguration,
 ): Promise<string> {
   const baseUrl = (
     process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434"
   ).trim().replace(/\/+$/, "");
-  const model = (process.env.OLLAMA_MODEL || "qwen2.5-coder:3b").trim();
+  const model = (configuration?.model || process.env.OLLAMA_MODEL || "qwen2.5-coder:3b").trim();
   const messages = [
     { role: "system", content: SYSTEM_INSTRUCTION },
     ...history.slice(-MAX_HISTORY_MESSAGES).map(({ role, content }) => ({ role, content })),
@@ -105,9 +112,10 @@ async function askOllama(
 async function askGemini(
   contents: string,
   history: NexusHistoryMessage[],
+  configuration?: NexusAIConfiguration,
 ): Promise<string> {
   const { GoogleGenAI } = await import("@google/genai");
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = configuration?.geminiApiKey || process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new NexusProviderError(
       "Gemini is selected but GEMINI_API_KEY is not configured.",
@@ -116,7 +124,7 @@ async function askGemini(
   }
 
   const ai = new GoogleGenAI({ apiKey });
-  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+  const model = configuration?.model || process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const historyText = history.length
     ? `CONVERSATION HISTORY:\n${history.map((turn) => `${turn.role.toUpperCase()}: ${turn.content}`).join("\n\n")}\n\n`
     : "";
@@ -136,11 +144,12 @@ export async function askNexus(
   message: string,
   repositoryContext?: string,
   history: NexusHistoryMessage[] = [],
+  configuration?: NexusAIConfiguration,
 ): Promise<string> {
   const contents = withRepositoryContext(message, repositoryContext);
-  const provider = (process.env.AI_PROVIDER || "ollama").trim().toLowerCase();
-  if (provider === "ollama") return askOllama(contents, history);
-  if (provider === "gemini") return askGemini(contents, history);
+  const provider = (configuration?.provider || process.env.AI_PROVIDER || "ollama").trim().toLowerCase();
+  if (provider === "ollama") return askOllama(contents, history, configuration);
+  if (provider === "gemini") return askGemini(contents, history, configuration);
   throw new NexusProviderError(
     `Unsupported AI_PROVIDER "${provider}". Use "ollama" or "gemini".`,
     "OLLAMA_FAILED",

@@ -52,6 +52,16 @@ test("GitHub OAuth registration, login, safe linking, repository isolation, and 
     if (url === "https://api.github.com/user") return new Response(JSON.stringify({ id: githubId, login: `gh-user-${githubId}`, email: null }), { status: 200 });
     if (url === "https://api.github.com/user/emails") return new Response(JSON.stringify([{ email: `gh-${githubId}@example.test`, primary: true, verified: true }]), { status: 200 });
     if (url.startsWith("https://api.github.com/user/repos")) return new Response(JSON.stringify(githubId === 410001 ? [githubRepo] : []), { status: 200 });
+    if (url.startsWith(`https://api.github.com/repos/codemind-test/private-${suffix}/branches`)) {
+      return new Response(JSON.stringify([{ name: "main", protected: true }]), { status: 200 });
+    }
+    if (url.startsWith(`https://api.github.com/repos/codemind-test/private-${suffix}/commits`)) {
+      return new Response(JSON.stringify([{
+        sha: "a".repeat(40),
+        html_url: `${repoUrl}/commit/${"a".repeat(40)}`,
+        commit: { message: "Add mobile branch browsing", author: { name: "CODEMIND", date: new Date().toISOString() } },
+      }]), { status: 200 });
+    }
     if (url === `https://api.github.com/repos/codemind-test/private-${suffix}`) return new Response(JSON.stringify(githubRepo), { status: 200 });
     if (url.startsWith(base)) return originalFetch(input, init);
     throw new Error(`Unexpected network request in GitHub OAuth test: ${url}`);
@@ -121,6 +131,12 @@ test("GitHub OAuth registration, login, safe linking, repository isolation, and 
     assert.equal(privateImport.status, 200);
     const importedRepository = await prisma.repository.findFirstOrThrow({ where: { ownerId: githubUser.id, githubId: BigInt(githubRepo.id) } });
     assert.equal(importedRepository.isPrivate, true);
+    const branchesResponse = await originalFetch(`${base}/repositories/${importedRepository.id}/branches`, { headers: { cookie: loginSession } });
+    assert.equal(branchesResponse.status, 200);
+    assert.deepEqual((await branchesResponse.json() as { branches: unknown[] }).branches, [{ name: "main", protected: true }]);
+    const commitsResponse = await originalFetch(`${base}/repositories/${importedRepository.id}/commits?branch=main`, { headers: { cookie: loginSession } });
+    assert.equal(commitsResponse.status, 200);
+    assert.equal((await commitsResponse.json() as { commits: Array<{ message: string }> }).commits[0].message, "Add mobile branch browsing");
 
     const emailOwner = await issuePasswordSession(`existing-${suffix}@example.test`, "existing-user-long-password");
     // Same email from GitHub does not silently attach a provider to an existing password account.
@@ -142,12 +158,31 @@ test("GitHub OAuth registration, login, safe linking, repository isolation, and 
     const duplicateLink = await callback(duplicateStart.state, duplicateStart.cookie, 410002, emailOwner.cookie);
     assert.equal(new URL(duplicateLink.headers.get("location")!).searchParams.get("github_error"), "already_connected");
 
+    const mobileOwner = await issuePasswordSession(`mobile-link-${suffix}@example.test`, "mobile-user-long-password");
+    const mobileToken = mobileOwner.cookie.slice("codemind_session=".length);
+    const mobileStart = await originalFetch(`${base}/auth/github/start?intent=link&client=mobile`, {
+      headers: { authorization: `Bearer ${mobileToken}` },
+    });
+    assert.equal(mobileStart.status, 200);
+    const mobileAuthorization = await mobileStart.json() as { authorizationUrl: string; redirectTo: string };
+    assert.equal(mobileAuthorization.redirectTo, "codemind:///github/connected");
+    const mobileState = new URL(mobileAuthorization.authorizationUrl).searchParams.get("state");
+    assert.ok(mobileState);
+    const mobileCallback = await originalFetch(`${base}/auth/github/callback?code=code-410003&state=${encodeURIComponent(mobileState)}`, { redirect: "manual" });
+    assert.equal(mobileCallback.status, 302);
+    assert.equal(new URL(mobileCallback.headers.get("location")!).searchParams.get("github"), "connected");
+    assert.equal((await prisma.gitHubConnection.findUniqueOrThrow({ where: { userId: mobileOwner.user.id } })).githubUserId, 410003n);
+
     const otherUserRepos = await originalFetch(`${base}/repositories/github`, { headers: { cookie: emailOwner.cookie } });
     assert.equal(otherUserRepos.status, 409);
     const otherSavedRepos = await originalFetch(`${base}/repositories`, { headers: { cookie: emailOwner.cookie } });
     assert.deepEqual((await otherSavedRepos.json() as { repositories: unknown[] }).repositories, []);
 
-    const disconnect = await originalFetch(`${base}/auth/github`, { method: "DELETE", headers: { cookie: loginSession } });
+    const disconnect = await originalFetch(`${base}/auth/github`, {
+      method: "DELETE",
+      headers: { cookie: loginSession, "content-type": "application/json" },
+      body: JSON.stringify({ confirm: true }),
+    });
     assert.equal(disconnect.status, 200);
     assert.equal(revokedToken, "token-410001");
     assert.equal(await prisma.gitHubConnection.findUnique({ where: { userId: githubUser.id } }), null);
@@ -156,7 +191,7 @@ test("GitHub OAuth registration, login, safe linking, repository isolation, and 
     assert.equal(await prisma.repository.count({ where: { id: importedRepository.id, ownerId: githubUser.id } }), 1);
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
-    await prisma.user.deleteMany({ where: { email: { in: ["gh-410001@example.test", `gh-${410004}@example.test`, `link-${suffix}@example.test`, `existing-${suffix}@example.test`] } } });
+    await prisma.user.deleteMany({ where: { email: { in: ["gh-410001@example.test", `gh-${410004}@example.test`, `link-${suffix}@example.test`, `existing-${suffix}@example.test`, `mobile-link-${suffix}@example.test`] } } });
     await prisma.gitHubConnection.deleteMany({ where: { githubUserId: { in: [...accountIds].map(BigInt) } } });
     await prisma.$disconnect();
     globalThis.fetch = originalFetch;

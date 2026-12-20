@@ -398,6 +398,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  AccountSettings: 'AccountSettings',
   GitHubConnection: 'GitHubConnection',
   NetlifyConnection: 'NetlifyConnection',
   Session: 'Session',
@@ -421,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "gitHubConnection" | "netlifyConnection" | "session" | "emailToken" | "repository" | "iDEWorkspace" | "conversation" | "message"
+    modelProps: "user" | "accountSettings" | "gitHubConnection" | "netlifyConnection" | "session" | "emailToken" | "repository" | "iDEWorkspace" | "conversation" | "message"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -496,6 +497,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    AccountSettings: {
+      payload: Prisma.$AccountSettingsPayload<ExtArgs>
+      fields: Prisma.AccountSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AccountSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AccountSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.AccountSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AccountSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.AccountSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.AccountSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.AccountSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AccountSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.AccountSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountSettingsPayload>
+        }
+        update: {
+          args: Prisma.AccountSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.AccountSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AccountSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AccountSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.AccountSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.AccountSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAccountSettings>
+        }
+        groupBy: {
+          args: Prisma.AccountSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AccountSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountSettingsCountAggregateOutputType> | number
         }
       }
     }
@@ -1134,12 +1209,31 @@ export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
   passwordHash: 'passwordHash',
+  displayName: 'displayName',
+  username: 'username',
+  avatarUrl: 'avatarUrl',
+  bio: 'bio',
   emailVerifiedAt: 'emailVerifiedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const AccountSettingsScalarFieldEnum = {
+  userId: 'userId',
+  preferences: 'preferences',
+  aiProvider: 'aiProvider',
+  aiModel: 'aiModel',
+  geminiApiKeyCiphertext: 'geminiApiKeyCiphertext',
+  geminiApiKeyIv: 'geminiApiKeyIv',
+  geminiApiKeyAuthTag: 'geminiApiKeyAuthTag',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AccountSettingsScalarFieldEnum = (typeof AccountSettingsScalarFieldEnum)[keyof typeof AccountSettingsScalarFieldEnum]
 
 
 export const GitHubConnectionScalarFieldEnum = {
@@ -1342,6 +1436,20 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+
+
+
+/**
  * Reference to a field of type 'BigInt'
  */
 export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
@@ -1387,20 +1495,6 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1583,6 +1677,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  accountSettings?: Prisma.AccountSettingsOmit
   gitHubConnection?: Prisma.GitHubConnectionOmit
   netlifyConnection?: Prisma.NetlifyConnectionOmit
   session?: Prisma.SessionOmit

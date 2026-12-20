@@ -7,6 +7,7 @@ export type EditorPreferences = {
   minimap: boolean;
   formatOnSave: boolean;
   spellCheck: boolean;
+  autocomplete: boolean;
 };
 
 export const defaultEditorPreferences: EditorPreferences = {
@@ -16,6 +17,7 @@ export const defaultEditorPreferences: EditorPreferences = {
   minimap: true,
   formatOnSave: false,
   spellCheck: true,
+  autocomplete: true,
 };
 
 export function normalizeEditorPreferences(value: unknown): EditorPreferences {
@@ -29,6 +31,7 @@ export function normalizeEditorPreferences(value: unknown): EditorPreferences {
     minimap: typeof saved.minimap === "boolean" ? saved.minimap : defaultEditorPreferences.minimap,
     formatOnSave: typeof saved.formatOnSave === "boolean" ? saved.formatOnSave : defaultEditorPreferences.formatOnSave,
     spellCheck: typeof saved.spellCheck === "boolean" ? saved.spellCheck : defaultEditorPreferences.spellCheck,
+    autocomplete: typeof saved.autocomplete === "boolean" ? saved.autocomplete : defaultEditorPreferences.autocomplete,
   };
 }
 
@@ -47,8 +50,8 @@ export function editorOptions(preferences: EditorPreferences): editor.IStandalon
     autoClosingDelete: "always",
     autoClosingOvertype: "always",
     wordWrap: preferences.wordWrap,
-    suggestOnTriggerCharacters: true,
-    quickSuggestions: "on",
+    suggestOnTriggerCharacters: preferences.autocomplete,
+    quickSuggestions: preferences.autocomplete ? "on" : "off",
     formatOnPaste: true,
     formatOnType: true,
     renderWhitespace: "selection",

@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import type { NextFunction, Request, Response } from "express";
 import { prisma } from "./lib/prisma.js";
+import { sessionTokenFromHeaders } from "./utils/session-token.js";
 
 declare global {
   namespace Express {
@@ -12,13 +13,6 @@ declare global {
 export const SESSION_COOKIE = "codemind_session";
 export const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
-function cookies(header = "") {
-  return Object.fromEntries(header.split(";").map((part) => {
-    const index = part.indexOf("=");
-    return index < 0 ? ["", ""] : [part.slice(0, index).trim(), part.slice(index + 1).trim()];
-  }).filter(([key]) => key));
-}
-
 export function sessionCookie(value: string, maxAgeSeconds: number) {
   const secure = process.env.NODE_ENV === "production";
   const sameSite = secure ? "None" : "Lax";
@@ -27,7 +21,7 @@ export function sessionCookie(value: string, maxAgeSeconds: number) {
 
 export async function authenticate(req: Request, _res: Response, next: NextFunction) {
   try {
-    const token = cookies(req.headers.cookie)[SESSION_COOKIE];
+    const token = sessionTokenFromHeaders(req.headers.cookie, req.headers.authorization);
     if (!token || token.length > 256) return next();
     const session = await prisma.session.findUnique({ where: { tokenHash: hashToken(token) }, include: { user: true } });
     if (!session) return next();

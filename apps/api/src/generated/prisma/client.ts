@@ -47,6 +47,11 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
+ * Model AccountSettings
+ *
+ */
+export type AccountSettings = Prisma.AccountSettingsModel
+/**
  * Model GitHubConnection
  * 
  */

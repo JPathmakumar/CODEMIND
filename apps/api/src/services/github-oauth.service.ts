@@ -2,7 +2,15 @@ import { createCipheriv, createDecipheriv, createHmac, randomBytes, timingSafeEq
 import { safeAuthenticatedPath } from "./auth-redirect.service.js";
 
 export type GitHubOAuthIntent = "login" | "link";
-export interface GitHubOAuthState { intent: GitHubOAuthIntent; expiresAt: number; userId?: string; returnTo?: string; nonce: string }
+export interface GitHubOAuthState {
+  intent: GitHubOAuthIntent;
+  expiresAt: number;
+  userId?: string;
+  returnTo?: string;
+  client?: "mobile";
+  redirectTo?: string;
+  nonce: string;
+}
 export interface GitHubIdentity { id: number; login: string; email: string; verifiedEmail: string }
 
 function required(name: string) {
@@ -29,12 +37,31 @@ export function githubCallbackUrl() {
   return url.toString();
 }
 
-export function createGitHubOAuthState(intent: GitHubOAuthIntent, userId?: string, returnTo?: string) {
+export function mobileGitHubRedirectUrl() {
+  const raw = process.env.MOBILE_GITHUB_REDIRECT_URI?.trim() || "codemind:///github/connected";
+  let url: URL;
+  try { url = new URL(raw); } catch { throw new Error("MOBILE_GITHUB_REDIRECT_URI must be an absolute app URL."); }
+  if (url.protocol !== "codemind:" || url.username || url.password || url.search || url.hash || !url.pathname.startsWith("/")) {
+    throw new Error("MOBILE_GITHUB_REDIRECT_URI must be a CODEMIND app link without credentials, query, or fragment.");
+  }
+  return url.toString();
+}
+
+export function createGitHubOAuthState(
+  intent: GitHubOAuthIntent,
+  userId?: string,
+  returnTo?: string,
+  options?: { client: "mobile"; redirectTo: string },
+) {
   if (intent === "link" && !userId) throw new Error("An authenticated user is required to link GitHub.");
+  if (options && (intent !== "link" || options.redirectTo !== mobileGitHubRedirectUrl())) {
+    throw new Error("Mobile GitHub linking requires the configured app redirect.");
+  }
   const payload: GitHubOAuthState = {
     intent,
     userId,
     returnTo: intent === "login" ? safeAuthenticatedPath(returnTo) : undefined,
+    ...(options ? { client: options.client, redirectTo: options.redirectTo } : {}),
     expiresAt: Date.now() + 10 * 60 * 1000,
     nonce: randomBytes(32).toString("base64url"),
   };
@@ -55,6 +82,9 @@ export function verifyGitHubOAuthState(state: string): GitHubOAuthState | null {
     if (!payload || !["login", "link"].includes(payload.intent) || typeof payload.expiresAt !== "number" || payload.expiresAt <= Date.now() ||
       typeof payload.nonce !== "string" || !/^[A-Za-z0-9_-]{40,}$/.test(payload.nonce) ||
       (payload.intent === "link" && typeof payload.userId !== "string") ||
+      (payload.client !== undefined && payload.client !== "mobile") ||
+      (payload.client === "mobile" && (payload.intent !== "link" || payload.redirectTo !== mobileGitHubRedirectUrl())) ||
+      (payload.client === undefined && payload.redirectTo !== undefined) ||
       (payload.returnTo !== undefined && safeAuthenticatedPath(payload.returnTo) !== payload.returnTo)) return null;
     return payload;
   } catch { return null; }

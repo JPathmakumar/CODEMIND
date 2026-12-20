@@ -28,6 +28,10 @@ export type UserMinAggregateOutputType = {
   id: string | null
   email: string | null
   passwordHash: string | null
+  displayName: string | null
+  username: string | null
+  avatarUrl: string | null
+  bio: string | null
   emailVerifiedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -37,6 +41,10 @@ export type UserMaxAggregateOutputType = {
   id: string | null
   email: string | null
   passwordHash: string | null
+  displayName: string | null
+  username: string | null
+  avatarUrl: string | null
+  bio: string | null
   emailVerifiedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -46,6 +54,10 @@ export type UserCountAggregateOutputType = {
   id: number
   email: number
   passwordHash: number
+  displayName: number
+  username: number
+  avatarUrl: number
+  bio: number
   emailVerifiedAt: number
   createdAt: number
   updatedAt: number
@@ -57,6 +69,10 @@ export type UserMinAggregateInputType = {
   id?: true
   email?: true
   passwordHash?: true
+  displayName?: true
+  username?: true
+  avatarUrl?: true
+  bio?: true
   emailVerifiedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -66,6 +82,10 @@ export type UserMaxAggregateInputType = {
   id?: true
   email?: true
   passwordHash?: true
+  displayName?: true
+  username?: true
+  avatarUrl?: true
+  bio?: true
   emailVerifiedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -75,6 +95,10 @@ export type UserCountAggregateInputType = {
   id?: true
   email?: true
   passwordHash?: true
+  displayName?: true
+  username?: true
+  avatarUrl?: true
+  bio?: true
   emailVerifiedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -157,6 +181,10 @@ export type UserGroupByOutputType = {
   id: string
   email: string
   passwordHash: string | null
+  displayName: string | null
+  username: string | null
+  avatarUrl: string | null
+  bio: string | null
   emailVerifiedAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -187,6 +215,10 @@ export type UserWhereInput = {
   id?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
+  displayName?: Prisma.StringNullableFilter<"User"> | string | null
+  username?: Prisma.StringNullableFilter<"User"> | string | null
+  avatarUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  bio?: Prisma.StringNullableFilter<"User"> | string | null
   emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -197,12 +229,17 @@ export type UserWhereInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceListRelationFilter
   githubConnection?: Prisma.XOR<Prisma.GitHubConnectionNullableScalarRelationFilter, Prisma.GitHubConnectionWhereInput> | null
   netlifyConnection?: Prisma.XOR<Prisma.NetlifyConnectionNullableScalarRelationFilter, Prisma.NetlifyConnectionWhereInput> | null
+  accountSettings?: Prisma.XOR<Prisma.AccountSettingsNullableScalarRelationFilter, Prisma.AccountSettingsWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  displayName?: Prisma.SortOrderInput | Prisma.SortOrder
+  username?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  bio?: Prisma.SortOrderInput | Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -213,15 +250,20 @@ export type UserOrderByWithRelationInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceOrderByRelationAggregateInput
   githubConnection?: Prisma.GitHubConnectionOrderByWithRelationInput
   netlifyConnection?: Prisma.NetlifyConnectionOrderByWithRelationInput
+  accountSettings?: Prisma.AccountSettingsOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   email?: string
+  username?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
+  displayName?: Prisma.StringNullableFilter<"User"> | string | null
+  avatarUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  bio?: Prisma.StringNullableFilter<"User"> | string | null
   emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -232,12 +274,17 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   ideWorkspaces?: Prisma.IDEWorkspaceListRelationFilter
   githubConnection?: Prisma.XOR<Prisma.GitHubConnectionNullableScalarRelationFilter, Prisma.GitHubConnectionWhereInput> | null
   netlifyConnection?: Prisma.XOR<Prisma.NetlifyConnectionNullableScalarRelationFilter, Prisma.NetlifyConnectionWhereInput> | null
-}, "id" | "email">
+  accountSettings?: Prisma.XOR<Prisma.AccountSettingsNullableScalarRelationFilter, Prisma.AccountSettingsWhereInput> | null
+}, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  displayName?: Prisma.SortOrderInput | Prisma.SortOrder
+  username?: Prisma.SortOrderInput | Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  bio?: Prisma.SortOrderInput | Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -253,6 +300,10 @@ export type UserScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   passwordHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  displayName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  username?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  avatarUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  bio?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   emailVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -262,6 +313,10 @@ export type UserCreateInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -272,12 +327,17 @@ export type UserCreateInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -288,12 +348,17 @@ export type UserUncheckedCreateInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -304,12 +369,17 @@ export type UserUpdateInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -320,12 +390,17 @@ export type UserUncheckedUpdateInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -335,6 +410,10 @@ export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -344,6 +423,10 @@ export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -353,6 +436,10 @@ export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  displayName?: Prisma.SortOrder
+  username?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -362,6 +449,10 @@ export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  displayName?: Prisma.SortOrder
+  username?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -371,6 +462,10 @@ export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
+  displayName?: Prisma.SortOrder
+  username?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
   emailVerifiedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -400,6 +495,20 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type UserCreateNestedOneWithoutAccountSettingsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAccountSettingsInput, Prisma.UserUncheckedCreateWithoutAccountSettingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAccountSettingsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAccountSettingsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAccountSettingsInput, Prisma.UserUncheckedCreateWithoutAccountSettingsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAccountSettingsInput
+  upsert?: Prisma.UserUpsertWithoutAccountSettingsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountSettingsInput, Prisma.UserUpdateWithoutAccountSettingsInput>, Prisma.UserUncheckedUpdateWithoutAccountSettingsInput>
 }
 
 export type UserCreateNestedOneWithoutGithubConnectionInput = {
@@ -504,10 +613,110 @@ export type UserUpdateOneWithoutConversationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutConversationsInput, Prisma.UserUpdateWithoutConversationsInput>, Prisma.UserUncheckedUpdateWithoutConversationsInput>
 }
 
+export type UserCreateWithoutAccountSettingsInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAccountSettingsInput = {
+  id?: string
+  email: string
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAccountSettingsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAccountSettingsInput, Prisma.UserUncheckedCreateWithoutAccountSettingsInput>
+}
+
+export type UserUpsertWithoutAccountSettingsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAccountSettingsInput, Prisma.UserUncheckedUpdateWithoutAccountSettingsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAccountSettingsInput, Prisma.UserUncheckedCreateWithoutAccountSettingsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAccountSettingsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAccountSettingsInput, Prisma.UserUncheckedUpdateWithoutAccountSettingsInput>
+}
+
+export type UserUpdateWithoutAccountSettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAccountSettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+}
+
 export type UserCreateWithoutGithubConnectionInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -517,12 +726,17 @@ export type UserCreateWithoutGithubConnectionInput = {
   conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
   ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGithubConnectionInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -532,6 +746,7 @@ export type UserUncheckedCreateWithoutGithubConnectionInput = {
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGithubConnectionInput = {
@@ -554,6 +769,10 @@ export type UserUpdateWithoutGithubConnectionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -563,12 +782,17 @@ export type UserUpdateWithoutGithubConnectionInput = {
   conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
   ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGithubConnectionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -578,12 +802,17 @@ export type UserUncheckedUpdateWithoutGithubConnectionInput = {
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNetlifyConnectionInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -593,12 +822,17 @@ export type UserCreateWithoutNetlifyConnectionInput = {
   conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
   ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNetlifyConnectionInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -608,6 +842,7 @@ export type UserUncheckedCreateWithoutNetlifyConnectionInput = {
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNetlifyConnectionInput = {
@@ -630,6 +865,10 @@ export type UserUpdateWithoutNetlifyConnectionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -639,12 +878,17 @@ export type UserUpdateWithoutNetlifyConnectionInput = {
   conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
   ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNetlifyConnectionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -654,12 +898,17 @@ export type UserUncheckedUpdateWithoutNetlifyConnectionInput = {
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -669,12 +918,17 @@ export type UserCreateWithoutSessionsInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -684,6 +938,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -706,6 +961,10 @@ export type UserUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -715,12 +974,17 @@ export type UserUpdateWithoutSessionsInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -730,12 +994,17 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmailTokensInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -745,12 +1014,17 @@ export type UserCreateWithoutEmailTokensInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailTokensInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -760,6 +1034,7 @@ export type UserUncheckedCreateWithoutEmailTokensInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailTokensInput = {
@@ -782,6 +1057,10 @@ export type UserUpdateWithoutEmailTokensInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -791,12 +1070,17 @@ export type UserUpdateWithoutEmailTokensInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailTokensInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -806,12 +1090,17 @@ export type UserUncheckedUpdateWithoutEmailTokensInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRepositoriesInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -821,12 +1110,17 @@ export type UserCreateWithoutRepositoriesInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRepositoriesInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -836,6 +1130,7 @@ export type UserUncheckedCreateWithoutRepositoriesInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRepositoriesInput = {
@@ -858,6 +1153,10 @@ export type UserUpdateWithoutRepositoriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -867,12 +1166,17 @@ export type UserUpdateWithoutRepositoriesInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRepositoriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -882,12 +1186,17 @@ export type UserUncheckedUpdateWithoutRepositoriesInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutIdeWorkspacesInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -897,12 +1206,17 @@ export type UserCreateWithoutIdeWorkspacesInput = {
   conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutIdeWorkspacesInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -912,6 +1226,7 @@ export type UserUncheckedCreateWithoutIdeWorkspacesInput = {
   conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutIdeWorkspacesInput = {
@@ -934,6 +1249,10 @@ export type UserUpdateWithoutIdeWorkspacesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -943,12 +1262,17 @@ export type UserUpdateWithoutIdeWorkspacesInput = {
   conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIdeWorkspacesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -958,12 +1282,17 @@ export type UserUncheckedUpdateWithoutIdeWorkspacesInput = {
   conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutConversationsInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -973,12 +1302,17 @@ export type UserCreateWithoutConversationsInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutConversationsInput = {
   id?: string
   email: string
   passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
   emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -988,6 +1322,7 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutConversationsInput = {
@@ -1010,6 +1345,10 @@ export type UserUpdateWithoutConversationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1019,12 +1358,17 @@ export type UserUpdateWithoutConversationsInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1034,6 +1378,7 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -1107,6 +1452,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   id?: boolean
   email?: boolean
   passwordHash?: boolean
+  displayName?: boolean
+  username?: boolean
+  avatarUrl?: boolean
+  bio?: boolean
   emailVerifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1117,6 +1466,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   ideWorkspaces?: boolean | Prisma.User$ideWorkspacesArgs<ExtArgs>
   githubConnection?: boolean | Prisma.User$githubConnectionArgs<ExtArgs>
   netlifyConnection?: boolean | Prisma.User$netlifyConnectionArgs<ExtArgs>
+  accountSettings?: boolean | Prisma.User$accountSettingsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1124,6 +1474,10 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   email?: boolean
   passwordHash?: boolean
+  displayName?: boolean
+  username?: boolean
+  avatarUrl?: boolean
+  bio?: boolean
   emailVerifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1133,6 +1487,10 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   email?: boolean
   passwordHash?: boolean
+  displayName?: boolean
+  username?: boolean
+  avatarUrl?: boolean
+  bio?: boolean
   emailVerifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1142,12 +1500,16 @@ export type UserSelectScalar = {
   id?: boolean
   email?: boolean
   passwordHash?: boolean
+  displayName?: boolean
+  username?: boolean
+  avatarUrl?: boolean
+  bio?: boolean
   emailVerifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "emailVerifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "displayName" | "username" | "avatarUrl" | "bio" | "emailVerifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   emailTokens?: boolean | Prisma.User$emailTokensArgs<ExtArgs>
@@ -1156,6 +1518,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   ideWorkspaces?: boolean | Prisma.User$ideWorkspacesArgs<ExtArgs>
   githubConnection?: boolean | Prisma.User$githubConnectionArgs<ExtArgs>
   netlifyConnection?: boolean | Prisma.User$netlifyConnectionArgs<ExtArgs>
+  accountSettings?: boolean | Prisma.User$accountSettingsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1171,11 +1534,16 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     ideWorkspaces: Prisma.$IDEWorkspacePayload<ExtArgs>[]
     githubConnection: Prisma.$GitHubConnectionPayload<ExtArgs> | null
     netlifyConnection: Prisma.$NetlifyConnectionPayload<ExtArgs> | null
+    accountSettings: Prisma.$AccountSettingsPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     email: string
     passwordHash: string | null
+    displayName: string | null
+    username: string | null
+    avatarUrl: string | null
+    bio: string | null
     emailVerifiedAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -1580,6 +1948,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   ideWorkspaces<T extends Prisma.User$ideWorkspacesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ideWorkspacesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IDEWorkspacePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   githubConnection<T extends Prisma.User$githubConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$githubConnectionArgs<ExtArgs>>): Prisma.Prisma__GitHubConnectionClient<runtime.Types.Result.GetResult<Prisma.$GitHubConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   netlifyConnection<T extends Prisma.User$netlifyConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$netlifyConnectionArgs<ExtArgs>>): Prisma.Prisma__NetlifyConnectionClient<runtime.Types.Result.GetResult<Prisma.$NetlifyConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  accountSettings<T extends Prisma.User$accountSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountSettingsArgs<ExtArgs>>): Prisma.Prisma__AccountSettingsClient<runtime.Types.Result.GetResult<Prisma.$AccountSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1612,6 +1981,10 @@ export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
+  readonly displayName: Prisma.FieldRef<"User", 'String'>
+  readonly username: Prisma.FieldRef<"User", 'String'>
+  readonly avatarUrl: Prisma.FieldRef<"User", 'String'>
+  readonly bio: Prisma.FieldRef<"User", 'String'>
   readonly emailVerifiedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
@@ -2163,6 +2536,25 @@ export type User$netlifyConnectionArgs<ExtArgs extends runtime.Types.Extensions.
    */
   include?: Prisma.NetlifyConnectionInclude<ExtArgs> | null
   where?: Prisma.NetlifyConnectionWhereInput
+}
+
+/**
+ * User.accountSettings
+ */
+export type User$accountSettingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AccountSettings
+   */
+  select?: Prisma.AccountSettingsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AccountSettings
+   */
+  omit?: Prisma.AccountSettingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountSettingsInclude<ExtArgs> | null
+  where?: Prisma.AccountSettingsWhereInput
 }
 
 /**

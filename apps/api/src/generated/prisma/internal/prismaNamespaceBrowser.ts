@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  AccountSettings: 'AccountSettings',
   GitHubConnection: 'GitHubConnection',
   NetlifyConnection: 'NetlifyConnection',
   Session: 'Session',
@@ -82,12 +83,31 @@ export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
   passwordHash: 'passwordHash',
+  displayName: 'displayName',
+  username: 'username',
+  avatarUrl: 'avatarUrl',
+  bio: 'bio',
   emailVerifiedAt: 'emailVerifiedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const AccountSettingsScalarFieldEnum = {
+  userId: 'userId',
+  preferences: 'preferences',
+  aiProvider: 'aiProvider',
+  aiModel: 'aiModel',
+  geminiApiKeyCiphertext: 'geminiApiKeyCiphertext',
+  geminiApiKeyIv: 'geminiApiKeyIv',
+  geminiApiKeyAuthTag: 'geminiApiKeyAuthTag',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AccountSettingsScalarFieldEnum = (typeof AccountSettingsScalarFieldEnum)[keyof typeof AccountSettingsScalarFieldEnum]
 
 
 export const GitHubConnectionScalarFieldEnum = {

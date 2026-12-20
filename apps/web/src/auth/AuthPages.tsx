@@ -6,13 +6,16 @@ import { authenticatedDestination } from "./redirect";
 
 type Mode = "login" | "register" | "forgot" | "reset" | "verify";
 export function AuthPage({ mode }: { mode: Mode }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState(() => {
+    const state = location.state as { message?: unknown } | null;
+    return typeof state?.message === "string" ? state.message : "";
+  });
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   const { login } = useAuth();
   const token = new URLSearchParams(location.search).get("token") || "";
   const next = new URLSearchParams(location.search).get("next");
@@ -118,7 +121,7 @@ export function ProfilePage() {
   }
   return <main className="profile-page"><section className="auth-card"><p className="eyebrow">ACCOUNT</p><h1>Your settings</h1><form onSubmit={(event) => void save(event)}><label>Email address<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>{message && <p className="auth-message">{message}</p>}{error && <p className="auth-error">{error}</p>}<button className="auth-submit">Update email</button></form>
     <section className="github-settings"><div><p className="eyebrow">CONNECTED ACCOUNT</p><h2>GitHub</h2><p>{githubLoading ? "Checking connection…" : githubUsername ? `Connected as @${githubUsername}. Private repositories are available to this account.` : "Connect GitHub to browse and import repositories you can access."}</p>{githubUsername && !hasPassword && <p>GitHub is your only sign-in method. If you disconnect it, use Forgot password on the sign-in page to set a password before signing in again.</p>}</div>
-      {githubUsername ? <button className="auth-secondary" disabled={githubBusy} onClick={() => { setGithubBusy(true); void fetch(`${import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "")}/auth/github`, { method: "DELETE", credentials: "include" }).then(async (response) => { const data = await response.json(); if (!response.ok || !data.success) throw new Error(data.message || "Unable to disconnect GitHub."); setGithubUsername(null); setMessage("GitHub account disconnected. Use Forgot password to set a password if this was your only sign-in method."); }).catch((reason) => setError(reason instanceof Error ? reason.message : "Unable to disconnect GitHub.")).finally(() => setGithubBusy(false)); }}>{githubBusy ? "Please wait…" : "Disconnect GitHub"}</button> : <a className="auth-github" href={`${import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "")}/auth/github/start?intent=link`}><GitBranch size={18} /> Connect GitHub</a>}
+      {githubUsername ? <button className="auth-secondary" disabled={githubBusy} onClick={() => { if (!window.confirm("Disconnect GitHub from this account?")) return; setGithubBusy(true); void fetch(`${import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "")}/auth/github`, { method: "DELETE", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirm: true }) }).then(async (response) => { const data = await response.json(); if (!response.ok || !data.success) throw new Error(data.message || "Unable to disconnect GitHub."); setGithubUsername(null); setMessage("GitHub account disconnected. Use Forgot password to set a password if this was your only sign-in method."); }).catch((reason) => setError(reason instanceof Error ? reason.message : "Unable to disconnect GitHub.")).finally(() => setGithubBusy(false)); }}>{githubBusy ? "Please wait…" : "Disconnect GitHub"}</button> : <a className="auth-github" href={`${import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "")}/auth/github/start?intent=link`}><GitBranch size={18} /> Connect GitHub</a>}
     </section>
     <button className="profile-logout" onClick={() => void logout().catch((reason) => setError(reason instanceof Error ? reason.message : "Unable to sign out."))}>Sign out</button></section></main>;
 }

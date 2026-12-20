@@ -10,6 +10,7 @@ import { findSpellingIssues, spellingSegments, type SpellingIssue } from "../uti
 import { loadEnglishSpellChecker } from "../utils/spellchecker";
 import { formatCode, supportsFormatting } from "../utils/formatter";
 import { synchronizeGitHubRepository, type RepositorySyncProgress } from "../services/repository-sync";
+import { accountSettingsRequest, type SettingsSnapshot } from "../services/account-settings";
 import IdeTerminal from "./IdeTerminal";
 import "./CodeExplorer.css";
 
@@ -194,6 +195,7 @@ export default function CodeExplorer() {
   const dependencyModelsRef = useRef(new Map<string, editor.ITextModel>());
   const spellRefreshers = useRef<Array<(() => void) | null>>([null, null]);
   const spellEnabled = useRef(editorPreferences.spellCheck);
+  const editorPreferencesHydrated = useRef(false);
   const tabsRef = useRef<Tab[]>([]);
   const modelPathsRef = useRef(new Map<string, string>());
   const saveTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
@@ -487,6 +489,33 @@ export default function CodeExplorer() {
 
   useEffect(() => {
     localStorage.setItem("codemind-ide-editor-settings", JSON.stringify(editorPreferences));
+  }, [editorPreferences]);
+  useEffect(() => {
+    let active = true;
+    void accountSettingsRequest<SettingsSnapshot>("").then((settings) => {
+      if (!active) return;
+      const saved = normalizeEditorPreferences(settings.preferences.editor);
+      setEditorPreferences(saved);
+      localStorage.setItem("codemind-ide-editor-settings", JSON.stringify(saved));
+      editorPreferencesHydrated.current = true;
+    }).catch((cause: unknown) => {
+      if (!active) return;
+      editorPreferencesHydrated.current = true;
+      setEditorError(cause instanceof Error ? cause.message : "Account editor preferences could not be loaded.");
+    });
+    return () => { active = false; };
+  }, []);
+  useEffect(() => {
+    if (!editorPreferencesHydrated.current) return;
+    const timer = setTimeout(() => {
+      void accountSettingsRequest("/preferences", {
+        method: "PATCH",
+        body: JSON.stringify({ editor: editorPreferences }),
+      }).catch((cause: unknown) => {
+        setEditorError(cause instanceof Error ? cause.message : "Editor preferences could not be synchronized to your account.");
+      });
+    }, 350);
+    return () => clearTimeout(timer);
   }, [editorPreferences]);
   useEffect(() => {
     spellEnabled.current = editorPreferences.spellCheck;
@@ -1286,6 +1315,7 @@ export default function CodeExplorer() {
       <label className="ide-setting-toggle"><input type="checkbox" checked={editorPreferences.minimap} onChange={(event) => setEditorPreferences((old) => ({ ...old, minimap: event.target.checked }))} /> Minimap</label>
       <label className="ide-setting-toggle"><input type="checkbox" checked={editorPreferences.formatOnSave} onChange={(event) => setEditorPreferences((old) => ({ ...old, formatOnSave: event.target.checked }))} /> Format on save</label>
       <label className="ide-setting-toggle"><input type="checkbox" checked={editorPreferences.spellCheck} onChange={(event) => setEditorPreferences((old) => ({ ...old, spellCheck: event.target.checked }))} /> Spell-check comments, strings and Markdown</label>
+      <label className="ide-setting-toggle"><input type="checkbox" checked={editorPreferences.autocomplete} onChange={(event) => setEditorPreferences((old) => ({ ...old, autocomplete: event.target.checked }))} /> Autocomplete suggestions</label>
       <button className="ide-apply" type="submit">Done</button>
     </form></div>}
     {aiOpen && <div className="ide-modal-backdrop" onClick={() => setAiOpen(false)}><form className="ide-ai-modal" onSubmit={(e) => { e.preventDefault(); void requestAIEdit(); }} onClick={(e) => e.stopPropagation()}><div><strong>NEXUS · Edit current file</strong><button type="button" onClick={() => setAiOpen(false)}><X size={15}/></button></div><p>Current file: <code>{current?.path ?? "No file open"}</code>. NEXUS will create a proposed edit for review.</p><textarea autoFocus value={aiPrompt} onChange={(e) => setAiPrompt(e.target.value)} placeholder="Describe the change you want…"/><button className="ide-apply" type="submit" disabled={!current || !aiPrompt.trim()}>Generate review diff</button></form></div>}

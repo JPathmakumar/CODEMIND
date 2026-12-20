@@ -13,16 +13,15 @@ import ideExecutionRouter from "./routes/ide-execution.js";
 import ideGitHubRouter from "./routes/ide-github.js";
 import netlifyRouter from "./routes/netlify.js";
 import ideAgentsRouter from "./routes/ide-agents.js";
+import settingsRouter from "./routes/settings.js";
 import { authenticate, requireAuth } from "./auth.js";
+import { createAllowedOrigins } from "./utils/allowed-origins.js";
 
 export const app = express();
 
 app.use(helmet());
 
-const allowedOrigins = new Set([
-  "http://localhost:5173", "http://localhost:5174",
-  process.env.WEB_ORIGIN, process.env.NETLIFY_SITE_URL, process.env.URL,
-].filter((value): value is string => Boolean(value)).map((value) => value.replace(/\/$/, "")));
+const allowedOrigins = createAllowedOrigins();
 
 app.use(cors({
   origin(origin, callback) {
@@ -44,6 +43,7 @@ app.use("/api", (req, res, next) => {
 
 app.use("/api", authenticate);
 app.use("/api/auth", authRouter);
+app.use("/api/settings", requireAuth, settingsRouter);
 app.use("/api/repositories", requireAuth, repositoriesRouter);
 app.use("/api/files", requireAuth, filesRouter);
 app.use("/api/analysis", requireAuth, analysisRouter);

@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.js'
+export type * from './models/AccountSettings.js'
 export type * from './models/GitHubConnection.js'
 export type * from './models/NetlifyConnection.js'
 export type * from './models/Session.js'

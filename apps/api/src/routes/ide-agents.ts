@@ -3,6 +3,7 @@ import { z } from "zod";
 import { ownerId } from "../auth.js";
 import { prisma } from "../lib/prisma.js";
 import { askNexus } from "../services/ai.service.js";
+import { getAccountAIConfiguration } from "../services/account-settings.service.js";
 
 const router = Router();
 const requestSchema = z.object({
@@ -31,10 +32,11 @@ router.post("/:id/review", async (req, res) => {
   const safeSaved = Object.entries(saved).filter(([path]) => !isCredentialPath(path)).slice(0, 8);
   const context = parsed.data.files.map(({ path, content }) => `${path}\n${content}`).join("\n\n---\n\n") || safeSaved.map(([path, content]) => `${path}\n${String(content).slice(0, 40_000)}`).join("\n\n---\n\n");
   try {
+    const aiConfiguration = await getAccountAIConfiguration(ownerId(req));
     const reports = await Promise.all(roles.map(async (role) => ({
       agent: role.id,
       title: role.title,
-      report: await askNexus(`You are the NEXUS ${role.title} review agent. Focus: ${role.focus}\n\nUser task: ${parsed.data.task}\n\nReview the supplied workspace source and return concise actionable findings. If you find no issue, say so explicitly. Do not claim tests were run.`, context),
+      report: await askNexus(`You are the NEXUS ${role.title} review agent. Focus: ${role.focus}\n\nUser task: ${parsed.data.task}\n\nReview the supplied workspace source and return concise actionable findings. If you find no issue, say so explicitly. Do not claim tests were run.`, context, [], aiConfiguration),
     })));
     return res.json({ success: true, reports });
   } catch (error) {

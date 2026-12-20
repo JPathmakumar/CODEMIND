@@ -8,6 +8,7 @@ import type { Prisma } from "../generated/prisma/client.js";
 import { prisma } from "../lib/prisma.js";
 import { ownerId } from "../auth.js";
 import { askNexus, NexusProviderError } from "../services/ai.service.js";
+import { getAccountAIConfiguration } from "../services/account-settings.service.js";
 import type { NexusHistoryMessage } from "../services/ai.service.js";
 import { retrieveRepositoryContext } from "../services/repository-context.service.js";
 
@@ -182,7 +183,8 @@ router.post("/conversations/:id/messages", async (req, res) => {
       if (contextResult.retrieved === false) return res.status(409).json({ success: false, message: "Repository source code is not downloaded. Download the repository before asking NEXUS about it." });
 
       const evidence = contextResult.retrieved?.snippets ?? [];
-      const reply = await askNexus(message, contextResult.retrieved?.context, history);
+      const aiConfiguration = await getAccountAIConfiguration(ownerId(req));
+      const reply = await askNexus(message, contextResult.retrieved?.context, history, aiConfiguration);
       const userContent = await prisma.$transaction(async (tx) => {
         const userMessage = await tx.message.create({
           data: { conversationId: id.data, role: "USER", content: message, clientMessageId },

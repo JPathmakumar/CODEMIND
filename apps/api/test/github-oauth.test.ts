@@ -12,6 +12,16 @@ test("GitHub OAuth state is signed, expiring, and bound to intent, user, and saf
     assert.equal(verifyGitHubOAuthState(`${state}x`), null);
     assert.equal(verifyGitHubOAuthState("broken"), null);
     assert.throws(() => createGitHubOAuthState("link"));
+    const mobileState = createGitHubOAuthState("link", "user-a", undefined, {
+      client: "mobile",
+      redirectTo: "codemind:///github/connected",
+    });
+    assert.equal(verifyGitHubOAuthState(mobileState)?.client, "mobile");
+    assert.equal(verifyGitHubOAuthState(mobileState)?.redirectTo, "codemind:///github/connected");
+    assert.throws(() => createGitHubOAuthState("link", "user-a", undefined, {
+      client: "mobile",
+      redirectTo: "https://attacker.example/callback",
+    }));
     const loginState = createGitHubOAuthState("login", undefined, "/ide?file=src%2Fapp.ts#editor");
     assert.equal(verifyGitHubOAuthState(loginState)?.returnTo, "/ide?file=src%2Fapp.ts#editor");
     assert.equal(verifyGitHubOAuthState(createGitHubOAuthState("login", undefined, "//example.com"))?.returnTo, undefined);

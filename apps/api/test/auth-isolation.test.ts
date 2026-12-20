@@ -92,6 +92,23 @@ test("sessions enforce authentication and isolate repositories, files, and NEXUS
     assert.match(cookieA, /^codemind_session=/);
     assert.match(login.headers.get("set-cookie") ?? "", /HttpOnly/i);
     const apiFetch = (url: string, init?: RequestInit) => fetch(url, { ...init, headers: { cookie: cookieA, ...init?.headers } });
+    const nativeLogin = await fetch(`${base}/auth/login`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: userA.email, password: userA.password, client: "mobile" }),
+    });
+    assert.equal(nativeLogin.status, 200);
+    assert.equal(nativeLogin.headers.get("set-cookie"), null);
+    const nativeSessionToken = (await nativeLogin.json() as { sessionToken?: string }).sessionToken;
+    assert.ok(nativeSessionToken);
+    const nativeMe = await fetch(`${base}/auth/me`, { headers: { authorization: `Bearer ${nativeSessionToken}` } });
+    assert.equal(nativeMe.status, 200);
+    const nativeLogout = await fetch(`${base}/auth/logout`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${nativeSessionToken}` },
+    });
+    assert.equal(nativeLogout.status, 200);
+    assert.equal((await fetch(`${base}/auth/me`, { headers: { authorization: `Bearer ${nativeSessionToken}` } })).status, 401);
 
     const repositories = await apiFetch(`${base}/repositories`);
     const repositoryPayload = await repositories.json() as { repositories: Array<{ id: string }> };

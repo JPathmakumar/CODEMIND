@@ -32,6 +32,87 @@ router.get("/github", async (req, res) => {
   }
 });
 
+async function findOwnedGitHubRepository(repositoryId: string, userId: string) {
+  const parsed = z.string().uuid().safeParse(repositoryId);
+  if (!parsed.success) return { error: { status: 400, message: "Repository ID is invalid." } } as const;
+  const repository = await prisma.repository.findFirst({
+    where: { id: parsed.data, ownerId: userId },
+    select: { id: true, fullName: true, isPrivate: true },
+  });
+  if (!repository) return { error: { status: 404, message: "Repository not found." } } as const;
+  const [owner, name] = repository.fullName.split("/");
+  if (!owner || !name) return { error: { status: 409, message: "Saved repository metadata is invalid." } } as const;
+  const connection = await prisma.gitHubConnection.findUnique({ where: { userId } });
+  let token: string | undefined;
+  try {
+    token = connection ? decryptGitHubToken(connection) : undefined;
+  } catch {
+    return { error: { status: 409, message: "GitHub authorization could not be decrypted. Reconnect your account." } } as const;
+  }
+  if (repository.isPrivate && !token) {
+    return { error: { status: 409, message: "Reconnect GitHub with access to this private repository." } } as const;
+  }
+  return { repository, owner, name, token } as const;
+}
+
+function githubReadError(error: unknown) {
+  const status = error && typeof error === "object" && "status" in error && typeof error.status === "number"
+    ? error.status
+    : 502;
+  if (status === 401) return { status: 401, message: "GitHub authorization expired. Reconnect your account." };
+  if (status === 403) return { status: 403, message: "GitHub denied access or its API rate limit was reached." };
+  if (status === 404) return { status: 404, message: "GitHub repository or branch was not found." };
+  return { status: 502, message: "Unable to retrieve repository details from GitHub." };
+}
+
+router.get("/:id/branches", async (req, res) => {
+  const context = await findOwnedGitHubRepository(req.params.id, ownerId(req));
+  if ("error" in context && context.error) return res.status(context.error.status).json({ success: false, message: context.error.message });
+  try {
+    const octokit = new Octokit(context.token ? { auth: context.token } : {});
+    const branches = await octokit.paginate(octokit.rest.repos.listBranches, {
+      owner: context.owner,
+      repo: context.name,
+      per_page: 100,
+    });
+    return res.json({ success: true, branches: branches.map(({ name, protected: isProtected }) => ({ name, protected: isProtected })) });
+  } catch (error) {
+    const failure = githubReadError(error);
+    if (failure.status === 502) console.error("GitHub branch listing failed:", error);
+    return res.status(failure.status).json({ success: false, message: failure.message });
+  }
+});
+
+router.get("/:id/commits", async (req, res) => {
+  const parsedQuery = z.object({ branch: z.string().trim().min(1).max(255) }).safeParse(req.query);
+  if (!parsedQuery.success) return res.status(400).json({ success: false, message: "Choose a valid repository branch." });
+  const context = await findOwnedGitHubRepository(req.params.id, ownerId(req));
+  if ("error" in context && context.error) return res.status(context.error.status).json({ success: false, message: context.error.message });
+  try {
+    const octokit = new Octokit(context.token ? { auth: context.token } : {});
+    const response = await octokit.rest.repos.listCommits({
+      owner: context.owner,
+      repo: context.name,
+      sha: parsedQuery.data.branch,
+      per_page: 25,
+    });
+    return res.json({
+      success: true,
+      commits: response.data.map(({ sha, html_url, commit }) => ({
+        sha,
+        url: html_url,
+        message: commit.message.split(/\r?\n/, 1)[0].slice(0, 300),
+        author: commit.author?.name ?? null,
+        date: commit.author?.date ?? null,
+      })),
+    });
+  } catch (error) {
+    const failure = githubReadError(error);
+    if (failure.status === 502) console.error("GitHub commit listing failed:", error);
+    return res.status(failure.status).json({ success: false, message: failure.message });
+  }
+});
+
 const repositorySchema = z.object({
   url: z.string().url("Please provide a valid URL."),
 });
