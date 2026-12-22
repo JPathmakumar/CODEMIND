@@ -8,6 +8,7 @@ type Mode = "login" | "register" | "forgot" | "reset" | "verify";
 export function AuthPage({ mode }: { mode: Mode }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState(() => {
@@ -16,7 +17,7 @@ export function AuthPage({ mode }: { mode: Mode }) {
   });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const { login } = useAuth();
+  const { login, refresh } = useAuth();
   const token = new URLSearchParams(location.search).get("token") || "";
   const next = new URLSearchParams(location.search).get("next");
   const destination = authenticatedDestination(next);
@@ -40,7 +41,7 @@ export function AuthPage({ mode }: { mode: Mode }) {
         await login(email, password);
         navigate(destination, { replace: true });
       } else if (mode === "register") {
-        const result = await authRequest<{ message: string }>("/register", { method: "POST", body: JSON.stringify({ email, password, next: destination }) });
+        const result = await authRequest<{ message: string }>("/register", { method: "POST", body: JSON.stringify({ displayName, email, password, next: destination }) });
         setMessage(result.message);
       } else if (mode === "forgot") {
         const result = await authRequest<{ message: string }>("/forgot-password", { method: "POST", body: JSON.stringify({ email, next: destination }) });
@@ -50,7 +51,9 @@ export function AuthPage({ mode }: { mode: Mode }) {
         setMessage(result.message);
       } else {
         await authRequest("/verify-email", { method: "POST", body: JSON.stringify({ token }) });
-        navigate(destination, { replace: true });
+        const verifiedUser = await refresh();
+        if (verifiedUser) navigate(destination, { replace: true });
+        else navigate("/login", { replace: true, state: { message: "Email verified successfully. You can now sign in to CODEMIND." } });
       }
     } catch (reason) { setError(reason instanceof Error ? reason.message : "The request could not be completed."); }
     finally { setBusy(false); }
@@ -75,6 +78,7 @@ export function AuthPage({ mode }: { mode: Mode }) {
             <div className="auth-divider"><span>or use email</span></div>
           </>}
           {(mode === "login" || mode === "register" || mode === "forgot") && <label>Email address<input type="email" autoComplete="email" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} /></label>}
+          {mode === "register" && <label>Your name<input type="text" autoComplete="name" required maxLength={80} value={displayName} onChange={(event) => setDisplayName(event.target.value)} /></label>}
           {(mode === "login" || mode === "register" || mode === "reset") && <label>{mode === "reset" ? "New password" : "Password"}<input type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={mode === "login" ? 1 : 12} maxLength={128} value={password} onChange={(event) => setPassword(event.target.value)} />{mode !== "login" && <small>Use at least 12 characters.</small>}</label>}
           {message && <p className="auth-message" role="status">{message}</p>}
           {error && <p className="auth-error" role="alert">{error}</p>}
@@ -87,8 +91,9 @@ export function AuthPage({ mode }: { mode: Mode }) {
 }
 
 export function ProfilePage() {
-  const { user, logout, refresh } = useAuth();
+  const { user, logout } = useAuth();
   const [email, setEmail] = useState(user?.email ?? "");
+  const [currentPassword, setCurrentPassword] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [githubUsername, setGithubUsername] = useState<string | null>(null);
@@ -115,11 +120,11 @@ export function ProfilePage() {
   async function save(event: FormEvent) {
     event.preventDefault(); setMessage(""); setError("");
     try {
-      const result = await authRequest<{ message: string }>("/me", { method: "PATCH", body: JSON.stringify({ email }) });
-      setMessage(result.message); await refresh();
+      const result = await authRequest<{ message: string }>("/me", { method: "PATCH", body: JSON.stringify({ email, currentPassword }) });
+      setMessage(result.message); setCurrentPassword("");
     } catch (reason) { setError(reason instanceof Error ? reason.message : "Unable to update profile."); }
   }
-  return <main className="profile-page"><section className="auth-card"><p className="eyebrow">ACCOUNT</p><h1>Your settings</h1><form onSubmit={(event) => void save(event)}><label>Email address<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>{message && <p className="auth-message">{message}</p>}{error && <p className="auth-error">{error}</p>}<button className="auth-submit">Update email</button></form>
+  return <main className="profile-page"><section className="auth-card"><p className="eyebrow">ACCOUNT</p><h1>Your settings</h1><form onSubmit={(event) => void save(event)}><label>New email address<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></label><label>Current password<input type="password" autoComplete="current-password" required value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} /></label><p className="auth-copy">Your current email remains active until you verify the new address.</p>{message && <p className="auth-message">{message}</p>}{error && <p className="auth-error">{error}</p>}<button className="auth-submit">Request email change</button></form>
     <section className="github-settings"><div><p className="eyebrow">CONNECTED ACCOUNT</p><h2>GitHub</h2><p>{githubLoading ? "Checking connection…" : githubUsername ? `Connected as @${githubUsername}. Private repositories are available to this account.` : "Connect GitHub to browse and import repositories you can access."}</p>{githubUsername && !hasPassword && <p>GitHub is your only sign-in method. If you disconnect it, use Forgot password on the sign-in page to set a password before signing in again.</p>}</div>
       {githubUsername ? <button className="auth-secondary" disabled={githubBusy} onClick={() => { if (!window.confirm("Disconnect GitHub from this account?")) return; setGithubBusy(true); void fetch(`${import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "")}/auth/github`, { method: "DELETE", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirm: true }) }).then(async (response) => { const data = await response.json(); if (!response.ok || !data.success) throw new Error(data.message || "Unable to disconnect GitHub."); setGithubUsername(null); setMessage("GitHub account disconnected. Use Forgot password to set a password if this was your only sign-in method."); }).catch((reason) => setError(reason instanceof Error ? reason.message : "Unable to disconnect GitHub.")).finally(() => setGithubBusy(false)); }}>{githubBusy ? "Please wait…" : "Disconnect GitHub"}</button> : <a className="auth-github" href={`${import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:4000/api" : "")}/auth/github/start?intent=link`}><GitBranch size={18} /> Connect GitHub</a>}
     </section>

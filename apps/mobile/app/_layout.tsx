@@ -18,6 +18,8 @@ function NavigationRoot() {
           <Stack.Screen name="forgot-password" />
           <Stack.Screen name="reset-password" />
           <Stack.Screen name="verify-email" />
+          <Stack.Screen name="team-accept" />
+          <Stack.Screen name="admin" />
           <Stack.Screen name="github/connected" />
           <Stack.Screen name="(tabs)" />
         </Stack>

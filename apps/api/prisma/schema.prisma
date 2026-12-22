@@ -11,6 +11,8 @@ datasource db {
 model User {
   id                String              @id @default(uuid())
   email             String              @unique
+  role              UserRole            @default(USER)
+  status            UserStatus          @default(ACTIVE)
   passwordHash      String?
   displayName       String?
   username          String?             @unique
@@ -27,6 +29,83 @@ model User {
   githubConnection  GitHubConnection?
   netlifyConnection NetlifyConnection?
   accountSettings   AccountSettings?
+  auditEvents       AuditEvent[]        @relation("AuditActor")
+  auditTargets      AuditEvent[]        @relation("AuditTarget")
+  aiRequests        AIRequest[]
+  teamMembership    TeamMembership?
+  createdTeamInvitations TeamInvitation[] @relation("TeamInvitationCreator")
+  acceptedTeamInvitations TeamInvitation[] @relation("TeamInvitationAcceptor")
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  MODERATOR
+  USER
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum TeamRole {
+  OWNER
+  ADMIN
+  DEVELOPER
+  MODERATOR
+  TEAM_MEMBER
+}
+
+enum TeamMembershipStatus {
+  ACTIVE
+  SUSPENDED
+  REMOVED
+}
+
+enum TeamInvitationStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+  REPLACED
+  EXPIRED
+}
+
+model TeamMembership {
+  id        String               @id @default(uuid())
+  userId    String               @unique
+  user      User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName  String
+  role      TeamRole
+  status    TeamMembershipStatus @default(ACTIVE)
+  joinedAt  DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+
+  @@index([role, status])
+  @@index([status, joinedAt])
+}
+
+model TeamInvitation {
+  id              String                @id @default(uuid())
+  fullName        String
+  email           String
+  role            TeamRole
+  status          TeamInvitationStatus  @default(PENDING)
+  pendingEmail    String?               @unique
+  codeHash        String                @unique
+  attempts        Int                   @default(0)
+  expiresAt       DateTime
+  createdByUserId String?
+  createdBy       User?                 @relation("TeamInvitationCreator", fields: [createdByUserId], references: [id], onDelete: SetNull)
+  acceptedByUserId String?
+  acceptedBy      User?                 @relation("TeamInvitationAcceptor", fields: [acceptedByUserId], references: [id], onDelete: SetNull)
+  acceptedAt      DateTime?
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  @@index([email, status, expiresAt])
+  @@index([status, createdAt])
+  @@index([createdByUserId, createdAt])
 }
 
 model AccountSettings {
@@ -70,19 +149,26 @@ model NetlifyConnection {
 }
 
 model Session {
-  id        String   @id @default(uuid())
-  tokenHash String   @unique
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  expiresAt DateTime
-  createdAt DateTime @default(now())
+  id             String    @id @default(uuid())
+  tokenHash      String    @unique
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt      DateTime
+  createdAt      DateTime  @default(now())
+  lastActivityAt DateTime  @default(now())
+  deviceLabel    String?
+  userAgent      String?   @db.VarChar(512)
+  ipAddress      String?   @db.VarChar(64)
+  revokedAt      DateTime?
 
   @@index([userId, expiresAt])
+  @@index([revokedAt, lastActivityAt, expiresAt])
 }
 
 enum EmailTokenPurpose {
   VERIFY_EMAIL
   RESET_PASSWORD
+  CHANGE_EMAIL
 }
 
 model EmailToken {
@@ -91,10 +177,43 @@ model EmailToken {
   purpose   EmailTokenPurpose
   userId    String
   user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetEmail String?
   expiresAt DateTime
   createdAt DateTime          @default(now())
 
   @@index([userId, purpose, expiresAt])
+}
+
+model AuditEvent {
+  id          String   @id @default(uuid())
+  actorUserId String?
+  actor       User?    @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  targetUserId String?
+  target      User?    @relation("AuditTarget", fields: [targetUserId], references: [id], onDelete: SetNull)
+  action      String   @db.VarChar(80)
+  outcome     String   @db.VarChar(24)
+  metadata    Json     @default("{}")
+  ipAddress   String?  @db.VarChar(64)
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([targetUserId, createdAt])
+}
+
+model AIRequest {
+  id              String   @id @default(uuid())
+  userId          String?
+  user            User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  provider        String   @db.VarChar(40)
+  model           String   @db.VarChar(120)
+  status          String   @db.VarChar(24)
+  responseTimeMs  Int?
+  createdAt       DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+  @@index([provider, model, createdAt])
 }
 
 model Repository {

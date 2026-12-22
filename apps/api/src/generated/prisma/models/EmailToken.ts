@@ -29,6 +29,7 @@ export type EmailTokenMinAggregateOutputType = {
   tokenHash: string | null
   purpose: $Enums.EmailTokenPurpose | null
   userId: string | null
+  targetEmail: string | null
   expiresAt: Date | null
   createdAt: Date | null
 }
@@ -38,6 +39,7 @@ export type EmailTokenMaxAggregateOutputType = {
   tokenHash: string | null
   purpose: $Enums.EmailTokenPurpose | null
   userId: string | null
+  targetEmail: string | null
   expiresAt: Date | null
   createdAt: Date | null
 }
@@ -47,6 +49,7 @@ export type EmailTokenCountAggregateOutputType = {
   tokenHash: number
   purpose: number
   userId: number
+  targetEmail: number
   expiresAt: number
   createdAt: number
   _all: number
@@ -58,6 +61,7 @@ export type EmailTokenMinAggregateInputType = {
   tokenHash?: true
   purpose?: true
   userId?: true
+  targetEmail?: true
   expiresAt?: true
   createdAt?: true
 }
@@ -67,6 +71,7 @@ export type EmailTokenMaxAggregateInputType = {
   tokenHash?: true
   purpose?: true
   userId?: true
+  targetEmail?: true
   expiresAt?: true
   createdAt?: true
 }
@@ -76,6 +81,7 @@ export type EmailTokenCountAggregateInputType = {
   tokenHash?: true
   purpose?: true
   userId?: true
+  targetEmail?: true
   expiresAt?: true
   createdAt?: true
   _all?: true
@@ -158,6 +164,7 @@ export type EmailTokenGroupByOutputType = {
   tokenHash: string
   purpose: $Enums.EmailTokenPurpose
   userId: string
+  targetEmail: string | null
   expiresAt: Date
   createdAt: Date
   _count: EmailTokenCountAggregateOutputType | null
@@ -188,6 +195,7 @@ export type EmailTokenWhereInput = {
   tokenHash?: Prisma.StringFilter<"EmailToken"> | string
   purpose?: Prisma.EnumEmailTokenPurposeFilter<"EmailToken"> | $Enums.EmailTokenPurpose
   userId?: Prisma.StringFilter<"EmailToken"> | string
+  targetEmail?: Prisma.StringNullableFilter<"EmailToken"> | string | null
   expiresAt?: Prisma.DateTimeFilter<"EmailToken"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"EmailToken"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -198,6 +206,7 @@ export type EmailTokenOrderByWithRelationInput = {
   tokenHash?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  targetEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -211,6 +220,7 @@ export type EmailTokenWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.EmailTokenWhereInput | Prisma.EmailTokenWhereInput[]
   purpose?: Prisma.EnumEmailTokenPurposeFilter<"EmailToken"> | $Enums.EmailTokenPurpose
   userId?: Prisma.StringFilter<"EmailToken"> | string
+  targetEmail?: Prisma.StringNullableFilter<"EmailToken"> | string | null
   expiresAt?: Prisma.DateTimeFilter<"EmailToken"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"EmailToken"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -221,6 +231,7 @@ export type EmailTokenOrderByWithAggregationInput = {
   tokenHash?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  targetEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.EmailTokenCountOrderByAggregateInput
@@ -236,6 +247,7 @@ export type EmailTokenScalarWhereWithAggregatesInput = {
   tokenHash?: Prisma.StringWithAggregatesFilter<"EmailToken"> | string
   purpose?: Prisma.EnumEmailTokenPurposeWithAggregatesFilter<"EmailToken"> | $Enums.EmailTokenPurpose
   userId?: Prisma.StringWithAggregatesFilter<"EmailToken"> | string
+  targetEmail?: Prisma.StringNullableWithAggregatesFilter<"EmailToken"> | string | null
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"EmailToken"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"EmailToken"> | Date | string
 }
@@ -244,6 +256,7 @@ export type EmailTokenCreateInput = {
   id?: string
   tokenHash: string
   purpose: $Enums.EmailTokenPurpose
+  targetEmail?: string | null
   expiresAt: Date | string
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutEmailTokensInput
@@ -254,6 +267,7 @@ export type EmailTokenUncheckedCreateInput = {
   tokenHash: string
   purpose: $Enums.EmailTokenPurpose
   userId: string
+  targetEmail?: string | null
   expiresAt: Date | string
   createdAt?: Date | string
 }
@@ -262,6 +276,7 @@ export type EmailTokenUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumEmailTokenPurposeFieldUpdateOperationsInput | $Enums.EmailTokenPurpose
+  targetEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutEmailTokensNestedInput
@@ -272,6 +287,7 @@ export type EmailTokenUncheckedUpdateInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumEmailTokenPurposeFieldUpdateOperationsInput | $Enums.EmailTokenPurpose
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -281,6 +297,7 @@ export type EmailTokenCreateManyInput = {
   tokenHash: string
   purpose: $Enums.EmailTokenPurpose
   userId: string
+  targetEmail?: string | null
   expiresAt: Date | string
   createdAt?: Date | string
 }
@@ -289,6 +306,7 @@ export type EmailTokenUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumEmailTokenPurposeFieldUpdateOperationsInput | $Enums.EmailTokenPurpose
+  targetEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -298,6 +316,7 @@ export type EmailTokenUncheckedUpdateManyInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumEmailTokenPurposeFieldUpdateOperationsInput | $Enums.EmailTokenPurpose
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -317,6 +336,7 @@ export type EmailTokenCountOrderByAggregateInput = {
   tokenHash?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  targetEmail?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -326,6 +346,7 @@ export type EmailTokenMaxOrderByAggregateInput = {
   tokenHash?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  targetEmail?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -335,6 +356,7 @@ export type EmailTokenMinOrderByAggregateInput = {
   tokenHash?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  targetEmail?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -389,6 +411,7 @@ export type EmailTokenCreateWithoutUserInput = {
   id?: string
   tokenHash: string
   purpose: $Enums.EmailTokenPurpose
+  targetEmail?: string | null
   expiresAt: Date | string
   createdAt?: Date | string
 }
@@ -397,6 +420,7 @@ export type EmailTokenUncheckedCreateWithoutUserInput = {
   id?: string
   tokenHash: string
   purpose: $Enums.EmailTokenPurpose
+  targetEmail?: string | null
   expiresAt: Date | string
   createdAt?: Date | string
 }
@@ -435,6 +459,7 @@ export type EmailTokenScalarWhereInput = {
   tokenHash?: Prisma.StringFilter<"EmailToken"> | string
   purpose?: Prisma.EnumEmailTokenPurposeFilter<"EmailToken"> | $Enums.EmailTokenPurpose
   userId?: Prisma.StringFilter<"EmailToken"> | string
+  targetEmail?: Prisma.StringNullableFilter<"EmailToken"> | string | null
   expiresAt?: Prisma.DateTimeFilter<"EmailToken"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"EmailToken"> | Date | string
 }
@@ -443,6 +468,7 @@ export type EmailTokenCreateManyUserInput = {
   id?: string
   tokenHash: string
   purpose: $Enums.EmailTokenPurpose
+  targetEmail?: string | null
   expiresAt: Date | string
   createdAt?: Date | string
 }
@@ -451,6 +477,7 @@ export type EmailTokenUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumEmailTokenPurposeFieldUpdateOperationsInput | $Enums.EmailTokenPurpose
+  targetEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -459,6 +486,7 @@ export type EmailTokenUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumEmailTokenPurposeFieldUpdateOperationsInput | $Enums.EmailTokenPurpose
+  targetEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -467,6 +495,7 @@ export type EmailTokenUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.EnumEmailTokenPurposeFieldUpdateOperationsInput | $Enums.EmailTokenPurpose
+  targetEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -478,6 +507,7 @@ export type EmailTokenSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   tokenHash?: boolean
   purpose?: boolean
   userId?: boolean
+  targetEmail?: boolean
   expiresAt?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -488,6 +518,7 @@ export type EmailTokenSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   tokenHash?: boolean
   purpose?: boolean
   userId?: boolean
+  targetEmail?: boolean
   expiresAt?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -498,6 +529,7 @@ export type EmailTokenSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   tokenHash?: boolean
   purpose?: boolean
   userId?: boolean
+  targetEmail?: boolean
   expiresAt?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -508,11 +540,12 @@ export type EmailTokenSelectScalar = {
   tokenHash?: boolean
   purpose?: boolean
   userId?: boolean
+  targetEmail?: boolean
   expiresAt?: boolean
   createdAt?: boolean
 }
 
-export type EmailTokenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tokenHash" | "purpose" | "userId" | "expiresAt" | "createdAt", ExtArgs["result"]["emailToken"]>
+export type EmailTokenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tokenHash" | "purpose" | "userId" | "targetEmail" | "expiresAt" | "createdAt", ExtArgs["result"]["emailToken"]>
 export type EmailTokenInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -533,6 +566,7 @@ export type $EmailTokenPayload<ExtArgs extends runtime.Types.Extensions.Internal
     tokenHash: string
     purpose: $Enums.EmailTokenPurpose
     userId: string
+    targetEmail: string | null
     expiresAt: Date
     createdAt: Date
   }, ExtArgs["result"]["emailToken"]>
@@ -963,6 +997,7 @@ export interface EmailTokenFieldRefs {
   readonly tokenHash: Prisma.FieldRef<"EmailToken", 'String'>
   readonly purpose: Prisma.FieldRef<"EmailToken", 'EmailTokenPurpose'>
   readonly userId: Prisma.FieldRef<"EmailToken", 'String'>
+  readonly targetEmail: Prisma.FieldRef<"EmailToken", 'String'>
   readonly expiresAt: Prisma.FieldRef<"EmailToken", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"EmailToken", 'DateTime'>
 }

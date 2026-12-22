@@ -10,6 +10,7 @@ import { askNexus } from "../services/ai.service.js";
 import { encryptAccountCredential } from "../services/account-credential.service.js";
 import { decryptGitHubToken, getGitHubIdentity, revokeGitHubToken } from "../services/github-oauth.service.js";
 import { getAccountAIConfiguration, type AccountAIProvider } from "../services/account-settings.service.js";
+import { isPlatformOwner } from "../services/platform-owner.js";
 import { verifyPassword, hashPassword } from "../services/password.service.js";
 
 const router = Router();
@@ -380,10 +381,11 @@ router.delete("/account", requireAuth, async (req, res) => {
   try {
     const userId = ownerId(req);
     const [user, current] = await Promise.all([
-      prisma.user.findUnique({ where: { id: userId }, select: { passwordHash: true } }),
+      prisma.user.findUnique({ where: { id: userId }, select: { id: true, email: true, passwordHash: true } }),
       prisma.session.findUnique({ where: { tokenHash: hashToken(sessionToken(req) ?? "") }, select: { createdAt: true } }),
     ]);
     if (!user || !current) return res.status(401).json({ success: false, message: "Your session is no longer valid." });
+    if (isPlatformOwner(user)) return res.status(403).json({ success: false, message: "The platform owner account cannot be deleted." });
     if (user.passwordHash && (!parsed.data.password || !(await verifyPassword(parsed.data.password, user.passwordHash)))) {
       return res.status(403).json({ success: false, message: "Your current password is required to delete this account." });
     }

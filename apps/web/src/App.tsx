@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, NavLink, Navigate, useLocation } from "react-router-dom";
 import {
   Activity, BrainCircuit, ChevronLeft, ChevronRight, FolderGit2,
-  LayoutDashboard, MessageSquare, Moon, Network, Plus, Search, Sun, Code2, Settings,
+  LayoutDashboard, MessageSquare, Moon, Network, Plus, Search, Sun, Code2, Settings, Shield,
 } from "lucide-react";
 import Repositories from "./pages/Repositories";
 import Architecture from "./pages/Architecture";
@@ -12,6 +12,8 @@ import SettingsPage from "./pages/SettingsPage";
 import { listConversations, type NexusConversation } from "./services/assistant";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { AuthPage, ProtectedRoute } from "./auth/AuthPages";
+import AdminPage from "./pages/Admin";
+import TeamAcceptPage from "./pages/TeamAcceptPage";
 import { accountSettingsRequest, applyThemePreference, currentThemePreference, type SettingsSnapshot, type ThemePreference } from "./services/account-settings";
 
 const CodeExplorer = lazy(() => import("./pages/CodeExplorer"));
@@ -157,14 +159,14 @@ function AppLayout() {
     {mobileOpen && <button className="mobile-sidebar-scrim" aria-label="Close navigation" onClick={() => setMobileMenuPath(null)} />}
     <aside className={`sidebar ${mobileOpen ? "mobile-open" : ""}`}>
       <NavLink to="/dashboard" className="logo" aria-label="CODEMIND dashboard"><span className="logo-mark"><BrainCircuit size={21} /></span><span>CODEMIND</span></NavLink>
-      <nav className="navigation" aria-label="Main navigation"><p className="nav-label">WORKSPACE</p>{navigation.map(({ to, label, icon: Icon, end }) => <NavLink key={to} to={to} end={end} title={collapsed ? label : undefined} onClick={() => setMobileMenuPath(null)} className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}><Icon size={18} /><span>{label}</span></NavLink>)}</nav>
+      <nav className="navigation" aria-label="Main navigation"><p className="nav-label">WORKSPACE</p>{navigation.map(({ to, label, icon: Icon, end }) => <NavLink key={to} to={to} end={end} title={collapsed ? label : undefined} onClick={() => setMobileMenuPath(null)} className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}><Icon size={18} /><span>{label}</span></NavLink>)}{(user?.role === "SUPER_ADMIN" || user?.teamRole === "OWNER" || user?.teamRole === "ADMIN") && <NavLink to="/admin" title={collapsed ? "Admin" : undefined} onClick={() => setMobileMenuPath(null)} className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}><Shield size={18} /><span>Admin</span></NavLink>}</nav>
       <div className="sidebar-footer"><NavLink to="/settings/profile" className="avatar" aria-label="Open your profile">{user?.email.slice(0, 1).toUpperCase() ?? "U"}</NavLink><div><strong>{user?.email ?? "Account"}</strong><span>Personal workspace</span></div><button className="sidebar-signout" onClick={() => void signOut()} aria-label="Sign out" title="Sign out">↪</button>{logoutError && <p className="auth-error" role="alert">{logoutError}</p>}</div>
       <button className="sidebar-collapse" onClick={() => setCollapsed((value) => { localStorage.setItem("codemind-sidebar-collapsed", String(!value)); return !value; })} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}>{collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}</button>
     </aside>
     <main className="main-content">
       <header className="topbar"><div className="topbar-leading"><button className="mobile-menu-button icon-button" onClick={() => setMobileMenuPath(location.pathname)} aria-label="Open navigation"><span>☰</span></button><div className="breadcrumb">Workspace <span>/</span> <strong>{pageTitle}</strong></div></div><div className="topbar-actions"><button className="icon-button theme-toggle" onClick={() => void toggleTheme()} aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`} title={`Switch to ${darkMode ? "light" : "dark"} mode`}>{darkMode ? <Sun size={18} /> : <Moon size={18} />}</button><NavLink className="icon-button topbar-nexus" to="/assistant" aria-label="Open NEXUS AI" title="NEXUS AI"><BrainCircuit size={18} /></NavLink><NavLink className="icon-button" to="/settings" aria-label="Account settings" title="Account settings"><Settings size={18} /></NavLink></div></header>
       {appearanceError && <p className="settings-global-error" role="alert">{appearanceError}</p>}
-      <Routes><Route path="/dashboard" element={<Dashboard />} /><Route path="/repositories" element={<Repositories />} /><Route path="/ide" element={<Suspense fallback={<div className="loading-state">Loading Monaco IDE…</div>}><CodeExplorer /></Suspense>} /><Route path="/explorer" element={<Suspense fallback={<div className="loading-state">Loading Monaco IDE…</div>}><CodeExplorer /></Suspense>} /><Route path="/architecture" element={<Architecture />} /><Route path="/assistant" element={<Nexus />} /><Route path="/settings/*" element={<SettingsPage />} /><Route path="/settings" element={<SettingsPage />} /><Route path="/profile" element={<Navigate to={`/settings/profile${location.search}`} replace />} /><Route path="*" element={<Dashboard />} /></Routes>
+      <Routes><Route path="/dashboard" element={<Dashboard />} /><Route path="/admin" element={<AdminPage />} /><Route path="/repositories" element={<Repositories />} /><Route path="/ide" element={<Suspense fallback={<div className="loading-state">Loading Monaco IDE…</div>}><CodeExplorer /></Suspense>} /><Route path="/explorer" element={<Suspense fallback={<div className="loading-state">Loading Monaco IDE…</div>}><CodeExplorer /></Suspense>} /><Route path="/architecture" element={<Architecture />} /><Route path="/assistant" element={<Nexus />} /><Route path="/settings/*" element={<SettingsPage />} /><Route path="/settings" element={<SettingsPage />} /><Route path="/profile" element={<Navigate to={`/settings/profile${location.search}`} replace />} /><Route path="*" element={<Dashboard />} /></Routes>
     </main>
   </div>;
 }
@@ -179,6 +181,7 @@ function App() { return <BrowserRouter><Routes>
   <Route path="/forgot-password" element={<AuthProvider><AuthPage mode="forgot" /></AuthProvider>} />
   <Route path="/reset-password" element={<AuthProvider><AuthPage mode="reset" /></AuthProvider>} />
   <Route path="/verify-email" element={<AuthProvider><AuthPage mode="verify" /></AuthProvider>} />
+  <Route path="/team-accept" element={<AuthProvider><TeamAcceptPage /></AuthProvider>} />
   <Route path="*" element={<AuthenticatedApp />} />
 </Routes></BrowserRouter>; }
 export default App;

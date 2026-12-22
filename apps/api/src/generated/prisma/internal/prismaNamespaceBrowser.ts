@@ -52,11 +52,15 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  TeamMembership: 'TeamMembership',
+  TeamInvitation: 'TeamInvitation',
   AccountSettings: 'AccountSettings',
   GitHubConnection: 'GitHubConnection',
   NetlifyConnection: 'NetlifyConnection',
   Session: 'Session',
   EmailToken: 'EmailToken',
+  AuditEvent: 'AuditEvent',
+  AIRequest: 'AIRequest',
   Repository: 'Repository',
   IDEWorkspace: 'IDEWorkspace',
   Conversation: 'Conversation',
@@ -82,6 +86,8 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
+  role: 'role',
+  status: 'status',
   passwordHash: 'passwordHash',
   displayName: 'displayName',
   username: 'username',
@@ -93,6 +99,39 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const TeamMembershipScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  fullName: 'fullName',
+  role: 'role',
+  status: 'status',
+  joinedAt: 'joinedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeamMembershipScalarFieldEnum = (typeof TeamMembershipScalarFieldEnum)[keyof typeof TeamMembershipScalarFieldEnum]
+
+
+export const TeamInvitationScalarFieldEnum = {
+  id: 'id',
+  fullName: 'fullName',
+  email: 'email',
+  role: 'role',
+  status: 'status',
+  pendingEmail: 'pendingEmail',
+  codeHash: 'codeHash',
+  attempts: 'attempts',
+  expiresAt: 'expiresAt',
+  createdByUserId: 'createdByUserId',
+  acceptedByUserId: 'acceptedByUserId',
+  acceptedAt: 'acceptedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeamInvitationScalarFieldEnum = (typeof TeamInvitationScalarFieldEnum)[keyof typeof TeamInvitationScalarFieldEnum]
 
 
 export const AccountSettingsScalarFieldEnum = {
@@ -146,7 +185,12 @@ export const SessionScalarFieldEnum = {
   tokenHash: 'tokenHash',
   userId: 'userId',
   expiresAt: 'expiresAt',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  lastActivityAt: 'lastActivityAt',
+  deviceLabel: 'deviceLabel',
+  userAgent: 'userAgent',
+  ipAddress: 'ipAddress',
+  revokedAt: 'revokedAt'
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
@@ -157,11 +201,39 @@ export const EmailTokenScalarFieldEnum = {
   tokenHash: 'tokenHash',
   purpose: 'purpose',
   userId: 'userId',
+  targetEmail: 'targetEmail',
   expiresAt: 'expiresAt',
   createdAt: 'createdAt'
 } as const
 
 export type EmailTokenScalarFieldEnum = (typeof EmailTokenScalarFieldEnum)[keyof typeof EmailTokenScalarFieldEnum]
+
+
+export const AuditEventScalarFieldEnum = {
+  id: 'id',
+  actorUserId: 'actorUserId',
+  targetUserId: 'targetUserId',
+  action: 'action',
+  outcome: 'outcome',
+  metadata: 'metadata',
+  ipAddress: 'ipAddress',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditEventScalarFieldEnum = (typeof AuditEventScalarFieldEnum)[keyof typeof AuditEventScalarFieldEnum]
+
+
+export const AIRequestScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  provider: 'provider',
+  model: 'model',
+  status: 'status',
+  responseTimeMs: 'responseTimeMs',
+  createdAt: 'createdAt'
+} as const
+
+export type AIRequestScalarFieldEnum = (typeof AIRequestScalarFieldEnum)[keyof typeof AIRequestScalarFieldEnum]
 
 
 export const RepositoryScalarFieldEnum = {

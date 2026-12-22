@@ -1,7 +1,14 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 
-export interface AuthUser { id: string; email: string; emailVerifiedAt?: string | null; createdAt?: string }
+export interface AuthUser {
+  id: string;
+  email: string;
+  role?: "SUPER_ADMIN" | "ADMIN" | "MODERATOR" | "USER";
+  teamRole?: "OWNER" | "ADMIN" | "DEVELOPER" | "MODERATOR" | "TEAM_MEMBER" | null;
+  emailVerifiedAt?: string | null;
+  createdAt?: string;
+}
 interface AuthContextValue {
   user: AuthUser | null;
   loading: boolean;

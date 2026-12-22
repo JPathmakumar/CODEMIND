@@ -9,6 +9,7 @@ import { prisma } from "../lib/prisma.js";
 import { ownerId } from "../auth.js";
 import { askNexus, NexusProviderError } from "../services/ai.service.js";
 import { getAccountAIConfiguration } from "../services/account-settings.service.js";
+import type { AccountAIConfiguration } from "../services/account-settings.service.js";
 import type { NexusHistoryMessage } from "../services/ai.service.js";
 import { retrieveRepositoryContext } from "../services/repository-context.service.js";
 
@@ -25,6 +26,38 @@ const HISTORY_LIMIT = 16;
 
 function getId(value: unknown) {
   return conversationIdSchema.safeParse(value);
+}
+
+async function askAndTrack(
+  userId: string,
+  message: string,
+  context?: string,
+  history?: NexusHistoryMessage[],
+  configuration?: AccountAIConfiguration,
+) {
+  const startedAt = Date.now();
+  let status = "SUCCESS";
+  try {
+    return await askNexus(message, context, history, configuration);
+  } catch (error) {
+    status = "FAILED";
+    throw error;
+  } finally {
+    try {
+      const provider = configuration?.provider ?? process.env.AI_PROVIDER ?? "ollama";
+      await prisma.aIRequest.create({
+        data: {
+          userId,
+          provider,
+          model: configuration?.model ?? (provider.toLowerCase() === "gemini" ? process.env.GEMINI_MODEL : process.env.OLLAMA_MODEL) ?? "default",
+          status,
+          responseTimeMs: Date.now() - startedAt,
+        },
+      });
+    } catch (error) {
+      console.error("NEXUS usage metric could not be recorded:", error instanceof Error ? error.name : "UnknownError");
+    }
+  }
 }
 
 async function loadRepositoryContext(repositoryId: string | null, message: string, userId: string) {
@@ -184,7 +217,7 @@ router.post("/conversations/:id/messages", async (req, res) => {
 
       const evidence = contextResult.retrieved?.snippets ?? [];
       const aiConfiguration = await getAccountAIConfiguration(ownerId(req));
-      const reply = await askNexus(message, contextResult.retrieved?.context, history, aiConfiguration);
+      const reply = await askAndTrack(ownerId(req), message, contextResult.retrieved?.context, history, aiConfiguration);
       const userContent = await prisma.$transaction(async (tx) => {
         const userMessage = await tx.message.create({
           data: { conversationId: id.data, role: "USER", content: message, clientMessageId },
@@ -258,7 +291,7 @@ router.post("/chat", async (req, res) => {
     const contextResult = await loadRepositoryContext(body.data.repositoryId ?? null, body.data.message, ownerId(req));
     if (contextResult.repository === false) return res.status(404).json({ success: false, message: "Repository not found." });
     if (contextResult.retrieved === false) return res.status(409).json({ success: false, message: "Repository source code is not downloaded. Please download the repository first." });
-    const reply = await askNexus(body.data.message, contextResult.retrieved?.context);
+    const reply = await askAndTrack(ownerId(req), body.data.message, contextResult.retrieved?.context);
     return res.json({
       success: true,
       assistant: "NEXUS",

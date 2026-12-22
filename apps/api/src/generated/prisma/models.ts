@@ -9,11 +9,15 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.js'
+export type * from './models/TeamMembership.js'
+export type * from './models/TeamInvitation.js'
 export type * from './models/AccountSettings.js'
 export type * from './models/GitHubConnection.js'
 export type * from './models/NetlifyConnection.js'
 export type * from './models/Session.js'
 export type * from './models/EmailToken.js'
+export type * from './models/AuditEvent.js'
+export type * from './models/AIRequest.js'
 export type * from './models/Repository.js'
 export type * from './models/IDEWorkspace.js'
 export type * from './models/Conversation.js'

@@ -2,6 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Constants from "expo-constants";
 import { router } from "expo-router";
+import type { Href } from "expo-router";
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { Alert, Pressable, Share, Text, View } from "react-native";
 import {
@@ -30,7 +31,7 @@ const themeModes: { value: ThemeMode; label: string; icon: ComponentProps<typeof
 ];
 
 export default function SettingsScreen() {
-  const { logout } = useAuth();
+  const { changeEmail, logout, user } = useAuth();
   const { colors, mode, setMode, storageError } = useTheme();
   const queryClient = useQueryClient();
   const account = useQuery({ queryKey: queryKeys.account, queryFn: getAccountSettings });
@@ -42,6 +43,8 @@ export default function SettingsScreen() {
     bio?: string;
   }>({});
   const [currentPassword, setCurrentPassword] = useState("");
+  const [newEmail, setNewEmail] = useState("");
+  const [emailPassword, setEmailPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [editorDraft, setEditorDraft] = useState<{ fontSize?: string; tabSize?: string; wordWrap?: "on" | "off" }>({});
   const [aiDraft, setAiDraft] = useState<{ provider?: "ollama" | "gemini"; model?: string }>({});
@@ -194,6 +197,21 @@ export default function SettingsScreen() {
     }
   }
 
+  async function requestEmailChange() {
+    setBusy("email");
+    setError("");
+    setNotice("");
+    try {
+      setNotice(await changeEmail(newEmail.trim().toLowerCase(), emailPassword));
+      setNewEmail("");
+      setEmailPassword("");
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Unable to request an email change.");
+    } finally {
+      setBusy("");
+    }
+  }
+
   function confirmOtherSessions() {
     Alert.alert("Sign out other sessions?", "Other active CODEMIND sessions will be revoked. This device stays signed in.", [
       { text: "Cancel", style: "cancel" },
@@ -245,6 +263,7 @@ export default function SettingsScreen() {
     <Page>
       <Brand compact />
       <PageHeading eyebrow="ACCOUNT" title="Settings" detail="Manage your profile, security, AI, and mobile preferences." />
+      {user?.role === "SUPER_ADMIN" || user?.teamRole === "OWNER" || user?.teamRole === "ADMIN" ? <ActionButton title="Open admin control center" icon="shield-checkmark-outline" secondary onPress={() => router.push("/admin" as Href)} /> : null}
       {error ? <ErrorState message={error} /> : null}
       {notice ? <Notice tone="success">{notice}</Notice> : null}
       <Surface>
@@ -268,12 +287,20 @@ export default function SettingsScreen() {
       </Surface>
 
       <Surface>
+        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700" }}>Email address</Text>
+        <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 18 }}>Your current address stays active until you verify the new one. The verification email includes a link for CODEMIND Mobile.</Text>
+        {!settings.security.hasPassword ? <Notice>Set a password under Security before requesting an email change.</Notice> : null}
+        <TextField label="New email address" value={newEmail} onChangeText={setNewEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" />
+        {settings.security.hasPassword ? <TextField label="Current password" value={emailPassword} onChangeText={setEmailPassword} secureTextEntry autoComplete="current-password" /> : null}
+        <ActionButton title={busy === "email" ? "Sending…" : "Request email change"} icon="mail-outline" secondary disabled={busy !== "" || !settings.security.hasPassword || !newEmail || !emailPassword} onPress={() => void requestEmailChange()} />
+      </Surface>
+
+      <Surface>
         <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700" }}>Personal profile</Text>
         <TextField label="Display name" value={displayName} onChangeText={setDisplayName} maxLength={80} />
         <TextField label="Username" value={username} onChangeText={setUsername} autoCapitalize="none" maxLength={30} helperText="3–30 letters, numbers, or underscores." />
         <TextField label="Avatar image URL" value={avatarUrl} onChangeText={setAvatarUrl} autoCapitalize="none" keyboardType="url" helperText="Optional HTTPS image URL." />
         <TextField label="Bio" value={bio} onChangeText={setBio} multiline maxLength={500} />
-        <Text style={{ color: colors.muted, fontSize: 11 }}>Email changes require verification and are managed through the CODEMIND web account flow.</Text>
         <ActionButton title={saveProfileMutation.isPending ? "Saving…" : "Save profile"} icon="save-outline" disabled={saveProfileMutation.isPending} onPress={() => saveProfileMutation.mutate()} />
         {saveProfileMutation.isError ? <ErrorState message={saveProfileMutation.error.message} /> : null}
       </Surface>

@@ -9,7 +9,9 @@ interface AuthContextValue {
   initializing: boolean;
   initializationError: string | null;
   login: (email: string, password: string) => Promise<AuthUser>;
-  register: (email: string, password: string) => Promise<string>;
+  register: (displayName: string, email: string, password: string) => Promise<string>;
+  acceptTeamInvitation: (invitationId: string, email: string, password: string, code: string) => Promise<AuthUser>;
+  changeEmail: (email: string, currentPassword: string) => Promise<string>;
   resendVerification: (email: string) => Promise<string>;
   verifyEmail: (token: string) => Promise<AuthUser>;
   forgotPassword: (email: string) => Promise<string>;
@@ -94,12 +96,32 @@ export function AuthProvider({ children }: PropsWithChildren) {
     return response.user;
   }, []);
 
-  const register = useCallback(async (email: string, password: string) => {
+  const register = useCallback(async (displayName: string, email: string, password: string) => {
     const response = await mobileApi.request<{ message?: string }>("/auth/register", {
       method: "POST",
-      body: JSON.stringify({ email, password, client: "mobile" }),
+      body: JSON.stringify({ displayName, email, password, client: "mobile" }),
     });
     return response.message ?? "Check your email for a verification link before signing in.";
+  }, []);
+
+  const acceptTeamInvitation = useCallback(async (invitationId: string, email: string, password: string, code: string) => {
+    const response = await mobileApi.request<{ user: AuthUser; sessionToken: string }>("/team/accept", {
+      method: "POST",
+      body: JSON.stringify({ invitationId, email, password, code, client: "mobile" }),
+    });
+    if (!response.user || !response.sessionToken) throw new ApiError("Team activation did not create a secure mobile session.", 502);
+    await saveSessionToken(response.sessionToken);
+    setUser(response.user);
+    setInitializationError(null);
+    return response.user;
+  }, []);
+
+  const changeEmail = useCallback(async (email: string, currentPassword: string) => {
+    const response = await mobileApi.request<{ message?: string }>("/auth/me", {
+      method: "PATCH",
+      body: JSON.stringify({ email, currentPassword, client: "mobile" }),
+    });
+    return response.message ?? "Check the new address for a verification link.";
   }, []);
 
   const resendVerification = useCallback(async (email: string) => {
@@ -107,7 +129,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
       method: "POST",
       body: JSON.stringify({ email, client: "mobile" }),
     });
-    return response.message ?? "If the account needs verification, a link has been sent.";
+    return response.message ?? "If the account needs verification, check your inbox. Wait at least 60 seconds before requesting another link.";
   }, []);
 
   const verifyEmail = useCallback(async (token: string) => {
@@ -161,13 +183,15 @@ export function AuthProvider({ children }: PropsWithChildren) {
     initializationError,
     login,
     register,
+    acceptTeamInvitation,
+    changeEmail,
     resendVerification,
     verifyEmail,
     forgotPassword,
     resetPassword,
     logout,
     refresh,
-  }), [user, initializing, initializationError, login, register, resendVerification, verifyEmail, forgotPassword, resetPassword, logout, refresh]);
+  }), [user, initializing, initializationError, login, register, acceptTeamInvitation, changeEmail, resendVerification, verifyEmail, forgotPassword, resetPassword, logout, refresh]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

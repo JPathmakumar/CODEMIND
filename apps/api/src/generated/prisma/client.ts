@@ -47,8 +47,18 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
+ * Model TeamMembership
+ * 
+ */
+export type TeamMembership = Prisma.TeamMembershipModel
+/**
+ * Model TeamInvitation
+ * 
+ */
+export type TeamInvitation = Prisma.TeamInvitationModel
+/**
  * Model AccountSettings
- *
+ * 
  */
 export type AccountSettings = Prisma.AccountSettingsModel
 /**
@@ -71,6 +81,16 @@ export type Session = Prisma.SessionModel
  * 
  */
 export type EmailToken = Prisma.EmailTokenModel
+/**
+ * Model AuditEvent
+ * 
+ */
+export type AuditEvent = Prisma.AuditEventModel
+/**
+ * Model AIRequest
+ * 
+ */
+export type AIRequest = Prisma.AIRequestModel
 /**
  * Model Repository
  * 

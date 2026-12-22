@@ -31,7 +31,7 @@ export default function VerifyEmailScreen() {
   return (
     <Page>
       <Brand />
-      <PageHeading title="Verify your email" detail="CODEMIND is confirming your existing account." />
+      <PageHeading title="Verify your email" detail="CODEMIND is confirming this secure email link." />
       {busy ? <ActivityIndicator color={colors.primary} /> : null}
       {error ? <Notice tone="error">{error}</Notice> : null}
       {error ? <ActionButton title="Return to sign in" onPress={() => router.replace("/login")} /> : null}

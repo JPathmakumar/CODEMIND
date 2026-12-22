@@ -8,7 +8,8 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate deploy"
+    "db:migrate": "prisma migrate deploy",
+    "admin:bootstrap": "tsx src/scripts/bootstrap-super-admin.ts"
   },
   "devDependencies": {
     "@types/babel__traverse": "^7.28.0",

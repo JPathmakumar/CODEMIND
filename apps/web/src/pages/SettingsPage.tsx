@@ -4,7 +4,7 @@ import {
   Activity, Bell, BrainCircuit, Check, ChevronDown, ChevronRight, Code2, CreditCard,
   Download, Eye, EyeOff, KeyRound, LockKeyhole, Menu, Palette, Shield, Trash2, UserRound, X,
 } from "lucide-react";
-import { authRequest, useAuth } from "../auth/AuthContext";
+import { authRequest } from "../auth/AuthContext";
 import {
   accountSettingsRequest, applyThemePreference, currentThemePreference,
   type SettingsProfile, type SettingsSnapshot, type ThemePreference,
@@ -61,7 +61,6 @@ function ProfileAvatar({ profile }: { profile: SettingsProfile }) {
 export default function SettingsPage() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { refresh } = useAuth();
   const section = selectedSection(location.pathname);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [snapshot, setSnapshot] = useState<SettingsSnapshot | null>(null);
@@ -84,6 +83,7 @@ export default function SettingsPage() {
   const [notice, setNotice] = useState(() => new URLSearchParams(window.location.search).get("github") === "connected" ? "GitHub account connected successfully." : "");
   const [profileForm, setProfileForm] = useState({ displayName: "", username: "", avatarUrl: "", bio: "" });
   const [email, setEmail] = useState("");
+  const [emailPassword, setEmailPassword] = useState("");
   const [theme, setTheme] = useState<ThemePreference>(() => currentThemePreference());
   const [editorPreferences, setEditorPreferences] = useState<EditorPreferences>(defaultEditorPreferences);
   const [sessions, setSessions] = useState<ActiveSession[] | null>(null);
@@ -212,10 +212,10 @@ export default function SettingsPage() {
     try {
       const result = await authRequest<{ message: string }>("/me", {
         method: "PATCH",
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, currentPassword: emailPassword }),
       });
-      navigate("/login", { replace: true, state: { message: result.message } });
-      await refresh();
+      setNotice(result.message);
+      setEmailPassword("");
     } catch (error) { setPageError(messageFrom(error, "Unable to update email.")); }
     finally { setBusy(false); }
   }
@@ -454,9 +454,10 @@ export default function SettingsPage() {
             <div className="settings-form-actions">{profileDirty && <span>Unsaved changes</span>}<button type="button" className="settings-button settings-button-secondary" disabled={!profileDirty || busy} onClick={cancelProfile}>Cancel</button><button className="settings-button settings-button-primary" disabled={!profileDirty || busy}>{busy ? "Saving…" : "Save changes"}</button></div>
           </form>
           <form className="settings-card settings-form" onSubmit={(event) => void updateEmail(event)}>
-            <div><h3>Email address</h3><p>Changing your email requires verification. You will be signed out until you verify the new address.</p></div>
+            <div><h3>Email address</h3><p>Your current email remains active until you verify the new address.</p></div>
             <label>Email address<input type="email" autoComplete="email" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} /></label>
-            <div className="settings-form-actions"><span>{profile.emailVerifiedAt ? "Verified address" : "Verification pending"}</span><button className="settings-button settings-button-primary" disabled={busy || email.trim().toLowerCase() === profile.email.toLowerCase()}>{busy ? "Updating…" : "Update email"}</button></div>
+            <label>Current password<input type="password" autoComplete="current-password" required maxLength={128} value={emailPassword} onChange={(event) => setEmailPassword(event.target.value)} /></label>
+            <div className="settings-form-actions"><span>{profile.emailVerifiedAt ? "Verified address" : "Verification pending"}</span><button className="settings-button settings-button-primary" disabled={busy || email.trim().toLowerCase() === profile.email.toLowerCase()}>{busy ? "Sending…" : "Request email change"}</button></div>
           </form>
         </div>}
 

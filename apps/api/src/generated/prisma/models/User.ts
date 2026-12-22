@@ -27,6 +27,8 @@ export type AggregateUser = {
 export type UserMinAggregateOutputType = {
   id: string | null
   email: string | null
+  role: $Enums.UserRole | null
+  status: $Enums.UserStatus | null
   passwordHash: string | null
   displayName: string | null
   username: string | null
@@ -40,6 +42,8 @@ export type UserMinAggregateOutputType = {
 export type UserMaxAggregateOutputType = {
   id: string | null
   email: string | null
+  role: $Enums.UserRole | null
+  status: $Enums.UserStatus | null
   passwordHash: string | null
   displayName: string | null
   username: string | null
@@ -53,6 +57,8 @@ export type UserMaxAggregateOutputType = {
 export type UserCountAggregateOutputType = {
   id: number
   email: number
+  role: number
+  status: number
   passwordHash: number
   displayName: number
   username: number
@@ -68,6 +74,8 @@ export type UserCountAggregateOutputType = {
 export type UserMinAggregateInputType = {
   id?: true
   email?: true
+  role?: true
+  status?: true
   passwordHash?: true
   displayName?: true
   username?: true
@@ -81,6 +89,8 @@ export type UserMinAggregateInputType = {
 export type UserMaxAggregateInputType = {
   id?: true
   email?: true
+  role?: true
+  status?: true
   passwordHash?: true
   displayName?: true
   username?: true
@@ -94,6 +104,8 @@ export type UserMaxAggregateInputType = {
 export type UserCountAggregateInputType = {
   id?: true
   email?: true
+  role?: true
+  status?: true
   passwordHash?: true
   displayName?: true
   username?: true
@@ -180,6 +192,8 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type UserGroupByOutputType = {
   id: string
   email: string
+  role: $Enums.UserRole
+  status: $Enums.UserStatus
   passwordHash: string | null
   displayName: string | null
   username: string | null
@@ -214,6 +228,8 @@ export type UserWhereInput = {
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   id?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
+  role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   displayName?: Prisma.StringNullableFilter<"User"> | string | null
   username?: Prisma.StringNullableFilter<"User"> | string | null
@@ -230,11 +246,19 @@ export type UserWhereInput = {
   githubConnection?: Prisma.XOR<Prisma.GitHubConnectionNullableScalarRelationFilter, Prisma.GitHubConnectionWhereInput> | null
   netlifyConnection?: Prisma.XOR<Prisma.NetlifyConnectionNullableScalarRelationFilter, Prisma.NetlifyConnectionWhereInput> | null
   accountSettings?: Prisma.XOR<Prisma.AccountSettingsNullableScalarRelationFilter, Prisma.AccountSettingsWhereInput> | null
+  auditEvents?: Prisma.AuditEventListRelationFilter
+  auditTargets?: Prisma.AuditEventListRelationFilter
+  aiRequests?: Prisma.AIRequestListRelationFilter
+  teamMembership?: Prisma.XOR<Prisma.TeamMembershipNullableScalarRelationFilter, Prisma.TeamMembershipWhereInput> | null
+  createdTeamInvitations?: Prisma.TeamInvitationListRelationFilter
+  acceptedTeamInvitations?: Prisma.TeamInvitationListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   displayName?: Prisma.SortOrderInput | Prisma.SortOrder
   username?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -251,6 +275,12 @@ export type UserOrderByWithRelationInput = {
   githubConnection?: Prisma.GitHubConnectionOrderByWithRelationInput
   netlifyConnection?: Prisma.NetlifyConnectionOrderByWithRelationInput
   accountSettings?: Prisma.AccountSettingsOrderByWithRelationInput
+  auditEvents?: Prisma.AuditEventOrderByRelationAggregateInput
+  auditTargets?: Prisma.AuditEventOrderByRelationAggregateInput
+  aiRequests?: Prisma.AIRequestOrderByRelationAggregateInput
+  teamMembership?: Prisma.TeamMembershipOrderByWithRelationInput
+  createdTeamInvitations?: Prisma.TeamInvitationOrderByRelationAggregateInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -260,6 +290,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
+  role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   displayName?: Prisma.StringNullableFilter<"User"> | string | null
   avatarUrl?: Prisma.StringNullableFilter<"User"> | string | null
@@ -275,11 +307,19 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   githubConnection?: Prisma.XOR<Prisma.GitHubConnectionNullableScalarRelationFilter, Prisma.GitHubConnectionWhereInput> | null
   netlifyConnection?: Prisma.XOR<Prisma.NetlifyConnectionNullableScalarRelationFilter, Prisma.NetlifyConnectionWhereInput> | null
   accountSettings?: Prisma.XOR<Prisma.AccountSettingsNullableScalarRelationFilter, Prisma.AccountSettingsWhereInput> | null
+  auditEvents?: Prisma.AuditEventListRelationFilter
+  auditTargets?: Prisma.AuditEventListRelationFilter
+  aiRequests?: Prisma.AIRequestListRelationFilter
+  teamMembership?: Prisma.XOR<Prisma.TeamMembershipNullableScalarRelationFilter, Prisma.TeamMembershipWhereInput> | null
+  createdTeamInvitations?: Prisma.TeamInvitationListRelationFilter
+  acceptedTeamInvitations?: Prisma.TeamInvitationListRelationFilter
 }, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   displayName?: Prisma.SortOrderInput | Prisma.SortOrder
   username?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -299,6 +339,8 @@ export type UserScalarWhereWithAggregatesInput = {
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
+  role?: Prisma.EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
+  status?: Prisma.EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
   passwordHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   displayName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   username?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
@@ -312,6 +354,8 @@ export type UserScalarWhereWithAggregatesInput = {
 export type UserCreateInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -328,11 +372,19 @@ export type UserCreateInput = {
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -349,11 +401,19 @@ export type UserUncheckedCreateInput = {
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -370,11 +430,19 @@ export type UserUpdateInput = {
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -391,11 +459,19 @@ export type UserUncheckedUpdateInput = {
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserCreateManyInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -409,6 +485,8 @@ export type UserCreateManyInput = {
 export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -422,6 +500,8 @@ export type UserUpdateManyMutationInput = {
 export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -435,6 +515,8 @@ export type UserUncheckedUpdateManyInput = {
 export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   username?: Prisma.SortOrder
@@ -448,6 +530,8 @@ export type UserCountOrderByAggregateInput = {
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   username?: Prisma.SortOrder
@@ -461,6 +545,8 @@ export type UserMaxOrderByAggregateInput = {
 export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
   username?: Prisma.SortOrder
@@ -485,6 +571,14 @@ export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
+export type EnumUserRoleFieldUpdateOperationsInput = {
+  set?: $Enums.UserRole
+}
+
+export type EnumUserStatusFieldUpdateOperationsInput = {
+  set?: $Enums.UserStatus
+}
+
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
@@ -495,6 +589,52 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type UserCreateNestedOneWithoutTeamMembershipInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeamMembershipInput, Prisma.UserUncheckedCreateWithoutTeamMembershipInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeamMembershipInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTeamMembershipNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTeamMembershipInput, Prisma.UserUncheckedCreateWithoutTeamMembershipInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeamMembershipInput
+  upsert?: Prisma.UserUpsertWithoutTeamMembershipInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeamMembershipInput, Prisma.UserUpdateWithoutTeamMembershipInput>, Prisma.UserUncheckedUpdateWithoutTeamMembershipInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedTeamInvitationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedTeamInvitationsInput, Prisma.UserUncheckedCreateWithoutCreatedTeamInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedTeamInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAcceptedTeamInvitationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAcceptedTeamInvitationsInput, Prisma.UserUncheckedCreateWithoutAcceptedTeamInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAcceptedTeamInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCreatedTeamInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedTeamInvitationsInput, Prisma.UserUncheckedCreateWithoutCreatedTeamInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedTeamInvitationsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedTeamInvitationsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedTeamInvitationsInput, Prisma.UserUpdateWithoutCreatedTeamInvitationsInput>, Prisma.UserUncheckedUpdateWithoutCreatedTeamInvitationsInput>
+}
+
+export type UserUpdateOneWithoutAcceptedTeamInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAcceptedTeamInvitationsInput, Prisma.UserUncheckedCreateWithoutAcceptedTeamInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAcceptedTeamInvitationsInput
+  upsert?: Prisma.UserUpsertWithoutAcceptedTeamInvitationsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAcceptedTeamInvitationsInput, Prisma.UserUpdateWithoutAcceptedTeamInvitationsInput>, Prisma.UserUncheckedUpdateWithoutAcceptedTeamInvitationsInput>
 }
 
 export type UserCreateNestedOneWithoutAccountSettingsInput = {
@@ -567,6 +707,54 @@ export type UserUpdateOneRequiredWithoutEmailTokensNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEmailTokensInput, Prisma.UserUpdateWithoutEmailTokensInput>, Prisma.UserUncheckedUpdateWithoutEmailTokensInput>
 }
 
+export type UserCreateNestedOneWithoutAuditEventsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsInput, Prisma.UserUncheckedCreateWithoutAuditEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAuditTargetsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditTargetsInput, Prisma.UserUncheckedCreateWithoutAuditTargetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditTargetsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAuditEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsInput, Prisma.UserUncheckedCreateWithoutAuditEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditEventsInput
+  upsert?: Prisma.UserUpsertWithoutAuditEventsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditEventsInput, Prisma.UserUpdateWithoutAuditEventsInput>, Prisma.UserUncheckedUpdateWithoutAuditEventsInput>
+}
+
+export type UserUpdateOneWithoutAuditTargetsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditTargetsInput, Prisma.UserUncheckedCreateWithoutAuditTargetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditTargetsInput
+  upsert?: Prisma.UserUpsertWithoutAuditTargetsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditTargetsInput, Prisma.UserUpdateWithoutAuditTargetsInput>, Prisma.UserUncheckedUpdateWithoutAuditTargetsInput>
+}
+
+export type UserCreateNestedOneWithoutAiRequestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiRequestsInput, Prisma.UserUncheckedCreateWithoutAiRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAiRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiRequestsInput, Prisma.UserUncheckedCreateWithoutAiRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiRequestsInput
+  upsert?: Prisma.UserUpsertWithoutAiRequestsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAiRequestsInput, Prisma.UserUpdateWithoutAiRequestsInput>, Prisma.UserUncheckedUpdateWithoutAiRequestsInput>
+}
+
 export type UserCreateNestedOneWithoutRepositoriesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutRepositoriesInput, Prisma.UserUncheckedCreateWithoutRepositoriesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutRepositoriesInput
@@ -613,9 +801,11 @@ export type UserUpdateOneWithoutConversationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutConversationsInput, Prisma.UserUpdateWithoutConversationsInput>, Prisma.UserUncheckedUpdateWithoutConversationsInput>
 }
 
-export type UserCreateWithoutAccountSettingsInput = {
+export type UserCreateWithoutTeamMembershipInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -631,11 +821,19 @@ export type UserCreateWithoutAccountSettingsInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
-export type UserUncheckedCreateWithoutAccountSettingsInput = {
+export type UserUncheckedCreateWithoutTeamMembershipInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -651,6 +849,396 @@ export type UserUncheckedCreateWithoutAccountSettingsInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutTeamMembershipInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeamMembershipInput, Prisma.UserUncheckedCreateWithoutTeamMembershipInput>
+}
+
+export type UserUpsertWithoutTeamMembershipInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTeamMembershipInput, Prisma.UserUncheckedUpdateWithoutTeamMembershipInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTeamMembershipInput, Prisma.UserUncheckedCreateWithoutTeamMembershipInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTeamMembershipInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTeamMembershipInput, Prisma.UserUncheckedUpdateWithoutTeamMembershipInput>
+}
+
+export type UserUpdateWithoutTeamMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTeamMembershipInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserCreateWithoutCreatedTeamInvitationsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedTeamInvitationsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedTeamInvitationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedTeamInvitationsInput, Prisma.UserUncheckedCreateWithoutCreatedTeamInvitationsInput>
+}
+
+export type UserCreateWithoutAcceptedTeamInvitationsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutAcceptedTeamInvitationsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutAcceptedTeamInvitationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAcceptedTeamInvitationsInput, Prisma.UserUncheckedCreateWithoutAcceptedTeamInvitationsInput>
+}
+
+export type UserUpsertWithoutCreatedTeamInvitationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedTeamInvitationsInput, Prisma.UserUncheckedUpdateWithoutCreatedTeamInvitationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedTeamInvitationsInput, Prisma.UserUncheckedCreateWithoutCreatedTeamInvitationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedTeamInvitationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedTeamInvitationsInput, Prisma.UserUncheckedUpdateWithoutCreatedTeamInvitationsInput>
+}
+
+export type UserUpdateWithoutCreatedTeamInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedTeamInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUpsertWithoutAcceptedTeamInvitationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAcceptedTeamInvitationsInput, Prisma.UserUncheckedUpdateWithoutAcceptedTeamInvitationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAcceptedTeamInvitationsInput, Prisma.UserUncheckedCreateWithoutAcceptedTeamInvitationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAcceptedTeamInvitationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAcceptedTeamInvitationsInput, Prisma.UserUncheckedUpdateWithoutAcceptedTeamInvitationsInput>
+}
+
+export type UserUpdateWithoutAcceptedTeamInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAcceptedTeamInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutAccountSettingsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutAccountSettingsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountSettingsInput = {
@@ -672,6 +1260,8 @@ export type UserUpdateToOneWithWhereWithoutAccountSettingsInput = {
 export type UserUpdateWithoutAccountSettingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -687,11 +1277,19 @@ export type UserUpdateWithoutAccountSettingsInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountSettingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -707,11 +1305,19 @@ export type UserUncheckedUpdateWithoutAccountSettingsInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserCreateWithoutGithubConnectionInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -727,11 +1333,19 @@ export type UserCreateWithoutGithubConnectionInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateWithoutGithubConnectionInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -747,6 +1361,12 @@ export type UserUncheckedCreateWithoutGithubConnectionInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserCreateOrConnectWithoutGithubConnectionInput = {
@@ -768,6 +1388,8 @@ export type UserUpdateToOneWithWhereWithoutGithubConnectionInput = {
 export type UserUpdateWithoutGithubConnectionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -783,11 +1405,19 @@ export type UserUpdateWithoutGithubConnectionInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGithubConnectionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -803,11 +1433,19 @@ export type UserUncheckedUpdateWithoutGithubConnectionInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserCreateWithoutNetlifyConnectionInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -823,11 +1461,19 @@ export type UserCreateWithoutNetlifyConnectionInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateWithoutNetlifyConnectionInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -843,6 +1489,12 @@ export type UserUncheckedCreateWithoutNetlifyConnectionInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserCreateOrConnectWithoutNetlifyConnectionInput = {
@@ -864,6 +1516,8 @@ export type UserUpdateToOneWithWhereWithoutNetlifyConnectionInput = {
 export type UserUpdateWithoutNetlifyConnectionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -879,11 +1533,19 @@ export type UserUpdateWithoutNetlifyConnectionInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNetlifyConnectionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -899,11 +1561,19 @@ export type UserUncheckedUpdateWithoutNetlifyConnectionInput = {
   ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -919,11 +1589,19 @@ export type UserCreateWithoutSessionsInput = {
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -939,6 +1617,12 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -960,6 +1644,8 @@ export type UserUpdateToOneWithWhereWithoutSessionsInput = {
 export type UserUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -975,11 +1661,19 @@ export type UserUpdateWithoutSessionsInput = {
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -995,11 +1689,19 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserCreateWithoutEmailTokensInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -1015,11 +1717,19 @@ export type UserCreateWithoutEmailTokensInput = {
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateWithoutEmailTokensInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -1035,6 +1745,12 @@ export type UserUncheckedCreateWithoutEmailTokensInput = {
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserCreateOrConnectWithoutEmailTokensInput = {
@@ -1056,6 +1772,8 @@ export type UserUpdateToOneWithWhereWithoutEmailTokensInput = {
 export type UserUpdateWithoutEmailTokensInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1071,11 +1789,19 @@ export type UserUpdateWithoutEmailTokensInput = {
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailTokensInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1091,11 +1817,403 @@ export type UserUncheckedUpdateWithoutEmailTokensInput = {
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserCreateWithoutAuditEventsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutAuditEventsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutAuditEventsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsInput, Prisma.UserUncheckedCreateWithoutAuditEventsInput>
+}
+
+export type UserCreateWithoutAuditTargetsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutAuditTargetsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutAuditTargetsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditTargetsInput, Prisma.UserUncheckedCreateWithoutAuditTargetsInput>
+}
+
+export type UserUpsertWithoutAuditEventsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuditEventsInput, Prisma.UserUncheckedUpdateWithoutAuditEventsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsInput, Prisma.UserUncheckedCreateWithoutAuditEventsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuditEventsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuditEventsInput, Prisma.UserUncheckedUpdateWithoutAuditEventsInput>
+}
+
+export type UserUpdateWithoutAuditEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuditEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUpsertWithoutAuditTargetsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuditTargetsInput, Prisma.UserUncheckedUpdateWithoutAuditTargetsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditTargetsInput, Prisma.UserUncheckedCreateWithoutAuditTargetsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuditTargetsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuditTargetsInput, Prisma.UserUncheckedUpdateWithoutAuditTargetsInput>
+}
+
+export type UserUpdateWithoutAuditTargetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuditTargetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserCreateWithoutAiRequestsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserUncheckedCreateWithoutAiRequestsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+}
+
+export type UserCreateOrConnectWithoutAiRequestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiRequestsInput, Prisma.UserUncheckedCreateWithoutAiRequestsInput>
+}
+
+export type UserUpsertWithoutAiRequestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAiRequestsInput, Prisma.UserUncheckedUpdateWithoutAiRequestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiRequestsInput, Prisma.UserUncheckedCreateWithoutAiRequestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAiRequestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAiRequestsInput, Prisma.UserUncheckedUpdateWithoutAiRequestsInput>
+}
+
+export type UserUpdateWithoutAiRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAiRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserCreateWithoutRepositoriesInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -1111,11 +2229,19 @@ export type UserCreateWithoutRepositoriesInput = {
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateWithoutRepositoriesInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -1131,6 +2257,12 @@ export type UserUncheckedCreateWithoutRepositoriesInput = {
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserCreateOrConnectWithoutRepositoriesInput = {
@@ -1152,6 +2284,8 @@ export type UserUpdateToOneWithWhereWithoutRepositoriesInput = {
 export type UserUpdateWithoutRepositoriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1167,11 +2301,19 @@ export type UserUpdateWithoutRepositoriesInput = {
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRepositoriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1187,11 +2329,19 @@ export type UserUncheckedUpdateWithoutRepositoriesInput = {
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserCreateWithoutIdeWorkspacesInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -1207,11 +2357,19 @@ export type UserCreateWithoutIdeWorkspacesInput = {
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateWithoutIdeWorkspacesInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -1227,6 +2385,12 @@ export type UserUncheckedCreateWithoutIdeWorkspacesInput = {
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserCreateOrConnectWithoutIdeWorkspacesInput = {
@@ -1248,6 +2412,8 @@ export type UserUpdateToOneWithWhereWithoutIdeWorkspacesInput = {
 export type UserUpdateWithoutIdeWorkspacesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1263,11 +2429,19 @@ export type UserUpdateWithoutIdeWorkspacesInput = {
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIdeWorkspacesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1283,11 +2457,19 @@ export type UserUncheckedUpdateWithoutIdeWorkspacesInput = {
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserCreateWithoutConversationsInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -1303,11 +2485,19 @@ export type UserCreateWithoutConversationsInput = {
   githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserUncheckedCreateWithoutConversationsInput = {
   id?: string
   email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
   passwordHash?: string | null
   displayName?: string | null
   username?: string | null
@@ -1323,6 +2513,12 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
   accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
 }
 
 export type UserCreateOrConnectWithoutConversationsInput = {
@@ -1344,6 +2540,8 @@ export type UserUpdateToOneWithWhereWithoutConversationsInput = {
 export type UserUpdateWithoutConversationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1359,11 +2557,19 @@ export type UserUpdateWithoutConversationsInput = {
   githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1379,6 +2585,12 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
   netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
   accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
 }
 
 
@@ -1392,6 +2604,11 @@ export type UserCountOutputType = {
   repositories: number
   conversations: number
   ideWorkspaces: number
+  auditEvents: number
+  auditTargets: number
+  aiRequests: number
+  createdTeamInvitations: number
+  acceptedTeamInvitations: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1400,6 +2617,11 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   repositories?: boolean | UserCountOutputTypeCountRepositoriesArgs
   conversations?: boolean | UserCountOutputTypeCountConversationsArgs
   ideWorkspaces?: boolean | UserCountOutputTypeCountIdeWorkspacesArgs
+  auditEvents?: boolean | UserCountOutputTypeCountAuditEventsArgs
+  auditTargets?: boolean | UserCountOutputTypeCountAuditTargetsArgs
+  aiRequests?: boolean | UserCountOutputTypeCountAiRequestsArgs
+  createdTeamInvitations?: boolean | UserCountOutputTypeCountCreatedTeamInvitationsArgs
+  acceptedTeamInvitations?: boolean | UserCountOutputTypeCountAcceptedTeamInvitationsArgs
 }
 
 /**
@@ -1447,10 +2669,47 @@ export type UserCountOutputTypeCountIdeWorkspacesArgs<ExtArgs extends runtime.Ty
   where?: Prisma.IDEWorkspaceWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuditEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditEventWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuditTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditEventWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAiRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AIRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedTeamInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeamInvitationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAcceptedTeamInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeamInvitationWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
+  role?: boolean
+  status?: boolean
   passwordHash?: boolean
   displayName?: boolean
   username?: boolean
@@ -1467,12 +2726,20 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   githubConnection?: boolean | Prisma.User$githubConnectionArgs<ExtArgs>
   netlifyConnection?: boolean | Prisma.User$netlifyConnectionArgs<ExtArgs>
   accountSettings?: boolean | Prisma.User$accountSettingsArgs<ExtArgs>
+  auditEvents?: boolean | Prisma.User$auditEventsArgs<ExtArgs>
+  auditTargets?: boolean | Prisma.User$auditTargetsArgs<ExtArgs>
+  aiRequests?: boolean | Prisma.User$aiRequestsArgs<ExtArgs>
+  teamMembership?: boolean | Prisma.User$teamMembershipArgs<ExtArgs>
+  createdTeamInvitations?: boolean | Prisma.User$createdTeamInvitationsArgs<ExtArgs>
+  acceptedTeamInvitations?: boolean | Prisma.User$acceptedTeamInvitationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
+  role?: boolean
+  status?: boolean
   passwordHash?: boolean
   displayName?: boolean
   username?: boolean
@@ -1486,6 +2753,8 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
+  role?: boolean
+  status?: boolean
   passwordHash?: boolean
   displayName?: boolean
   username?: boolean
@@ -1499,6 +2768,8 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type UserSelectScalar = {
   id?: boolean
   email?: boolean
+  role?: boolean
+  status?: boolean
   passwordHash?: boolean
   displayName?: boolean
   username?: boolean
@@ -1509,7 +2780,7 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "displayName" | "username" | "avatarUrl" | "bio" | "emailVerifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "role" | "status" | "passwordHash" | "displayName" | "username" | "avatarUrl" | "bio" | "emailVerifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   emailTokens?: boolean | Prisma.User$emailTokensArgs<ExtArgs>
@@ -1519,6 +2790,12 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   githubConnection?: boolean | Prisma.User$githubConnectionArgs<ExtArgs>
   netlifyConnection?: boolean | Prisma.User$netlifyConnectionArgs<ExtArgs>
   accountSettings?: boolean | Prisma.User$accountSettingsArgs<ExtArgs>
+  auditEvents?: boolean | Prisma.User$auditEventsArgs<ExtArgs>
+  auditTargets?: boolean | Prisma.User$auditTargetsArgs<ExtArgs>
+  aiRequests?: boolean | Prisma.User$aiRequestsArgs<ExtArgs>
+  teamMembership?: boolean | Prisma.User$teamMembershipArgs<ExtArgs>
+  createdTeamInvitations?: boolean | Prisma.User$createdTeamInvitationsArgs<ExtArgs>
+  acceptedTeamInvitations?: boolean | Prisma.User$acceptedTeamInvitationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1535,10 +2812,18 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     githubConnection: Prisma.$GitHubConnectionPayload<ExtArgs> | null
     netlifyConnection: Prisma.$NetlifyConnectionPayload<ExtArgs> | null
     accountSettings: Prisma.$AccountSettingsPayload<ExtArgs> | null
+    auditEvents: Prisma.$AuditEventPayload<ExtArgs>[]
+    auditTargets: Prisma.$AuditEventPayload<ExtArgs>[]
+    aiRequests: Prisma.$AIRequestPayload<ExtArgs>[]
+    teamMembership: Prisma.$TeamMembershipPayload<ExtArgs> | null
+    createdTeamInvitations: Prisma.$TeamInvitationPayload<ExtArgs>[]
+    acceptedTeamInvitations: Prisma.$TeamInvitationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     email: string
+    role: $Enums.UserRole
+    status: $Enums.UserStatus
     passwordHash: string | null
     displayName: string | null
     username: string | null
@@ -1949,6 +3234,12 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   githubConnection<T extends Prisma.User$githubConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$githubConnectionArgs<ExtArgs>>): Prisma.Prisma__GitHubConnectionClient<runtime.Types.Result.GetResult<Prisma.$GitHubConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   netlifyConnection<T extends Prisma.User$netlifyConnectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$netlifyConnectionArgs<ExtArgs>>): Prisma.Prisma__NetlifyConnectionClient<runtime.Types.Result.GetResult<Prisma.$NetlifyConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   accountSettings<T extends Prisma.User$accountSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountSettingsArgs<ExtArgs>>): Prisma.Prisma__AccountSettingsClient<runtime.Types.Result.GetResult<Prisma.$AccountSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  auditEvents<T extends Prisma.User$auditEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditTargets<T extends Prisma.User$auditTargetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditTargetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  aiRequests<T extends Prisma.User$aiRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aiRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  teamMembership<T extends Prisma.User$teamMembershipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teamMembershipArgs<ExtArgs>>): Prisma.Prisma__TeamMembershipClient<runtime.Types.Result.GetResult<Prisma.$TeamMembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  createdTeamInvitations<T extends Prisma.User$createdTeamInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdTeamInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  acceptedTeamInvitations<T extends Prisma.User$acceptedTeamInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$acceptedTeamInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1980,6 +3271,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
+  readonly role: Prisma.FieldRef<"User", 'UserRole'>
+  readonly status: Prisma.FieldRef<"User", 'UserStatus'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly displayName: Prisma.FieldRef<"User", 'String'>
   readonly username: Prisma.FieldRef<"User", 'String'>
@@ -2555,6 +3848,145 @@ export type User$accountSettingsArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   include?: Prisma.AccountSettingsInclude<ExtArgs> | null
   where?: Prisma.AccountSettingsWhereInput
+}
+
+/**
+ * User.auditEvents
+ */
+export type User$auditEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditEvent
+   */
+  select?: Prisma.AuditEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditEvent
+   */
+  omit?: Prisma.AuditEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditEventInclude<ExtArgs> | null
+  where?: Prisma.AuditEventWhereInput
+  orderBy?: Prisma.AuditEventOrderByWithRelationInput | Prisma.AuditEventOrderByWithRelationInput[]
+  cursor?: Prisma.AuditEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditEventScalarFieldEnum | Prisma.AuditEventScalarFieldEnum[]
+}
+
+/**
+ * User.auditTargets
+ */
+export type User$auditTargetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditEvent
+   */
+  select?: Prisma.AuditEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditEvent
+   */
+  omit?: Prisma.AuditEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditEventInclude<ExtArgs> | null
+  where?: Prisma.AuditEventWhereInput
+  orderBy?: Prisma.AuditEventOrderByWithRelationInput | Prisma.AuditEventOrderByWithRelationInput[]
+  cursor?: Prisma.AuditEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditEventScalarFieldEnum | Prisma.AuditEventScalarFieldEnum[]
+}
+
+/**
+ * User.aiRequests
+ */
+export type User$aiRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AIRequest
+   */
+  select?: Prisma.AIRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AIRequest
+   */
+  omit?: Prisma.AIRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AIRequestInclude<ExtArgs> | null
+  where?: Prisma.AIRequestWhereInput
+  orderBy?: Prisma.AIRequestOrderByWithRelationInput | Prisma.AIRequestOrderByWithRelationInput[]
+  cursor?: Prisma.AIRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AIRequestScalarFieldEnum | Prisma.AIRequestScalarFieldEnum[]
+}
+
+/**
+ * User.teamMembership
+ */
+export type User$teamMembershipArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeamMembership
+   */
+  select?: Prisma.TeamMembershipSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeamMembership
+   */
+  omit?: Prisma.TeamMembershipOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeamMembershipInclude<ExtArgs> | null
+  where?: Prisma.TeamMembershipWhereInput
+}
+
+/**
+ * User.createdTeamInvitations
+ */
+export type User$createdTeamInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeamInvitation
+   */
+  select?: Prisma.TeamInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeamInvitation
+   */
+  omit?: Prisma.TeamInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeamInvitationInclude<ExtArgs> | null
+  where?: Prisma.TeamInvitationWhereInput
+  orderBy?: Prisma.TeamInvitationOrderByWithRelationInput | Prisma.TeamInvitationOrderByWithRelationInput[]
+  cursor?: Prisma.TeamInvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeamInvitationScalarFieldEnum | Prisma.TeamInvitationScalarFieldEnum[]
+}
+
+/**
+ * User.acceptedTeamInvitations
+ */
+export type User$acceptedTeamInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeamInvitation
+   */
+  select?: Prisma.TeamInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeamInvitation
+   */
+  omit?: Prisma.TeamInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeamInvitationInclude<ExtArgs> | null
+  where?: Prisma.TeamInvitationWhereInput
+  orderBy?: Prisma.TeamInvitationOrderByWithRelationInput | Prisma.TeamInvitationOrderByWithRelationInput[]
+  cursor?: Prisma.TeamInvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeamInvitationScalarFieldEnum | Prisma.TeamInvitationScalarFieldEnum[]
 }
 
 /**

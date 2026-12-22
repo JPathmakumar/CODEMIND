@@ -8,6 +8,7 @@ import { useTheme } from "../src/theme/ThemeProvider";
 export default function SignupScreen() {
   const { register } = useAuth();
   const { colors } = useTheme();
+  const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -29,7 +30,7 @@ export default function SignupScreen() {
 
     setBusy(true);
     try {
-      setMessage(await register(email.trim().toLowerCase(), password));
+      setMessage(await register(displayName.trim(), email.trim().toLowerCase(), password));
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Unable to create your account.");
     } finally {
@@ -54,6 +55,14 @@ export default function SignupScreen() {
       <Brand />
       <PageHeading title="Create your account" detail="Use the same CODEMIND account across the web platform and mobile app." />
       {error ? <Notice tone="error">{error}</Notice> : null}
+      <TextField
+        label="Name"
+        value={displayName}
+        onChangeText={setDisplayName}
+        autoComplete="name"
+        textContentType="name"
+        maxLength={80}
+      />
       <TextField
         label="Email"
         value={email}
@@ -81,7 +90,7 @@ export default function SignupScreen() {
         textContentType="newPassword"
         onSubmitEditing={() => void submit()}
       />
-      <ActionButton title={busy ? "Creating account…" : "Create account"} disabled={busy || !email || !password || !confirmPassword} onPress={() => void submit()} />
+      <ActionButton title={busy ? "Creating account…" : "Create account"} disabled={busy || !displayName.trim() || !email || !password || !confirmPassword} onPress={() => void submit()} />
       {busy ? <ActivityIndicator color={colors.primary} /> : null}
       <View style={{ flexDirection: "row", justifyContent: "center", gap: 5, paddingTop: 8 }}>
         <Text style={{ color: colors.muted }}>Already have an account?</Text>
