@@ -2,10 +2,10 @@ import { lstat, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Sandbox } from "@vercel/sandbox";
-import { prisma } from "../lib/prisma.js";
-import { isWorkspaceExcludedPath } from "../utils/ide-workspace-sync.js";
+import { prisma } from "../../lib/prisma.js";
+import { isWorkspaceExcludedPath } from "../../utils/ide-workspace-sync.js";
 
-const repositoryStorage = fileURLToPath(new URL("../../storage/repositories/", import.meta.url));
+const repositoryStorage = fileURLToPath(new URL("../../../storage/repositories/", import.meta.url));
 const MAX_FILES = 4000;
 const MAX_TOTAL_BYTES = 25 * 1024 * 1024;
 const MAX_FILE_BYTES = 2 * 1024 * 1024;

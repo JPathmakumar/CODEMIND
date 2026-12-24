@@ -48,6 +48,17 @@ Native GitHub linking opens the existing GitHub OAuth flow in a browser session.
 
 For production, set API `MOBILE_ORIGIN` to the exact value of `EXPO_PUBLIC_APP_ORIGIN`. The API separately allows the native write origin; web cookie and OAuth behavior remain unchanged.
 
+## Optional Supabase configuration
+
+Supabase does not replace CODEMIND authentication. Add only the public Project URL and anon key to `apps/mobile/.env`:
+
+```dotenv
+EXPO_PUBLIC_SUPABASE_URL=
+EXPO_PUBLIC_SUPABASE_ANON_KEY=
+```
+
+Restart Expo after editing the file. The app initializes one public client only through `src/api/supabase.ts`, and protected data remains on the CODEMIND API. If credentials are absent or invalid, the app keeps CODEMIND login and API behavior available. Never add `SUPABASE_SERVICE_ROLE_KEY` to Expo variables. See [SUPABASE_SETUP.md](../../SUPABASE_SETUP.md).
+
 ## Implemented mobile features
 
 - Login, registration, email verification, password reset, session restoration, and logout.
@@ -71,6 +82,6 @@ To prepare a separate staging environment:
 3. Keep the existing Prisma schema and CODEMIND API authorization. Do not enable Supabase Auth or expose tables directly to the mobile application. Verify schema compatibility and take a verified backup before any separately approved data migration or database cutover.
 4. The current API does not consume `DIRECT_URL`; there is no dedicated Prisma CLI connection configuration in this workspace. Do not assume that setting it alone configures migrations.
 5. Supabase Storage is not enabled: workspaces are persisted in the existing database and GitHub source copies are stored by the API. Moving either is a data migration and needs a separately approved plan and backup. Realtime is also intentionally not enabled because no safe, necessary private-data channel exists yet.
-6. `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` are documented as optional future public-client values, but the current app does not consume them. Never put `SUPABASE_SERVICE_ROLE_KEY`, database credentials, AI keys, or GitHub tokens in the mobile app.
+6. `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` are optional public-client values. The app initializes them through `src/api/supabase.ts`, but never treats Supabase as the CODEMIND login authority. Never put `SUPABASE_SERVICE_ROLE_KEY`, database credentials, AI keys, or GitHub tokens in the mobile app.
 
 No migration, production database switch, Storage upload, or Realtime publication is performed by this app setup.

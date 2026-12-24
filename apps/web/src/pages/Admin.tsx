@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../auth/useAuth";
 import MembersPanel from "./MembersPanel";
 import "./Admin.css";
 
@@ -14,7 +14,12 @@ type Overview = {
   nexusUsage: number;
   apiRequestVolume: number | null;
   uptimeSeconds: number;
-  health: { api: string; database: string; databaseResponseTimeMs: number | null };
+  health: {
+    api: string;
+    database: string;
+    databaseResponseTimeMs: number | null;
+    supabase?: { status: string; detail: string; serviceRoleConfigured: boolean };
+  };
   recentAdministratorActivity: AuditEvent[];
 };
 type AdminUser = {
@@ -186,7 +191,7 @@ export default function AdminPage() {
         <article><span>Projects</span><strong>{overview.projects.total}</strong><small>{overview.projects.active} active workspaces</small></article>
         <article><span>NEXUS AI requests</span><strong>{overview.aiRequests}</strong><small>Measured from recorded requests</small></article>
       </div>
-      <div className="admin-panel"><h2>System status</h2><p>API: <b>{overview.health.api}</b> · Database: <b>{overview.health.database}</b>{overview.health.databaseResponseTimeMs !== null && ` · ${overview.health.databaseResponseTimeMs} ms`}</p><p>Uptime: {Math.floor(overview.uptimeSeconds / 3600)}h · API request volume: {overview.apiRequestVolume ?? "not collected"}</p></div>
+      <div className="admin-panel"><h2>System status</h2><p>API: <b>{overview.health.api}</b> · Database: <b>{overview.health.database}</b>{overview.health.databaseResponseTimeMs !== null && ` · ${overview.health.databaseResponseTimeMs} ms`}</p><p>Supabase: <b>{overview.health.supabase?.status ?? "not_reported"}</b>{overview.health.supabase?.detail ? ` · ${overview.health.supabase.detail}` : ""}</p><p>Uptime: {Math.floor(overview.uptimeSeconds / 3600)}h · API request volume: {overview.apiRequestVolume ?? "not collected"}</p></div>
       <div className="admin-panel"><h2>Recent administrator activity</h2><AuditList events={overview.recentAdministratorActivity} /></div>
     </div>}
     {tab === "sessions" && <div className="admin-panel">

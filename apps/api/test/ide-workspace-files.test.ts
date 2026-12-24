@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { workspaceDirectoryPage } from "../src/services/ide-workspace-files.service.js";
+import { workspaceDirectoryPage } from "../src/services/workspaces/workspace-directory.service.js";
 
 test("standalone workspace directory pages recursively expose safe files and count nested exclusions", () => {
   const files: Record<string, string> = {

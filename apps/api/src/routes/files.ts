@@ -5,7 +5,7 @@ import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { fileURLToPath } from "node:url";
 import { ownerId } from "../auth.js";
-import { listProjectDirectory, projectDirectoryLimits, searchProjectFiles } from "../services/project-files.service.js";
+import { listProjectDirectory, projectDirectoryLimits, searchProjectFiles } from "../services/storage/file-access.service.js";
 import { isWorkspaceExcludedPath } from "../utils/ide-workspace-sync.js";
 
 const router = Router();

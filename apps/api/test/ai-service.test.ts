@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { once } from "node:events";
 
-import { askNexus, NexusProviderError } from "../src/services/ai.service.js";
+import { askNexus, NexusProviderError } from "../src/services/ai/ai-provider.service.js";
 
 test("reports a helpful error when the configured Ollama model is missing", async () => {
   const server = createServer((_request, response) => {

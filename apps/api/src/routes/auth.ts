@@ -3,17 +3,18 @@ import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { hashToken, ownerId, requireAuth, sessionCookie } from "../auth.js";
-import { renderAuthEmail, sendAuthEmail } from "../services/auth-email.service.js";
+import { renderAuthEmail, sendAuthEmail } from "../services/email/email.service.js";
 import { safeAuthenticatedPath } from "../services/auth-redirect.service.js";
 import { sessionTokenFromHeaders } from "../utils/session-token.js";
 import { databaseConnectionErrorCode, isDatabaseConnectionError } from "../utils/database-connection-error.js";
 import { hashPassword, verifyPassword } from "../services/password.service.js";
-import { isPlatformOwner } from "../services/platform-owner.js";
-import { createRateLimiter } from "../middleware/rate-limit.js";
+import { isPlatformOwner } from "../services/security/account-protection.service.js";
+import { writeAuditEvent } from "../services/security/audit.service.js";
+import { createRateLimiter } from "../services/security/rate-limit.service.js";
 import {
   createGitHubAuthorizationUrl, createGitHubOAuthState, decryptGitHubToken,
   encryptGitHubToken, exchangeGitHubCode, getGitHubIdentity, mobileGitHubRedirectUrl, revokeGitHubToken, verifyGitHubOAuthState,
-} from "../services/github-oauth.service.js";
+} from "../services/github/github-oauth.service.js";
 
 const router = Router();
 const SESSION_DAYS = 7;
@@ -52,9 +53,7 @@ async function recordAuthEvent(
   outcome: "success" | "failure",
 ) {
   try {
-    await prisma.auditEvent.create({
-      data: { actorUserId: userId, targetUserId: userId, action, outcome, ipAddress: req.ip?.slice(0, 64) },
-    });
+    await writeAuditEvent({ actorUserId: userId, targetUserId: userId, action, outcome, ipAddress: req.ip });
   } catch (error) {
     console.error("Authentication audit event could not be recorded:", error instanceof Error ? error.name : "UnknownError");
   }
@@ -458,20 +457,29 @@ router.post("/reset-password", limitPasswordReset, async (req, res) => {
   const body = resetSchema.safeParse(req.body);
   if (!body.success) return res.status(400).json({ success: false, message: "Provide a valid reset link and a password of at least 12 characters." });
   try {
-    const token = await prisma.emailToken.findFirst({ where: { tokenHash: hashToken(body.data.token), purpose: "RESET_PASSWORD", expiresAt: { gt: new Date() } } });
-    if (!token) return res.status(400).json({ success: false, message: "Reset link is invalid or expired." });
     const passwordHash = await hashPassword(body.data.password);
-    await prisma.$transaction([
-      prisma.user.update({ where: { id: token.userId }, data: { passwordHash } }),
-      prisma.emailToken.delete({ where: { id: token.id } }),
-      prisma.emailToken.deleteMany({ where: { userId: token.userId } }),
-      prisma.session.deleteMany({ where: { userId: token.userId } }),
-      prisma.auditEvent.create({
+    await prisma.$transaction(async (transaction) => {
+      const token = await transaction.emailToken.findFirst({
+        where: { tokenHash: hashToken(body.data.token), purpose: "RESET_PASSWORD", expiresAt: { gt: new Date() } },
+      });
+      if (!token) throw new Error("EmailTokenAlreadyUsed");
+      const claimed = await transaction.emailToken.deleteMany({ where: { id: token.id } });
+      if (claimed.count !== 1) throw new Error("EmailTokenAlreadyUsed");
+      await transaction.user.update({ where: { id: token.userId }, data: { passwordHash } });
+      await transaction.emailToken.deleteMany({ where: { userId: token.userId } });
+      await transaction.session.deleteMany({ where: { userId: token.userId } });
+      await transaction.auditEvent.create({
         data: { actorUserId: token.userId, targetUserId: token.userId, action: "auth.password_changed", outcome: "success", ipAddress: req.ip?.slice(0, 64) },
-      }),
-    ]);
+      });
+    });
     return res.json({ success: true, message: "Password updated. Please sign in." });
-  } catch (error) { console.error("Password reset failed:", error); return res.status(500).json({ success: false, message: "Unable to reset the password." }); }
+  } catch (error) {
+    if (error instanceof Error && error.message === "EmailTokenAlreadyUsed") {
+      return res.status(400).json({ success: false, message: "Reset link is invalid or expired." });
+    }
+    console.error("Password reset failed:", error instanceof Error ? error.name : "UnknownError");
+    return res.status(500).json({ success: false, message: "Unable to reset the password." });
+  }
 });
 
 router.get("/me", requireAuth, async (req, res) => {

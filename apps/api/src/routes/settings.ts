@@ -6,12 +6,14 @@ import { z } from "zod";
 import { hashToken, ownerId, requireAuth, sessionCookie } from "../auth.js";
 import { sessionTokenFromHeaders } from "../utils/session-token.js";
 import { prisma } from "../lib/prisma.js";
-import { askNexus } from "../services/ai.service.js";
+import { askNexus } from "../services/ai/ai-provider.service.js";
 import { encryptAccountCredential } from "../services/account-credential.service.js";
-import { decryptGitHubToken, getGitHubIdentity, revokeGitHubToken } from "../services/github-oauth.service.js";
-import { getAccountAIConfiguration, type AccountAIProvider } from "../services/account-settings.service.js";
+import { decryptGitHubToken, getGitHubIdentity, revokeGitHubToken } from "../services/github/github-oauth.service.js";
+import { getAccountAIConfiguration } from "../services/ai/account-ai-configuration.service.js";
+import { discoverAIModels } from "../services/ai/model-discovery.service.js";
 import { isPlatformOwner } from "../services/platform-owner.js";
 import { verifyPassword, hashPassword } from "../services/password.service.js";
+import { ensureUserSettings, updateUserPreferences, updateUserProfile, listUserSessions, revokeOtherUserSessions } from "../services/users/index.js";
 
 const router = Router();
 const repositoryStorage = fileURLToPath(new URL("../../storage/repositories/", import.meta.url));
@@ -73,54 +75,6 @@ function safeWorkspaceFiles(value: unknown) {
   return exportFiles;
 }
 
-async function ensureAccountSettings(userId: string) {
-  const provider = process.env.AI_PROVIDER?.trim().toLowerCase() === "gemini" ? "gemini" : "ollama";
-  return prisma.accountSettings.upsert({
-    where: { userId },
-    create: {
-      userId,
-      aiProvider: provider,
-      aiModel: provider === "gemini" ? process.env.GEMINI_MODEL?.trim() || null : process.env.OLLAMA_MODEL?.trim() || null,
-    },
-    update: {},
-  });
-}
-
-async function providerModels(provider: AccountAIProvider, userId: string) {
-  if (provider === "ollama") {
-    let response: Response;
-    try {
-      response = await fetch(`${apiBaseUrl}/api/tags`, { signal: AbortSignal.timeout(8000) });
-    } catch {
-      throw new Error("Ollama could not be reached at the API server's configured endpoint.");
-    }
-    if (!response.ok) throw new Error(`Ollama model discovery failed (${response.status}).`);
-    const data = await response.json() as { models?: Array<{ name?: string; model?: string }> };
-    return (data.models ?? []).map((model) => model.name ?? model.model).filter((name): name is string => Boolean(name));
-  }
-
-  const accountConfig = await getAccountAIConfiguration(userId);
-  const apiKey = accountConfig?.geminiApiKey || process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new Error("Configure a Gemini API key to list available Gemini models.");
-  let response: Response;
-  try {
-    response = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
-      headers: { "x-goog-api-key": apiKey, Accept: "application/json" },
-      signal: AbortSignal.timeout(10000),
-    });
-  } catch {
-    throw new Error("Google AI could not be reached.");
-  }
-  if (!response.ok) throw new Error(response.status === 401 || response.status === 403
-    ? "The Gemini API key was rejected or lacks permission."
-    : `Gemini model discovery failed (${response.status}).`);
-  const data = await response.json() as { models?: Array<{ name?: string; displayName?: string; supportedGenerationMethods?: string[] }> };
-  return (data.models ?? [])
-    .filter((model) => model.supportedGenerationMethods?.includes("generateContent"))
-    .map((model) => model.name?.replace(/^models\//, ""))
-    .filter((name): name is string => Boolean(name));
-}
-
 router.get("/", requireAuth, async (req, res) => {
   try {
     const userId = ownerId(req);
@@ -129,7 +83,7 @@ router.get("/", requireAuth, async (req, res) => {
         where: { id: userId },
         select: { id: true, email: true, displayName: true, username: true, avatarUrl: true, bio: true, emailVerifiedAt: true, createdAt: true },
       }),
-      ensureAccountSettings(userId),
+      ensureUserSettings(userId),
       prisma.gitHubConnection.findUnique({ where: { userId }, select: { username: true, createdAt: true, updatedAt: true } }),
       prisma.netlifyConnection.findUnique({ where: { userId }, select: { siteName: true, siteUrl: true, createdAt: true, updatedAt: true } }),
       prisma.user.findUnique({ where: { id: userId }, select: { passwordHash: true } }),
@@ -161,11 +115,7 @@ router.patch("/profile", requireAuth, async (req, res) => {
   const parsed = profileSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ success: false, message: "Profile details are invalid." });
   try {
-    const profile = await prisma.user.update({
-      where: { id: ownerId(req) },
-      data: parsed.data,
-      select: { id: true, email: true, displayName: true, username: true, avatarUrl: true, bio: true, emailVerifiedAt: true, createdAt: true },
-    });
+    const profile = await updateUserProfile(ownerId(req), parsed.data);
     return res.json({ success: true, profile });
   } catch (error) {
     if (typeof error === "object" && error !== null && "code" in error && error.code === "P2002") {
@@ -180,15 +130,7 @@ router.patch("/preferences", requireAuth, async (req, res) => {
   const parsed = preferencesSchema.safeParse(req.body);
   if (!parsed.success || !Object.keys(parsed.data).length) return res.status(400).json({ success: false, message: "Account preferences are invalid." });
   try {
-    const current = await ensureAccountSettings(ownerId(req));
-    const oldPreferences = asObject(current.preferences);
-    const oldEditor = asObject(oldPreferences.editor);
-    const preferences = {
-      ...oldPreferences,
-      ...(parsed.data.theme ? { theme: parsed.data.theme } : {}),
-      ...(parsed.data.editor ? { editor: { ...oldEditor, ...parsed.data.editor } } : {}),
-    };
-    await prisma.accountSettings.update({ where: { userId: ownerId(req) }, data: { preferences: JSON.parse(JSON.stringify(preferences)) } });
+    const preferences = await updateUserPreferences(ownerId(req), parsed.data);
     return res.json({ success: true, preferences });
   } catch (error) {
     console.error("Account preferences update failed:", error);
@@ -199,18 +141,7 @@ router.patch("/preferences", requireAuth, async (req, res) => {
 router.get("/sessions", requireAuth, async (req, res) => {
   try {
     const currentToken = sessionToken(req);
-    const sessions = await prisma.session.findMany({
-      where: { userId: ownerId(req), expiresAt: { gt: new Date() } },
-      orderBy: { createdAt: "desc" },
-      select: { id: true, createdAt: true, expiresAt: true, tokenHash: true },
-    });
-    return res.json({
-      success: true,
-      sessions: sessions.map(({ tokenHash, ...session }) => ({
-        ...session,
-        current: Boolean(currentToken && tokenHash === hashToken(currentToken)),
-      })),
-    });
+    return res.json({ success: true, sessions: await listUserSessions(ownerId(req), currentToken) });
   } catch (error) {
     console.error("Session listing failed:", error);
     return res.status(500).json({ success: false, message: "Unable to load active sessions." });
@@ -221,9 +152,7 @@ router.delete("/sessions/others", requireAuth, async (req, res) => {
   const currentToken = sessionToken(req);
   if (!currentToken) return res.status(401).json({ success: false, message: "Current session could not be identified." });
   try {
-    const result = await prisma.session.deleteMany({
-      where: { userId: ownerId(req), tokenHash: { not: hashToken(currentToken) } },
-    });
+    const result = await revokeOtherUserSessions(ownerId(req), currentToken);
     return res.json({ success: true, revoked: result.count });
   } catch (error) {
     console.error("Other session revocation failed:", error);
@@ -259,7 +188,7 @@ router.get("/ai/models", requireAuth, async (req, res) => {
   const provider = z.enum(["ollama", "gemini"]).safeParse(req.query.provider);
   if (!provider.success) return res.status(400).json({ success: false, message: "Select a supported AI provider." });
   try {
-    const models = await providerModels(provider.data, ownerId(req));
+    const models = await discoverAIModels(provider.data, ownerId(req));
     return res.json({ success: true, provider: provider.data, models });
   } catch (error) {
     return res.status(502).json({ success: false, message: error instanceof Error ? error.message : "Unable to list provider models." });
@@ -270,9 +199,9 @@ router.patch("/ai", requireAuth, async (req, res) => {
   const parsed = aiSelectionSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ success: false, message: "Select a supported provider and model." });
   try {
-    const models = await providerModels(parsed.data.provider, ownerId(req));
+    const models = await discoverAIModels(parsed.data.provider, ownerId(req));
     if (!models.includes(parsed.data.model)) return res.status(422).json({ success: false, message: "The selected model is not currently available from this provider." });
-    const settings = await ensureAccountSettings(ownerId(req));
+    const settings = await ensureUserSettings(ownerId(req));
     await prisma.accountSettings.update({
       where: { userId: ownerId(req) },
       data: { aiProvider: parsed.data.provider, aiModel: parsed.data.model },
@@ -293,7 +222,7 @@ router.put("/ai/gemini-key", requireAuth, async (req, res) => {
     });
     if (!response.ok) return res.status(422).json({ success: false, message: "Google AI rejected this key or it lacks model-list permission." });
     const encrypted = encryptAccountCredential(parsed.data.apiKey);
-    const current = await ensureAccountSettings(ownerId(req));
+    const current = await ensureUserSettings(ownerId(req));
     await prisma.accountSettings.update({
       where: { userId: ownerId(req) },
       data: {

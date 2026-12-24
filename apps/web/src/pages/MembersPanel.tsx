@@ -79,8 +79,9 @@ export default function MembersPanel({ teamRole, refreshKey: externalRefreshKey 
     if (role) params.set("role", role);
     if (status) params.set("status", status);
     if (invitationStatus) params.set("invitationStatus", invitationStatus);
-    setLoading(true);
-    setError("");
+    Promise.resolve().then(() => {
+      if (active) { setLoading(true); setError(""); }
+    });
     void teamRequest<TeamData>(`/members?${params}`).then((result) => {
       if (active) setData(result);
     }).catch((reason: unknown) => {

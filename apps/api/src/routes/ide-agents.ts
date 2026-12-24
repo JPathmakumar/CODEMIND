@@ -2,8 +2,8 @@ import { Router } from "express";
 import { z } from "zod";
 import { ownerId } from "../auth.js";
 import { prisma } from "../lib/prisma.js";
-import { askNexus } from "../services/ai.service.js";
-import { getAccountAIConfiguration } from "../services/account-settings.service.js";
+import { askNexus } from "../services/ai/ai-provider.service.js";
+import { getAccountAIConfiguration } from "../services/ai/account-ai-configuration.service.js";
 
 const router = Router();
 const requestSchema = z.object({

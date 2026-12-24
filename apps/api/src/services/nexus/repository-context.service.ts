@@ -1,11 +1,11 @@
 
 import {
   scanRepositorySourceFiles,
-} from "./dependency-graph.service.js";
+} from "../dependency-graph.service.js";
 
 import {
   analyzeCodeIntelligence,
-} from "./code-intelligence.service.js";
+} from "../code-intelligence.service.js";
 
 export interface RepositoryContextSnippet {
   path: string;

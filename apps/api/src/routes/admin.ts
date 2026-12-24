@@ -2,15 +2,17 @@ import { Router } from "express";
 import { z } from "zod";
 import type { Prisma } from "../generated/prisma/client.js";
 import { verifyPassword } from "../services/password.service.js";
-import { isPlatformOwner } from "../services/platform-owner.js";
 import { prisma } from "../lib/prisma.js";
-import { createRateLimiter } from "../middleware/rate-limit.js";
+import { requirePlatformSuperAdmin } from "../services/security/authorization.service.js";
+import { createRateLimiter } from "../services/security/rate-limit.service.js";
+import { checkSupabaseHealth } from "../services/supabase/supabase-health.service.js";
+import { getPlatformHealth } from "../services/admin/admin-health.service.js";
+import { getAdminDashboardOverview, revokeManagedSession, revokeManagedUserSessions, updateManagedUser } from "../services/admin/index.js";
+import { summarizeAIUsage } from "../services/analytics/usage-analytics.service.js";
+import { readIntegerConfig, logServiceFailure } from "../services/shared/index.js";
 
 const router = Router();
-const idleMinutes = (() => {
-  const configured = Number(process.env.SESSION_IDLE_TIMEOUT_MINUTES);
-  return Number.isInteger(configured) && configured >= 5 && configured <= 240 ? configured : 30;
-})();
+const idleMinutes = readIntegerConfig("SESSION_IDLE_TIMEOUT_MINUTES", 30, 5, 240);
 const idleCutoff = () => new Date(Date.now() - idleMinutes * 60 * 1000);
 const limitAdminWrites = createRateLimiter("admin-write", 60 * 1000, 10);
 const ownerActiveSessionWhere = (now: Date) => ({
@@ -20,11 +22,7 @@ const ownerActiveSessionWhere = (now: Date) => ({
   user: { status: "ACTIVE" as const },
 });
 
-router.use((req, res, next) => {
-  if (!req.user) return res.status(401).json({ success: false, message: "Please sign in to continue." });
-  if (req.user.role !== "SUPER_ADMIN") return res.status(403).json({ success: false, message: "Super administrator permission is required." });
-  return next();
-});
+router.use(requirePlatformSuperAdmin);
 
 async function reauthenticate(userId: string, password: string) {
   const admin = await prisma.user.findUnique({ where: { id: userId }, select: { passwordHash: true } });
@@ -37,48 +35,11 @@ function auditIp(req: import("express").Request) {
 
 router.get("/overview", async (_req, res) => {
   try {
-    const now = new Date();
-    const day = new Date(now); day.setHours(0, 0, 0, 0);
-    const week = new Date(now); week.setHours(0, 0, 0, 0); week.setDate(week.getDate() - ((week.getDay() + 6) % 7));
-    const month = new Date(now); month.setDate(1); month.setHours(0, 0, 0, 0);
-    const [users, sessions, today, weekUsers, monthUsers, projects, activeProjects, aiRequests, recentAudit] = await Promise.all([
-      prisma.user.count(),
-      prisma.session.count({ where: ownerActiveSessionWhere(now) }),
-      prisma.user.count({ where: { createdAt: { gte: day } } }),
-      prisma.user.count({ where: { createdAt: { gte: week } } }),
-      prisma.user.count({ where: { createdAt: { gte: month } } }),
-      prisma.iDEWorkspace.count(),
-      prisma.iDEWorkspace.count({ where: { archivedAt: null } }),
-      prisma.aIRequest.count(),
-      prisma.auditEvent.findMany({
-        take: 10,
-        orderBy: { createdAt: "desc" },
-        select: { id: true, action: true, outcome: true, createdAt: true, actor: { select: { email: true } }, target: { select: { email: true } } },
-      }),
-    ]);
-    let databaseResponseTimeMs: number | null = null;
-    try {
-      const databaseStarted = Date.now();
-      await prisma.$queryRaw`SELECT 1`;
-      databaseResponseTimeMs = Date.now() - databaseStarted;
-    } catch { /* The explicit unavailable state is returned below. */ }
-    return res.json({
-      success: true,
-      overview: {
-        registeredUsers: users,
-        activeSessions: sessions,
-        newUsers: { today, week: weekUsers, month: monthUsers },
-        projects: { total: projects, active: activeProjects },
-        aiRequests,
-        nexusUsage: aiRequests,
-        apiRequestVolume: null,
-        uptimeSeconds: Math.floor(process.uptime()),
-        health: { api: "operational", database: databaseResponseTimeMs === null ? "unavailable" : "connected", databaseResponseTimeMs },
-        recentAdministratorActivity: recentAudit,
-      },
-    });
+    const supabase = await checkSupabaseHealth();
+    const overview = await getAdminDashboardOverview();
+    return res.json({ success: true, overview: { ...overview, health: { ...overview.health, supabase } } });
   } catch (error) {
-    console.error("Admin overview query failed:", error instanceof Error ? error.name : "UnknownError");
+    logServiceFailure("Admin overview query failed", error);
     return res.status(503).json({ success: false, message: "Administrator overview is temporarily unavailable." });
   }
 });
@@ -200,12 +161,8 @@ router.patch("/sessions/:id/revoke", limitAdminWrites, async (req, res) => {
   const actorId = req.user!.id;
   try {
     if (!await reauthenticate(actorId, body.data.currentPassword)) return res.status(403).json({ success: false, message: "Password confirmation failed." });
-    const target = await prisma.session.findUnique({ where: { id: params.data.id }, select: { id: true, userId: true, revokedAt: true } });
-    if (!target || target.revokedAt) return res.status(404).json({ success: false, message: "Active session not found." });
-    await prisma.$transaction([
-      prisma.session.update({ where: { id: target.id }, data: { revokedAt: new Date() } }),
-      prisma.auditEvent.create({ data: { actorUserId: actorId, targetUserId: target.userId, action: "admin.session_revoked", outcome: "success", metadata: { sessionId: target.id }, ipAddress: auditIp(req) } }),
-    ]);
+    const revoked = await revokeManagedSession(actorId, params.data.id, auditIp(req) ?? undefined);
+    if (!revoked) return res.status(404).json({ success: false, message: "Active session not found." });
     return res.json({ success: true, message: "Session revoked." });
   } catch (error) {
     console.error("Admin session revocation failed:", error instanceof Error ? error.name : "UnknownError");
@@ -220,14 +177,9 @@ router.post("/users/:id/revoke-sessions", limitAdminWrites, async (req, res) => 
   const actorId = req.user!.id;
   try {
     if (!await reauthenticate(actorId, body.data.currentPassword)) return res.status(403).json({ success: false, message: "Password confirmation failed." });
-    const target = await prisma.user.findUnique({ where: { id: params.data.id }, select: { id: true } });
-    if (!target) return res.status(404).json({ success: false, message: "User not found." });
-    const now = new Date();
-    const [result] = await prisma.$transaction([
-      prisma.session.updateMany({ where: { userId: target.id, revokedAt: null }, data: { revokedAt: now } }),
-      prisma.auditEvent.create({ data: { actorUserId: actorId, targetUserId: target.id, action: "admin.sessions_revoked", outcome: "success", ipAddress: auditIp(req) } }),
-    ]);
-    return res.json({ success: true, revokedSessions: result.count });
+    const revokedSessions = await revokeManagedUserSessions(actorId, params.data.id, auditIp(req) ?? undefined);
+    if (revokedSessions === null) return res.status(404).json({ success: false, message: "User not found." });
+    return res.json({ success: true, revokedSessions });
   } catch (error) {
     console.error("Admin force logout failed:", error instanceof Error ? error.name : "UnknownError");
     return res.status(503).json({ success: false, message: "The user's sessions could not be revoked." });
@@ -245,42 +197,10 @@ router.patch("/users/:id", limitAdminWrites, async (req, res) => {
   const actorId = req.user!.id;
   try {
     if (!await reauthenticate(actorId, body.data.currentPassword)) return res.status(403).json({ success: false, message: "Password confirmation failed." });
-    const target = await prisma.user.findUnique({ where: { id: params.data.id }, select: { id: true, email: true, role: true, status: true } });
-    if (!target) return res.status(404).json({ success: false, message: "User not found." });
-    const protectedOwner = isPlatformOwner(target);
-    const changesSuperAdminAccess = body.data.role !== undefined &&
-      ((body.data.role === "SUPER_ADMIN") !== (target.role === "SUPER_ADMIN"));
-    if (changesSuperAdminAccess) {
-      const actor = await prisma.user.findUnique({ where: { id: actorId }, select: { id: true, email: true } });
-      if (!actor || !isPlatformOwner(actor)) {
-        return res.status(403).json({ success: false, message: "Only the permanent platform owner can grant or revoke SUPER_ADMIN access." });
-      }
-    }
-    if (target.id === actorId && ((body.data.role && body.data.role !== "SUPER_ADMIN") || body.data.status === "SUSPENDED")) {
-      return res.status(403).json({ success: false, message: "You cannot remove your own super administrator access or suspend your own account." });
-    }
-    if (protectedOwner && ((body.data.role && body.data.role !== "SUPER_ADMIN") || body.data.status === "SUSPENDED")) {
-      return res.status(403).json({ success: false, message: "The platform owner account cannot be demoted or suspended." });
-    }
-    const data = {
-      ...(body.data.role ? { role: body.data.role } : {}),
-      ...(body.data.status ? { status: body.data.status } : {}),
-    };
-    const updated = await prisma.$transaction(async (transaction) => {
-      const user = await transaction.user.update({
-        where: { id: target.id },
-        data: { ...data, ...(body.data.status === "SUSPENDED" ? {} : {}) },
-        select: { id: true, email: true, role: true, status: true },
-      });
-      if (body.data.status === "SUSPENDED") {
-        await transaction.session.updateMany({ where: { userId: target.id, revokedAt: null }, data: { revokedAt: new Date() } });
-      }
-      await transaction.auditEvent.create({
-        data: { actorUserId: actorId, targetUserId: target.id, action: "admin.user_updated", outcome: "success", metadata: { previousRole: target.role, previousStatus: target.status, ...data }, ipAddress: auditIp(req) },
-      });
-      return user;
-    });
-    return res.json({ success: true, user: updated });
+    const result = await updateManagedUser(actorId, params.data.id, body.data, auditIp(req) ?? undefined);
+    if (result.kind === "not_found") return res.status(404).json({ success: false, message: "User not found." });
+    if (result.kind === "forbidden") return res.status(403).json({ success: false, message: result.message });
+    return res.json({ success: true, user: result.user });
   } catch (error) {
     console.error("Admin user update failed:", error instanceof Error ? error.name : "UnknownError");
     return res.status(503).json({ success: false, message: "The user account could not be updated." });
@@ -335,18 +255,15 @@ router.get("/ai/usage", async (req, res) => {
     const userIds = byUser.map((item) => item.userId).filter((id): id is string => Boolean(id));
     const users = await prisma.user.findMany({ where: { id: { in: userIds } }, select: { id: true, email: true, displayName: true } });
     const names = new Map(users.map((user) => [user.id, user]));
-    const totalSuccess = groups.filter((item) => item.status === "SUCCESS").reduce((sum, item) => sum + item._count._all, 0);
-    const countWithLatency = groups.reduce((sum, item) => sum + item._count._all, 0);
-    const averageResponseTimeMs = countWithLatency
-      ? Math.round(groups.reduce((sum, item) => sum + (item._avg.responseTimeMs ?? 0) * item._count._all, 0) / countWithLatency)
-      : null;
+    const usage = summarizeAIUsage(groups.map((item) => ({
+      status: item.status,
+      count: item._count._all,
+      averageResponseTimeMs: item._avg.responseTimeMs,
+    })));
     return res.json({
       success: true,
       periodDays: query.data.days,
-      total,
-      successful: totalSuccess,
-      failed: total - totalSuccess,
-      averageResponseTimeMs,
+      ...usage,
       byProviderModel: groups,
       byUser: byUser.map((item) => ({ user: item.userId ? names.get(item.userId) ?? null : null, count: item._count._all })),
       recentFailures,
@@ -390,41 +307,7 @@ router.get("/projects", async (req, res) => {
 });
 
 router.get("/system/health", async (_req, res) => {
-  const startedAt = Date.now();
-  let database: { status: "connected"; responseTimeMs: number } | { status: "unavailable"; responseTimeMs: null } = {
-    status: "unavailable", responseTimeMs: null,
-  };
-  try {
-    await prisma.$queryRaw`SELECT 1`;
-    database = { status: "connected", responseTimeMs: Date.now() - startedAt };
-  } catch { /* The health payload reports this dependency as unavailable. */ }
-  const provider = (process.env.AI_PROVIDER || "ollama").toLowerCase();
-  let ollama: "available" | "unavailable" | "not_configured" = "not_configured";
-  if (process.env.OLLAMA_BASE_URL) {
-    try {
-      const base = process.env.OLLAMA_BASE_URL.replace(/\/$/, "");
-      const response = await fetch(`${base}/api/tags`, { signal: AbortSignal.timeout(2000) });
-      ollama = response.ok ? "available" : "unavailable";
-    } catch { ollama = "unavailable"; }
-  }
-  return res.json({
-    success: true,
-    health: {
-      api: "operational",
-      database,
-      aiProviders: {
-        configuredDefault: provider,
-        ollama,
-        gemini: process.env.GEMINI_API_KEY ? "configured" : "not_configured",
-      },
-      applicationUptimeSeconds: Math.floor(process.uptime()),
-      processMemoryBytes: process.memoryUsage().rss,
-      webApplication: "not_measured_by_api",
-      mobileNetworkReachability: "not_measured_by_api",
-      backgroundJobs: "not_configured",
-      apiRequestVolume: null,
-    },
-  });
+  return res.json({ success: true, health: await getPlatformHealth() });
 });
 
 export default router;

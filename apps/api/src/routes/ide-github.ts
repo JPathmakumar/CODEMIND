@@ -3,7 +3,7 @@ import { Octokit } from "octokit";
 import { z } from "zod";
 import { ownerId } from "../auth.js";
 import { prisma } from "../lib/prisma.js";
-import { decryptGitHubToken } from "../services/github-oauth.service.js";
+import { decryptGitHubToken } from "../services/github/github-oauth.service.js";
 
 const router = Router();
 const schema = z.object({ message: z.string().trim().min(1).max(200), files: z.record(z.string(), z.string()).optional(), deletedFiles: z.array(z.string()).optional() }).strict();

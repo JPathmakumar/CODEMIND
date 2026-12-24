@@ -1,5 +1,5 @@
-import { prisma } from "../lib/prisma.js";
-import { decryptAccountCredential } from "./account-credential.service.js";
+import { prisma } from "../../lib/prisma.js";
+import { decryptAccountCredential } from "../account-credential.service.js";
 
 export type AccountAIProvider = "ollama" | "gemini";
 export interface AccountAIConfiguration {

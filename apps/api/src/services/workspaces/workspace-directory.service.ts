@@ -1,5 +1,5 @@
-import { isWorkspaceCredentialPath, isWorkspaceGeneratedPath } from "../utils/ide-workspace-sync.js";
-import { projectDirectoryLimits } from "./project-files.service.js";
+import { isWorkspaceCredentialPath, isWorkspaceGeneratedPath } from "../../utils/ide-workspace-sync.js";
+import { projectDirectoryLimits } from "../storage/file-access.service.js";
 
 function isSafeWorkspacePath(value: string) {
   return !value.includes("\\") && !value.includes("\0") && !value.startsWith("/") &&

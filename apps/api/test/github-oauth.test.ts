@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createGitHubOAuthState, decryptGitHubToken, encryptGitHubToken, exchangeGitHubCode, getGitHubIdentity, verifyGitHubOAuthState } from "../src/services/github-oauth.service.js";
+import { createGitHubOAuthState, decryptGitHubToken, encryptGitHubToken, exchangeGitHubCode, getGitHubIdentity, verifyGitHubOAuthState } from "../src/services/github/github-oauth.service.js";
 import { safeAuthenticatedPath } from "../src/services/auth-redirect.service.js";
 
 test("GitHub OAuth state is signed, expiring, and bound to intent, user, and safe return path", () => {

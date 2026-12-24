@@ -35,6 +35,8 @@ type AIUsage = {
 type Health = {
   api: string; database: { status: string; responseTimeMs: number | null };
   aiProviders: { configuredDefault: string; ollama: string; gemini: string };
+  supabase: { status: string; detail: string; serviceRoleConfigured: boolean };
+  integrations: { resend: string; github: string; sandbox: string };
   applicationUptimeSeconds: number; processMemoryBytes: number; webApplication: string;
   mobileNetworkReachability: string; backgroundJobs: string; apiRequestVolume: number | null;
 };
@@ -78,7 +80,9 @@ export default function AdminScreen() {
   useEffect(() => {
     if (tab === "members" && canManageTeam) {
       let active = true;
-      setBusy(true); setError("");
+      Promise.resolve().then(() => {
+        if (active) { setBusy(true); setError(""); }
+      });
       const filters = new URLSearchParams({ sort: teamSort });
       if (teamSearch) filters.set("search", teamSearch);
       if (teamRoleFilter) filters.set("role", teamRoleFilter);
@@ -319,8 +323,7 @@ export default function AdminScreen() {
             {["", "PENDING", "ACCEPTED", "REVOKED", "REPLACED", "EXPIRED"].map((item) => <ActionButton key={item || "all-invitations"} title={item || "All"} secondary={invitationFilter !== item} onPress={() => setInvitationFilter(item)} />)}
           </ScrollView>
           {invitations.map((invitation) => {
-            const expired = invitation.status === "PENDING" && new Date(invitation.expiresAt).getTime() <= Date.now();
-            const status = expired ? "EXPIRED" : invitation.status;
+            const status = invitation.status;
             return <View key={invitation.id} style={{ borderTopColor: colors.border, borderTopWidth: 1, gap: 7, paddingTop: 12 }}>
               <Text style={{ color: colors.text, fontWeight: "700" }}>{invitation.fullName}</Text>
               <Text style={{ color: colors.muted, fontSize: 12 }}>{invitation.email} · {invitation.role} · {status}</Text>
@@ -352,8 +355,12 @@ export default function AdminScreen() {
       {tab === "health" && health ? <Surface>
         <Metric label="API" value={health.api} />
         <Metric label="Database" value={health.database.status} detail={health.database.responseTimeMs === null ? "Latency unavailable" : `${health.database.responseTimeMs} ms`} />
+        <Metric label="Supabase" value={health.supabase.status} detail={health.supabase.detail} />
         <Metric label="Ollama" value={health.aiProviders.ollama} detail={`Configured default: ${health.aiProviders.configuredDefault}`} />
         <Metric label="Gemini" value={health.aiProviders.gemini} />
+        <Metric label="Resend" value={health.integrations.resend} />
+        <Metric label="GitHub" value={health.integrations.github} />
+        <Metric label="Vercel Sandbox" value={health.integrations.sandbox} />
         <Metric label="Process memory" value={`${Math.round(health.processMemoryBytes / 1024 / 1024)} MB`} />
         <Text style={{ color: colors.muted }}>Web/mobile reachability and background jobs: not measured by this API.</Text>
       </Surface> : null}

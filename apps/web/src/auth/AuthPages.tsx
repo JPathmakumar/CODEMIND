@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { BrainCircuit, GitBranch } from "lucide-react";
-import { authRequest, useAuth } from "./AuthContext";
+import { useAuth } from "./useAuth";
+import { authRequest } from "./auth-request";
 import { authenticatedDestination } from "./redirect";
 
 type Mode = "login" | "register" | "forgot" | "reset" | "verify";
@@ -94,8 +95,18 @@ export function ProfilePage() {
   const { user, logout } = useAuth();
   const [email, setEmail] = useState(user?.email ?? "");
   const [currentPassword, setCurrentPassword] = useState("");
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
+  const [message, setMessage] = useState(() => new URLSearchParams(window.location.search).get("github") === "connected" ? "GitHub account connected successfully." : "");
+  const [error, setError] = useState(() => {
+    const githubError = new URLSearchParams(window.location.search).get("github_error");
+    if (!githubError) return "";
+    return githubError === "already_connected"
+      ? "That GitHub account is connected to another CODEMIND account."
+      : githubError === "another_account_connected"
+        ? "Disconnect the current GitHub account before connecting another."
+        : githubError === "not_configured"
+          ? "GitHub sign-in is not configured yet."
+          : "GitHub could not be connected. Please try again.";
+  });
   const [githubUsername, setGithubUsername] = useState<string | null>(null);
   const [hasPassword, setHasPassword] = useState(true);
   const [githubLoading, setGithubLoading] = useState(true);
@@ -109,11 +120,8 @@ export function ProfilePage() {
     finally { setGithubLoading(false); }
   }
   useEffect(() => {
-    void refreshGitHub();
+    void Promise.resolve().then(refreshGitHub);
     const url = new URL(window.location.href);
-    if (url.searchParams.get("github") === "connected") setMessage("GitHub account connected successfully.");
-    const githubError = url.searchParams.get("github_error");
-    if (githubError) setError(githubError === "already_connected" ? "That GitHub account is connected to another CODEMIND account." : githubError === "another_account_connected" ? "Disconnect the current GitHub account before connecting another." : githubError === "not_configured" ? "GitHub sign-in is not configured yet." : "GitHub could not be connected. Please try again.");
     url.searchParams.delete("github"); url.searchParams.delete("github_error");
     window.history.replaceState({}, "", url.toString());
   }, []);

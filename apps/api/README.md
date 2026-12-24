@@ -88,6 +88,25 @@ The permanent owner is derived from `PLATFORM_OWNER_USER_ID` (preferred) or the 
 
 The web invitation link opens `/team-accept`; Expo invitation links open `codemind:///team-accept`. Both require the invitation ID, invited email, password as applicable, and privately shared setup code. Resend must be configured and available before invitations can be issued; failed delivery revokes the pending invitation and returns an error rather than claiming success.
 
+## Optional Supabase readiness
+
+Supabase is not required and does not replace CODEMIND authentication or Prisma/PostgreSQL. Configure only public values in Expo:
+
+```dotenv
+EXPO_PUBLIC_SUPABASE_URL=
+EXPO_PUBLIC_SUPABASE_ANON_KEY=
+```
+
+The API may optionally read:
+
+```dotenv
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+```
+
+The public status endpoint is `GET /api/supabase/status`. The API health response includes Supabase status. `not_configured` is normal without credentials; `connection_failed` is returned for invalid or unreachable configuration. The service-role key is server-only. See [SUPABASE_SETUP.md](../../SUPABASE_SETUP.md).
+
 ## Admin data limitations
 
 - Live status is based on actual database session records and recent authenticated activity; it is not inferred from registered users.

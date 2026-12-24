@@ -14,7 +14,7 @@ import {
   RepositorySyncManager,
   synchronizeRepository,
   type RepositorySyncInput,
-} from "../src/services/repository-sync.service.js";
+} from "../src/services/github/repository-sync.service.js";
 
 function crc32(data: Buffer) {
   let crc = 0xffffffff;

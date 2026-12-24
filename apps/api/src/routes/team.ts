@@ -1,16 +1,16 @@
-import { randomBytes } from "node:crypto";
 import { Router } from "express";
 import { z } from "zod";
-import { hashToken, sessionCookie } from "../auth.js";
+import { sessionCookie } from "../auth.js";
 import { prisma } from "../lib/prisma.js";
-import { createRateLimiter } from "../middleware/rate-limit.js";
-import { renderAuthEmail, sendAuthEmail } from "../services/auth-email.service.js";
-import { hashPassword, verifyPassword } from "../services/password.service.js";
-import { isPlatformOwner } from "../services/platform-owner.js";
-import { generateTeamSetupCode, hashTeamSetupCode, verifyTeamSetupCode } from "../services/team-invitation-code.service.js";
+import { verifyPassword } from "../services/password.service.js";
+import { createRateLimiter } from "../services/security/rate-limit.service.js";
+import { generateTeamSetupCode, hashTeamSetupCode } from "../services/members/member-setup-code.service.js";
+import { activateTeamInvitation, TeamInvitationActivationError } from "../services/members/member-activation.service.js";
+import { canAssignTeamRole, getTeamManager, type TeamManager } from "../services/members/member-permission.service.js";
+import { sendTeamInvitationNotification } from "../services/notifications/team-invitation-notification.service.js";
+import { isPlatformOwner } from "../services/security/account-protection.service.js";
 
 const router = Router();
-const CODE_ATTEMPT_LIMIT = 5;
 const INVITATION_HOURS = 24;
 const managedRoleSchema = z.enum(["ADMIN", "DEVELOPER", "MODERATOR", "TEAM_MEMBER"]);
 const emailSchema = z.string().trim().email().max(254).transform((email) => email.toLowerCase());
@@ -18,25 +18,10 @@ const limitTeamAcceptance = createRateLimiter("team-invitation-accept", 60 * 60 
 const limitTeamWrites = createRateLimiter("team-membership-write", 60 * 1000, 10);
 const ownerEmail = (process.env.PLATFORM_OWNER_EMAIL || "pathmakumarjonathan@gmail.com").trim().toLowerCase();
 
-type Manager = { id: string; email: string; role: "OWNER" | "ADMIN" };
-
-async function getManager(userId: string): Promise<Manager | null> {
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { id: true, email: true, teamMembership: { select: { role: true, status: true } } },
-  });
-  if (!user) return null;
-  if (isPlatformOwner(user)) return { id: user.id, email: user.email, role: "OWNER" };
-  if (user.teamMembership?.status === "ACTIVE" && user.teamMembership.role === "ADMIN") {
-    return { id: user.id, email: user.email, role: "ADMIN" };
-  }
-  return null;
-}
-
 async function requireManager(req: import("express").Request, res: import("express").Response, next: import("express").NextFunction) {
   if (!req.user) return res.status(401).json({ success: false, message: "Please sign in to continue." });
   try {
-    const manager = await getManager(req.user.id);
+    const manager = await getTeamManager(req.user.id);
     if (!manager) return res.status(403).json({ success: false, message: "Active CODEMIND team administrator permission is required." });
     res.locals.teamManager = manager;
     return next();
@@ -47,10 +32,10 @@ async function requireManager(req: import("express").Request, res: import("expre
 }
 
 function managerFrom(res: import("express").Response) {
-  return res.locals.teamManager as Manager;
+  return res.locals.teamManager as TeamManager;
 }
 
-async function reauthenticate(manager: Manager, password: string) {
+async function reauthenticate(manager: TeamManager, password: string) {
   const user = await prisma.user.findUnique({ where: { id: manager.id }, select: { passwordHash: true } });
   return Boolean(user?.passwordHash && await verifyPassword(password, user.passwordHash));
 }
@@ -59,39 +44,11 @@ function auditIp(req: import("express").Request) {
   return req.ip?.slice(0, 64) ?? null;
 }
 
-function authBaseUrl() {
-  const base = (process.env.APP_BASE_URL || process.env.WEB_ORIGIN || process.env.NETLIFY_SITE_URL || "http://localhost:5173").replace(/\/$/, "");
-  return base;
-}
-
-async function sendTeamInvitation(invitation: { id: string; fullName: string; email: string; role: string }) {
-  const webUrl = new URL("/team-accept", `${authBaseUrl()}/`);
-  webUrl.searchParams.set("invitationId", invitation.id);
-  const mobileUrl = new URL("/team-accept", "codemind:///");
-  mobileUrl.searchParams.set("invitationId", invitation.id);
-  const message = "You have been invited to join the official CODEMIND team. Open this secure setup link and enter the six-digit setup code shared with you privately by your CODEMIND administrator.";
-  const html = renderAuthEmail(
-    "CODEMIND team invitation",
-    invitation.fullName,
-    `${message} Your assigned team role is ${invitation.role}.`,
-    webUrl.toString(),
-    "Set up team account",
-    `${INVITATION_HOURS} hours`,
-    mobileUrl.toString(),
-  );
-  await sendAuthEmail(
-    invitation.email,
-    "Your CODEMIND team invitation",
-    `Hello ${invitation.fullName},\n\n${message}\n\n${webUrl.toString()}\n\nThis invitation expires in ${INVITATION_HOURS} hours.`,
-    html,
-  );
-}
-
 function isUniqueConstraint(error: unknown) {
   return typeof error === "object" && error !== null && "code" in error && error.code === "P2002";
 }
 
-async function markInvitationDeliveryFailed(invitationId: string, manager: Manager, req: import("express").Request) {
+async function markInvitationDeliveryFailed(invitationId: string, manager: TeamManager, req: import("express").Request) {
   await prisma.$transaction([
     prisma.teamInvitation.updateMany({
       where: { id: invitationId, status: "PENDING" },
@@ -120,119 +77,30 @@ router.post("/accept", limitTeamAcceptance, async (req, res) => {
   if (!body.success) return res.status(400).json({ success: false, message: "Enter the invited email and the six-digit setup code." });
 
   try {
-    const now = new Date();
-    const invitation = await prisma.teamInvitation.findUnique({
-      where: { id: body.data.invitationId },
-      select: { id: true, fullName: true, email: true, role: true, status: true, codeHash: true, attempts: true, expiresAt: true },
-    });
-    if (!invitation || invitation.status !== "PENDING" || invitation.expiresAt <= now || invitation.attempts >= CODE_ATTEMPT_LIMIT) {
-      if (invitation?.status === "PENDING" && invitation.expiresAt <= now) {
-        await prisma.teamInvitation.updateMany({ where: { id: invitation.id, status: "PENDING" }, data: { status: "EXPIRED", pendingEmail: null } });
-      }
-      return res.status(400).json({ success: false, message: "This team invitation is invalid, expired, or already used." });
-    }
-
-    const consumeAttempt = async () => {
-      await prisma.teamInvitation.updateMany({
-        where: { id: invitation.id, status: "PENDING", expiresAt: { gt: now }, attempts: { lt: CODE_ATTEMPT_LIMIT } },
-        data: { attempts: { increment: 1 } },
-      });
-    };
-    if (body.data.email !== invitation.email.trim().toLowerCase()) {
-      await consumeAttempt();
-      return res.status(400).json({ success: false, message: "The invitation details could not be verified." });
-    }
-    if (!verifyTeamSetupCode(body.data.code, invitation.codeHash)) {
-      await consumeAttempt();
-      return res.status(400).json({ success: false, message: "The invitation details could not be verified." });
-    }
-
-    const existing = await prisma.user.findUnique({
-      where: { email: invitation.email },
-      select: { id: true, email: true, role: true, status: true, passwordHash: true, emailVerifiedAt: true },
-    });
-    if (existing) {
-      if (isPlatformOwner(existing)) {
-        await consumeAttempt();
-        return res.status(400).json({ success: false, message: "The invitation details could not be verified." });
-      }
-      const alreadyAuthenticated = req.user?.id === existing.id;
-      const passwordValid = alreadyAuthenticated || Boolean(existing.passwordHash && body.data.password &&
-        await verifyPassword(body.data.password, existing.passwordHash));
-      if (!passwordValid || !existing.emailVerifiedAt || existing.status !== "ACTIVE") {
-        await consumeAttempt();
-        return res.status(400).json({ success: false, message: "The invitation details could not be verified." });
-      }
-    } else if (req.user || !body.data.password || body.data.password.length < 12) {
-      await consumeAttempt();
-      return res.status(400).json({ success: false, message: "The invitation details could not be verified." });
-    }
-
-    const passwordHash = existing ? undefined : await hashPassword(body.data.password!);
-    const rawSessionToken = randomBytes(32).toString("base64url");
-    const sessionExpiresAt = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-    const accepted = await prisma.$transaction(async (transaction) => {
-      const claimed = await transaction.teamInvitation.updateMany({
-        where: {
-          id: invitation.id,
-          status: "PENDING",
-          codeHash: invitation.codeHash,
-          expiresAt: { gt: now },
-          attempts: { lt: CODE_ATTEMPT_LIMIT },
-        },
-        data: { status: "ACCEPTED", pendingEmail: null, acceptedAt: now, ...(existing ? { acceptedByUserId: existing.id } : {}) },
-      });
-      if (claimed.count !== 1) throw new Error("TeamInvitationAlreadyUsed");
-
-      const user = existing
-        ? await transaction.user.findUniqueOrThrow({ where: { id: existing.id }, select: { id: true, email: true, role: true } })
-        : await transaction.user.create({
-          data: { email: invitation.email, displayName: invitation.fullName, passwordHash, emailVerifiedAt: now },
-          select: { id: true, email: true, role: true },
-        });
-
-      if (existing) {
-        await transaction.teamInvitation.update({ where: { id: invitation.id }, data: { acceptedByUserId: user.id } });
-      }
-      await transaction.teamMembership.upsert({
-        where: { userId: user.id },
-        create: { userId: user.id, fullName: invitation.fullName, role: invitation.role, status: "ACTIVE" },
-        update: { fullName: invitation.fullName, role: invitation.role, status: "ACTIVE", joinedAt: now },
-      });
-      await transaction.session.create({
-        data: { tokenHash: hashToken(rawSessionToken), userId: user.id, expiresAt: sessionExpiresAt },
-      });
-      await transaction.auditEvent.create({
-        data: {
-          actorUserId: user.id,
-          targetUserId: user.id,
-          action: "team.invitation_accepted",
-          outcome: "success",
-          metadata: { invitationId: invitation.id, role: invitation.role },
-          ipAddress: auditIp(req),
-        },
-      });
-      return user;
+    const activated = await activateTeamInvitation({
+      ...body.data,
+      authenticatedUserId: req.user?.id,
+      ipAddress: auditIp(req),
     });
     if (body.data.client === "mobile") {
       return res.status(201).json({
         success: true,
         message: "Your CODEMIND team account is ready.",
-        user: { ...accepted, teamRole: invitation.role },
-        sessionToken: rawSessionToken,
+        user: activated.user,
+        sessionToken: activated.sessionToken,
       });
     }
-    res.append("Set-Cookie", sessionCookie(rawSessionToken, 7 * 24 * 60 * 60));
+    res.append("Set-Cookie", sessionCookie(activated.sessionToken, 7 * 24 * 60 * 60));
     return res.status(201).json({
       success: true,
       message: "Your CODEMIND team account is ready.",
-      user: { ...accepted, teamRole: invitation.role },
+      user: activated.user,
     });
   } catch (error) {
-    if (error instanceof Error && error.message === "TeamInvitationAlreadyUsed") {
+    if (error instanceof TeamInvitationActivationError && error.kind === "invalid") {
       return res.status(400).json({ success: false, message: "This team invitation is invalid, expired, or already used." });
     }
-    if (isUniqueConstraint(error)) {
+    if (error instanceof TeamInvitationActivationError && error.kind === "conflict") {
       return res.status(409).json({ success: false, message: "An account or team membership already exists for this invitation." });
     }
     console.error("Team invitation acceptance failed:", error instanceof Error ? error.name : "UnknownError");
@@ -359,7 +227,7 @@ router.post("/invitations", requireManager, limitTeamWrites, async (req, res) =>
   const manager = managerFrom(res);
   try {
     if (!await reauthenticate(manager, body.data.currentPassword)) return res.status(403).json({ success: false, message: "Password confirmation failed." });
-    if (body.data.role === "ADMIN" && manager.role !== "OWNER") {
+    if (!canAssignTeamRole(manager, body.data.role)) {
       return res.status(403).json({ success: false, message: "Only the permanent owner can invite a team administrator." });
     }
     const current = new Date();
@@ -409,7 +277,7 @@ router.post("/invitations", requireManager, limitTeamWrites, async (req, res) =>
     });
 
     try {
-      await sendTeamInvitation(invitation);
+      await sendTeamInvitationNotification(invitation);
     } catch (error) {
       await markInvitationDeliveryFailed(invitation.id, manager, req);
       console.error("Team invitation email delivery failed:", error instanceof Error ? error.name : "UnknownError");
@@ -499,7 +367,7 @@ router.post("/invitations/:id/replace", requireManager, limitTeamWrites, async (
     });
     if (!newInvitation) return res.status(404).json({ success: false, message: "Unused invitation not found." });
     try {
-      await sendTeamInvitation(newInvitation);
+      await sendTeamInvitationNotification(newInvitation);
     } catch (error) {
       await markInvitationDeliveryFailed(newInvitation.id, manager, req);
       console.error("Replacement team invitation delivery failed:", error instanceof Error ? error.name : "UnknownError");
@@ -537,10 +405,7 @@ router.patch("/members/:id", requireManager, limitTeamWrites, async (req, res) =
       return res.status(403).json({ success: false, message: "The permanent owner is protected from team role and status changes." });
     }
     if (manager.id === target.userId) return res.status(403).json({ success: false, message: "You cannot change your own team permissions or status." });
-    if (body.data.role === "ADMIN" && manager.role !== "OWNER" && target.role !== "ADMIN") {
-      return res.status(403).json({ success: false, message: "Only the permanent owner can grant team administrator access." });
-    }
-    if (body.data.role && target.role === "ADMIN" && body.data.role !== "ADMIN" && manager.role !== "OWNER") {
+    if (body.data.role && !canAssignTeamRole(manager, body.data.role, target.role)) {
       return res.status(403).json({ success: false, message: "Only the permanent owner can revoke team administrator access." });
     }
     const updateData = {

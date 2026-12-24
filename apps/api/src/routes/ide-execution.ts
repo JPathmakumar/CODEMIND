@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { Prisma } from "../generated/prisma/client.js";
 import { ownerId } from "../auth.js";
 import { prisma } from "../lib/prisma.js";
-import { collectRepositoryFiles, getOwnedWorkspace, getWorkspaceSandbox, prepareWorkspaceSandbox } from "../services/ide-sandbox.service.js";
+import { collectRepositoryFiles, getOwnedWorkspace, getWorkspaceSandbox, prepareWorkspaceSandbox } from "../services/sandbox/sandbox-execution.service.js";
 import { isWorkspaceExcludedPath, reconcileEmptyStandaloneWorkspace } from "../utils/ide-workspace-sync.js";
 
 const router = Router();

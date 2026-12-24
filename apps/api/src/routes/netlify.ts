@@ -3,8 +3,8 @@ import { Router } from "express";
 import { z } from "zod";
 import { ownerId } from "../auth.js";
 import { prisma } from "../lib/prisma.js";
-import { decryptGitHubToken, encryptGitHubToken } from "../services/github-oauth.service.js";
-import { getOwnedWorkspace, prepareWorkspaceSandbox } from "../services/ide-sandbox.service.js";
+import { decryptGitHubToken, encryptGitHubToken } from "../services/github/github-oauth.service.js";
+import { getOwnedWorkspace, prepareWorkspaceSandbox } from "../services/sandbox/sandbox-execution.service.js";
 
 const router = Router();
 const apiBase = "https://api.netlify.com/api/v1";

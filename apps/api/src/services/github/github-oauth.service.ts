@@ -1,5 +1,5 @@
 import { createCipheriv, createDecipheriv, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { safeAuthenticatedPath } from "./auth-redirect.service.js";
+import { safeAuthenticatedPath } from "../auth-redirect.service.js";
 
 export type GitHubOAuthIntent = "login" | "link";
 export interface GitHubOAuthState {

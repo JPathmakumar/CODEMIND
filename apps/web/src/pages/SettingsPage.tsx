@@ -4,7 +4,7 @@ import {
   Activity, Bell, BrainCircuit, Check, ChevronDown, ChevronRight, Code2, CreditCard,
   Download, Eye, EyeOff, KeyRound, LockKeyhole, Menu, Palette, Shield, Trash2, UserRound, X,
 } from "lucide-react";
-import { authRequest } from "../auth/AuthContext";
+import { authRequest } from "../auth/auth-request";
 import {
   accountSettingsRequest, applyThemePreference, currentThemePreference,
   type SettingsProfile, type SettingsSnapshot, type ThemePreference,

@@ -53,7 +53,7 @@ test("official team invitations, activation, isolation, and management authoriza
     prisma = database.prisma;
     const { app } = await import("../src/app.js");
     const { hashToken } = await import("../src/auth.js");
-    const { hashTeamSetupCode } = await import("../src/services/team-invitation-code.service.js");
+    const { hashTeamSetupCode } = await import("../src/services/members/member-setup-code.service.js");
     const originalTrustProxy = app.get("trust proxy");
     app.set("trust proxy", "loopback");
     restoreTrustProxy = () => app.set("trust proxy", originalTrustProxy);

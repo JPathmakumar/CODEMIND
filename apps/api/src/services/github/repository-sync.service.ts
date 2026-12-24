@@ -3,10 +3,10 @@ import { lstat, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises"
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Octokit } from "octokit";
-import { extractRepositoryArchive, type ExtractionProgress, type ExtractionResult } from "./archive-extraction.service.js";
-import { downloadRepositoryArchiveToFile, GitHubDownloadError } from "./github-download.service.js";
+import { extractRepositoryArchive, type ExtractionProgress, type ExtractionResult } from "../archive-extraction.service.js";
+import { downloadRepositoryArchiveToFile, GitHubDownloadError } from "../github-download.service.js";
 
-export const repositoryStorageDirectory = new URL("../../storage/repositories/", import.meta.url);
+export const repositoryStorageDirectory = new URL("../../../storage/repositories/", import.meta.url);
 const storagePath = fileURLToPath(repositoryStorageDirectory);
 
 export type RepositorySyncProgress = {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { generateTeamSetupCode, hashTeamSetupCode, verifyTeamSetupCode } from "../src/services/team-invitation-code.service.js";
+import { generateTeamSetupCode, hashTeamSetupCode, verifyTeamSetupCode } from "../src/services/members/member-setup-code.service.js";
 
 test("team setup codes are six digits and are stored only as keyed hashes", () => {
   const previousSecret = process.env.TEAM_INVITATION_CODE_SECRET;

@@ -1,84 +1,21 @@
 import { Router } from "express";
-import { lstat, readFile } from "node:fs/promises";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import type { Prisma } from "../generated/prisma/client.js";
 import { ownerId } from "../auth.js";
 import { prisma } from "../lib/prisma.js";
 import { isWorkspaceCredentialPath, isWorkspaceGeneratedPath } from "../utils/ide-workspace-sync.js";
-import { projectDirectoryLimits } from "../services/project-files.service.js";
-import { workspaceDirectoryPage } from "../services/ide-workspace-files.service.js";
+import { projectDirectoryLimits } from "../services/storage/file-access.service.js";
+import { workspaceDirectoryPage } from "../services/workspaces/workspace-directory.service.js";
+import { isEligibleWorkspacePath, isSafeWorkspacePath, publicWorkspaceFiles, searchWorkspaceFiles } from "../services/workspaces/workspace-file.service.js";
+import { readRepositoryFile } from "../services/ide/ide-file.service.js";
+import { listUserWorkspaces, userOwnsRepository } from "../services/projects/index.js";
 
 const router = Router();
-const repositoryStorage = fileURLToPath(new URL("../../storage/repositories/", import.meta.url));
-
-function isSafeWorkspacePath(value: string) {
-  return !value.includes("\\") && !value.includes("\0") && !value.startsWith("/") &&
-    value.split("/").every((part) => part !== "" && part !== "." && part !== "..");
-}
-function isEligibleWorkspacePath(value: string) {
-  return isSafeWorkspacePath(value) && !isWorkspaceCredentialPath(value) && !isWorkspaceGeneratedPath(value);
-}
-function publicFiles(value: unknown) {
-  const storedFiles = value && typeof value === "object" && !Array.isArray(value)
-    ? value as Record<string, unknown>
-    : {};
-  const files: Record<string, string> = {};
-  let credentialFiles = 0;
-  let generatedPaths = 0;
-  for (const [path, content] of Object.entries(storedFiles)) {
-    if (isWorkspaceCredentialPath(path)) { credentialFiles += 1; continue; }
-    if (isWorkspaceGeneratedPath(path)) { generatedPaths += 1; continue; }
-    if (typeof content === "string") files[path] = content;
-  }
-  return { files, excluded: { credentialFiles, generatedPaths } };
-}
 function publicWorkspace<T extends { files: unknown }>(workspace: T) {
-  return { ...workspace, files: publicFiles(workspace.files).files };
+  return { ...workspace, files: publicWorkspaceFiles(workspace.files).files };
 }
 function publicWorkspaceSummary<T extends { files: unknown }>({ files: _files, ...workspace }: T) {
   return workspace;
-}
-function searchWorkspaceFiles(value: unknown, query: string, cursor: number, limit: number) {
-  const storedFiles = value && typeof value === "object" && !Array.isArray(value)
-    ? value as Record<string, unknown>
-    : {};
-  const matches = Object.entries(storedFiles)
-    .filter((entry): entry is [string, string] => typeof entry[1] === "string" &&
-      isSafeWorkspacePath(entry[0]) && !isWorkspaceCredentialPath(entry[0]) &&
-      !isWorkspaceGeneratedPath(entry[0]) && entry[0].toLocaleLowerCase().includes(query.toLocaleLowerCase()))
-    .sort(([left], [right]) => left.localeCompare(right));
-  const entries = matches.slice(cursor, cursor + limit).map(([filePath, content]) => {
-    const name = filePath.split("/").pop() ?? filePath;
-    const size = Buffer.byteLength(content, "utf8");
-    const reason = content.includes("\0") ? "binary-file" : size > projectDirectoryLimits.maxFileBytes ? "file-too-large" : undefined;
-    return {
-      path: filePath,
-      name,
-      type: reason ? "unsupported" as const : "file" as const,
-      size,
-      ...(reason ? { reason } : {}),
-    };
-  });
-  const hasMore = cursor + entries.length < matches.length;
-  return { entries, cursor: hasMore ? cursor + entries.length : null, hasMore, pageSize: limit };
-}
-async function readRepositoryFile(repositoryId: string | null, relativePath: string) {
-  if (!repositoryId || !isSafeWorkspacePath(relativePath) || isWorkspaceCredentialPath(relativePath) || isWorkspaceGeneratedPath(relativePath)) return null;
-  const root = path.resolve(repositoryStorage, repositoryId);
-  const target = path.resolve(root, relativePath);
-  if (!target.startsWith(root + path.sep)) return null;
-  let current = root;
-  for (const [index, part] of relativePath.split("/").entries()) {
-    current = path.join(current, part);
-    try {
-      const metadata = await lstat(current);
-      if (metadata.isSymbolicLink() || (index < relativePath.split("/").length - 1 && !metadata.isDirectory()) || (index === relativePath.split("/").length - 1 && !metadata.isFile())) return null;
-      if (index === relativePath.split("/").length - 1 && metadata.size <= 1_000_000) return await readFile(current, "utf8");
-    } catch { return null; }
-  }
-  return null;
 }
 const workspaceIdSchema = z.string().uuid();
 const jsonObjectSchema = z.record(z.string(), z.unknown());
@@ -119,25 +56,9 @@ function ownedWorkspaceId(value: unknown) {
   return workspaceIdSchema.safeParse(value);
 }
 
-async function verifyOwnedRepository(repositoryId: string | null | undefined, userId: string) {
-  if (repositoryId === undefined || repositoryId === null) return true;
-  const repository = await prisma.repository.findFirst({
-    where: { id: repositoryId, ownerId: userId },
-    select: { id: true },
-  });
-  return Boolean(repository);
-}
-
 router.get("/", async (req, res) => {
   const includeArchived = req.query.includeArchived === "true";
-  const workspaces = await prisma.iDEWorkspace.findMany({
-    where: {
-      ownerId: ownerId(req),
-      ...(includeArchived ? {} : { archivedAt: null }),
-    },
-    orderBy: [{ updatedAt: "desc" }, { createdAt: "desc" }],
-    include: { repository: { select: { id: true, fullName: true } } },
-  });
+  const workspaces = await listUserWorkspaces(ownerId(req), includeArchived);
   return res.json({ success: true, workspaces: workspaces.map(publicWorkspaceSummary) });
 });
 
@@ -147,7 +68,7 @@ router.post("/", async (req, res) => {
     return res.status(400).json({ success: false, message: "Workspace details are invalid.", issues: parsed.error.issues });
   }
   const userId = ownerId(req);
-  if (!await verifyOwnedRepository(parsed.data.repositoryId, userId)) {
+  if (!await userOwnsRepository(parsed.data.repositoryId, userId)) {
     return res.status(404).json({ success: false, message: "Repository not found." });
   }
   const workspace = await prisma.iDEWorkspace.create({
@@ -182,7 +103,7 @@ router.get("/:id/files", async (req, res) => {
   if (!workspace) return res.status(404).json({ success: false, message: "Workspace not found." });
   const settings = workspace.settings && typeof workspace.settings === "object" && !Array.isArray(workspace.settings) ? workspace.settings as Record<string, unknown> : {};
   const deletedFiles = Array.isArray(settings.deletedFiles) ? settings.deletedFiles.filter((path): path is string => typeof path === "string") : [];
-  const listing = publicFiles(workspace.files);
+  const listing = publicWorkspaceFiles(workspace.files);
   return res.json({ success: true, ...listing, deletedFiles });
 });
 
@@ -329,7 +250,7 @@ router.patch("/:id", async (req, res) => {
     select: { id: true },
   });
   if (!existing) return res.status(404).json({ success: false, message: "Workspace not found." });
-  if (!await verifyOwnedRepository(parsed.data.repositoryId, userId)) {
+  if (!await userOwnsRepository(parsed.data.repositoryId, userId)) {
     return res.status(404).json({ success: false, message: "Repository not found." });
   }
   const workspace = await prisma.iDEWorkspace.update({

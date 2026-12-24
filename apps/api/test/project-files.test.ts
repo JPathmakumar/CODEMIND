@@ -8,7 +8,7 @@ import {
   listProjectFiles,
   projectDirectoryLimits,
   searchProjectFiles,
-} from "../src/services/project-files.service.js";
+} from "../src/services/storage/file-access.service.js";
 
 test("recursive project listing includes nested and hidden configuration files", async () => {
   const root = await mkdtemp(path.join(tmpdir(), "codemind-project-files-"));

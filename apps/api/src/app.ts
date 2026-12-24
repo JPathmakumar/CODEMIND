@@ -18,8 +18,8 @@ import ideAgentsRouter from "./routes/ide-agents.js";
 import settingsRouter from "./routes/settings.js";
 import { authenticate, requireAuth } from "./auth.js";
 import { createAllowedOrigins } from "./utils/allowed-origins.js";
-import { prisma } from "./lib/prisma.js";
-import { databaseConnectionErrorCode } from "./utils/database-connection-error.js";
+import { checkApiDependencies } from "./services/health/health.service.js";
+import { checkSupabaseHealth } from "./services/supabase/supabase-health.service.js";
 
 export const app = express();
 
@@ -60,24 +60,28 @@ app.use("/api/ide/github", requireAuth, ideGitHubRouter);
 app.use("/api/ide/netlify", requireAuth, netlifyRouter);
 app.use("/api/ide/agents", requireAuth, ideAgentsRouter);
 
+app.get("/api/supabase/status", async (_req, res) => {
+  return res.json({
+    success: true,
+    supabase: await checkSupabaseHealth(),
+  });
+});
+
 app.get("/api/health", async (_req, res) => {
-  try {
-    await prisma.$queryRaw`SELECT 1`;
-    return res.json({
-      success: true,
-      application: "CODEMIND",
-      status: "operational",
-      dependencies: { database: "connected" },
-    });
-  } catch (error) {
-    console.error("API database health check failed.", {
-      code: databaseConnectionErrorCode(error) ?? "DATABASE_QUERY_FAILED",
-    });
+  const dependencies = await checkApiDependencies();
+  const databaseAvailable = dependencies.database.status === "connected";
+  if (!databaseAvailable) {
     return res.status(503).json({
       success: false,
       application: "CODEMIND",
       status: "degraded",
-      dependencies: { database: "unavailable" },
+      dependencies,
     });
   }
+  return res.json({
+    success: true,
+    application: "CODEMIND",
+    status: "operational",
+    dependencies,
+  });
 });

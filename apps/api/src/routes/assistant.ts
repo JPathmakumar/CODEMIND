@@ -1,20 +1,18 @@
 import { Router } from "express";
 import { z } from "zod";
-import path from "node:path";
-import fs from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import type { Prisma } from "../generated/prisma/client.js";
 
 import { prisma } from "../lib/prisma.js";
 import { ownerId } from "../auth.js";
-import { askNexus, NexusProviderError } from "../services/ai.service.js";
-import { getAccountAIConfiguration } from "../services/account-settings.service.js";
-import type { AccountAIConfiguration } from "../services/account-settings.service.js";
-import type { NexusHistoryMessage } from "../services/ai.service.js";
-import { retrieveRepositoryContext } from "../services/repository-context.service.js";
+import { NexusProviderError } from "../services/ai/ai-provider.service.js";
+import { getAccountAIConfiguration } from "../services/ai/account-ai-configuration.service.js";
+import type { AccountAIConfiguration } from "../services/ai/account-ai-configuration.service.js";
+import type { NexusHistoryMessage } from "../services/ai/ai-provider.service.js";
+import { loadNexusRepositoryContext } from "../services/nexus/nexus-context.service.js";
+import { loadNexusHistory } from "../services/nexus/nexus-conversation.service.js";
+import { askNexusAndTrack } from "../services/nexus/nexus-usage.service.js";
 
 const router = Router();
-const storageDirectory = fileURLToPath(new URL("../../storage/repositories/", import.meta.url));
 const messageSchema = z.object({
   message: z.string().trim().min(1).max(10000),
   clientMessageId: z.string().uuid(),
@@ -26,56 +24,6 @@ const HISTORY_LIMIT = 16;
 
 function getId(value: unknown) {
   return conversationIdSchema.safeParse(value);
-}
-
-async function askAndTrack(
-  userId: string,
-  message: string,
-  context?: string,
-  history?: NexusHistoryMessage[],
-  configuration?: AccountAIConfiguration,
-) {
-  const startedAt = Date.now();
-  let status = "SUCCESS";
-  try {
-    return await askNexus(message, context, history, configuration);
-  } catch (error) {
-    status = "FAILED";
-    throw error;
-  } finally {
-    try {
-      const provider = configuration?.provider ?? process.env.AI_PROVIDER ?? "ollama";
-      await prisma.aIRequest.create({
-        data: {
-          userId,
-          provider,
-          model: configuration?.model ?? (provider.toLowerCase() === "gemini" ? process.env.GEMINI_MODEL : process.env.OLLAMA_MODEL) ?? "default",
-          status,
-          responseTimeMs: Date.now() - startedAt,
-        },
-      });
-    } catch (error) {
-      console.error("NEXUS usage metric could not be recorded:", error instanceof Error ? error.name : "UnknownError");
-    }
-  }
-}
-
-async function loadRepositoryContext(repositoryId: string | null, message: string, userId: string) {
-  if (!repositoryId) {
-    return { repository: null, retrieved: null };
-  }
-
-  const repository = await prisma.repository.findFirst({ where: { id: repositoryId, ownerId: userId } });
-  if (!repository) return { repository: false as const, retrieved: null };
-
-  const repositoryRoot = path.resolve(storageDirectory, repository.id);
-  const stats = await fs.stat(repositoryRoot).catch(() => null);
-  if (!stats?.isDirectory()) {
-    return { repository, retrieved: false as const };
-  }
-
-  const retrieved = await retrieveRepositoryContext(repositoryRoot, message);
-  return { repository, retrieved };
 }
 
 router.get("/conversations", async (req, res) => {
@@ -201,23 +149,15 @@ router.post("/conversations/:id/messages", async (req, res) => {
       const conversation = await prisma.conversation.findFirst({ where: { id: id.data, ownerId: ownerId(req) } });
       if (!conversation) return res.status(404).json({ success: false, message: "Conversation not found." });
 
-      const previous = await prisma.message.findMany({
-        where: { conversationId: id.data, OR: [{ role: "ASSISTANT" }, { response: { isNot: null } }] },
-        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-        take: HISTORY_LIMIT,
-      });
-      const history: NexusHistoryMessage[] = previous.reverse().map((turn) => ({
-        role: turn.role === "USER" ? "user" : "assistant",
-        content: turn.content,
-      }));
+      const history: NexusHistoryMessage[] = await loadNexusHistory(id.data, HISTORY_LIMIT);
 
-      const contextResult = await loadRepositoryContext(conversation.repositoryId, message, ownerId(req));
+      const contextResult = await loadNexusRepositoryContext(conversation.repositoryId, message, ownerId(req));
       if (contextResult.repository === false) return res.status(404).json({ success: false, message: "Selected repository no longer exists." });
       if (contextResult.retrieved === false) return res.status(409).json({ success: false, message: "Repository source code is not downloaded. Download the repository before asking NEXUS about it." });
 
       const evidence = contextResult.retrieved?.snippets ?? [];
       const aiConfiguration = await getAccountAIConfiguration(ownerId(req));
-      const reply = await askAndTrack(ownerId(req), message, contextResult.retrieved?.context, history, aiConfiguration);
+      const reply = await askNexusAndTrack(ownerId(req), message, contextResult.retrieved?.context, history, aiConfiguration);
       const userContent = await prisma.$transaction(async (tx) => {
         const userMessage = await tx.message.create({
           data: { conversationId: id.data, role: "USER", content: message, clientMessageId },
@@ -288,10 +228,10 @@ router.post("/chat", async (req, res) => {
   const body = z.object({ message: z.string().trim().min(1).max(10000), repositoryId: z.string().uuid().optional() }).safeParse(req.body);
   if (!body.success) return res.status(400).json({ success: false, message: "Please provide a valid message and repository ID." });
   try {
-    const contextResult = await loadRepositoryContext(body.data.repositoryId ?? null, body.data.message, ownerId(req));
+    const contextResult = await loadNexusRepositoryContext(body.data.repositoryId ?? null, body.data.message, ownerId(req));
     if (contextResult.repository === false) return res.status(404).json({ success: false, message: "Repository not found." });
     if (contextResult.retrieved === false) return res.status(409).json({ success: false, message: "Repository source code is not downloaded. Please download the repository first." });
-    const reply = await askAndTrack(ownerId(req), body.data.message, contextResult.retrieved?.context);
+    const reply = await askNexusAndTrack(ownerId(req), body.data.message, contextResult.retrieved?.context);
     return res.json({
       success: true,
       assistant: "NEXUS",
