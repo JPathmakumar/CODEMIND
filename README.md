@@ -30,6 +30,8 @@ It is designed to give developers a place to understand code, build projects, ma
 
 ---
 
+> **🚀 Coming Soon:** A public link to access CODEMIND directly through your browser will be available soon. Stay tuned for the official launch!
+
 # What is CODEMIND?
 
 CODEMIND is a multi-application software development platform built around an intelligent coding assistant called **NEXUS AI**.
