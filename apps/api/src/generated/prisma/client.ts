@@ -111,3 +111,68 @@ export type Conversation = Prisma.ConversationModel
  * 
  */
 export type Message = Prisma.MessageModel
+/**
+ * Model DeveloperProfile
+ * 
+ */
+export type DeveloperProfile = Prisma.DeveloperProfileModel
+/**
+ * Model DeveloperFollow
+ * 
+ */
+export type DeveloperFollow = Prisma.DeveloperFollowModel
+/**
+ * Model CommunityPost
+ * 
+ */
+export type CommunityPost = Prisma.CommunityPostModel
+/**
+ * Model CommunityComment
+ * 
+ */
+export type CommunityComment = Prisma.CommunityCommentModel
+/**
+ * Model CommunityLike
+ * 
+ */
+export type CommunityLike = Prisma.CommunityLikeModel
+/**
+ * Model CommunityShare
+ * 
+ */
+export type CommunityShare = Prisma.CommunityShareModel
+/**
+ * Model ProjectShowcase
+ * 
+ */
+export type ProjectShowcase = Prisma.ProjectShowcaseModel
+/**
+ * Model CommunityDiscussion
+ * 
+ */
+export type CommunityDiscussion = Prisma.CommunityDiscussionModel
+/**
+ * Model CommunityDiscussionReply
+ * 
+ */
+export type CommunityDiscussionReply = Prisma.CommunityDiscussionReplyModel
+/**
+ * Model CollaborationInvitation
+ * 
+ */
+export type CollaborationInvitation = Prisma.CollaborationInvitationModel
+/**
+ * Model CommunityNotification
+ * 
+ */
+export type CommunityNotification = Prisma.CommunityNotificationModel
+/**
+ * Model UserBlock
+ * 
+ */
+export type UserBlock = Prisma.UserBlockModel
+/**
+ * Model CommunityReport
+ * 
+ */
+export type CommunityReport = Prisma.CommunityReportModel

@@ -24,6 +24,7 @@
     "@babel/parser": "^7.29.15",
     "@babel/traverse": "^7.29.15",
     "@google/genai": "^3.6.1",
+    "@supabase/supabase-js": "^2.120.1",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.0",
     "@vercel/sandbox": "^5.2.0",

@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, NavLink, Navigate, useLocation } from "react-router-dom";
 import {
   Activity, BrainCircuit, ChevronLeft, ChevronRight, FolderGit2,
-  LayoutDashboard, MessageSquare, Moon, Network, Plus, Search, Sun, Code2, Settings, Shield,
+  LayoutDashboard, MessageSquare, Moon, Network, Plus, Search, Sun, Code2, Settings, Shield, Users,
 } from "lucide-react";
 import Repositories from "./pages/Repositories";
 import Architecture from "./pages/Architecture";
@@ -15,6 +15,7 @@ import { useAuth } from "./auth/useAuth";
 import { AuthPage, ProtectedRoute } from "./auth/AuthPages";
 import AdminPage from "./pages/Admin";
 import TeamAcceptPage from "./pages/TeamAcceptPage";
+import Community from "./pages/Community";
 import { accountSettingsRequest, applyThemePreference, currentThemePreference, type SettingsSnapshot, type ThemePreference } from "./services/account-settings";
 
 const CodeExplorer = lazy(() => import("./pages/CodeExplorer"));
@@ -99,6 +100,7 @@ const navigation = [
   { to: "/explorer", label: "NEXUS IDE", icon: Search },
   { to: "/architecture", label: "Architecture", icon: Network },
   { to: "/assistant", label: "NEXUS AI", icon: MessageSquare },
+  { to: "/community", label: "Community", icon: Users },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 
@@ -167,7 +169,7 @@ function AppLayout() {
     <main className="main-content">
       <header className="topbar"><div className="topbar-leading"><button className="mobile-menu-button icon-button" onClick={() => setMobileMenuPath(location.pathname)} aria-label="Open navigation"><span>☰</span></button><div className="breadcrumb">Workspace <span>/</span> <strong>{pageTitle}</strong></div></div><div className="topbar-actions"><button className="icon-button theme-toggle" onClick={() => void toggleTheme()} aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`} title={`Switch to ${darkMode ? "light" : "dark"} mode`}>{darkMode ? <Sun size={18} /> : <Moon size={18} />}</button><NavLink className="icon-button topbar-nexus" to="/assistant" aria-label="Open NEXUS AI" title="NEXUS AI"><BrainCircuit size={18} /></NavLink><NavLink className="icon-button" to="/settings" aria-label="Account settings" title="Account settings"><Settings size={18} /></NavLink></div></header>
       {appearanceError && <p className="settings-global-error" role="alert">{appearanceError}</p>}
-      <Routes><Route path="/dashboard" element={<Dashboard />} /><Route path="/admin" element={<AdminPage />} /><Route path="/repositories" element={<Repositories />} /><Route path="/ide" element={<Suspense fallback={<div className="loading-state">Loading Monaco IDE…</div>}><CodeExplorer /></Suspense>} /><Route path="/explorer" element={<Suspense fallback={<div className="loading-state">Loading Monaco IDE…</div>}><CodeExplorer /></Suspense>} /><Route path="/architecture" element={<Architecture />} /><Route path="/assistant" element={<Nexus />} /><Route path="/settings/*" element={<SettingsPage />} /><Route path="/settings" element={<SettingsPage />} /><Route path="/profile" element={<Navigate to={`/settings/profile${location.search}`} replace />} /><Route path="*" element={<Dashboard />} /></Routes>
+      <Routes><Route path="/dashboard" element={<Dashboard />} /><Route path="/admin" element={<AdminPage />} /><Route path="/repositories" element={<Repositories />} /><Route path="/ide" element={<Suspense fallback={<div className="loading-state">Loading Monaco IDE…</div>}><CodeExplorer /></Suspense>} /><Route path="/explorer" element={<Suspense fallback={<div className="loading-state">Loading Monaco IDE…</div>}><CodeExplorer /></Suspense>} /><Route path="/architecture" element={<Architecture />} /><Route path="/assistant" element={<Nexus />} /><Route path="/community" element={<Community />} /><Route path="/settings/*" element={<SettingsPage />} /><Route path="/settings" element={<SettingsPage />} /><Route path="/profile" element={<Navigate to={`/settings/profile${location.search}`} replace />} /><Route path="*" element={<Dashboard />} /></Routes>
     </main>
   </div>;
 }

@@ -8,12 +8,16 @@ export interface SupabaseStatus {
   serviceRoleConfigured: boolean;
 }
 
-export async function checkSupabaseHealth(fetcher: typeof fetch = globalThis.fetch): Promise<SupabaseStatus> {
+export async function checkSupabaseHealth(
+  fetcher: typeof fetch = globalThis.fetch,
+  probeConnection = true,
+): Promise<SupabaseStatus> {
   const configuration = getSupabaseConfiguration();
   if (configuration.status === "not_configured") {
     const rawUrl = (process.env.SUPABASE_URL || "").trim();
     const rawAnonKey = (process.env.SUPABASE_ANON_KEY || "").trim();
-    if (rawUrl || rawAnonKey) {
+    const rawServiceRoleKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+    if (rawUrl || rawAnonKey || rawServiceRoleKey) {
       return {
         status: "connection_failed",
         detail: rawUrl && !configuration.url
@@ -24,7 +28,15 @@ export async function checkSupabaseHealth(fetcher: typeof fetch = globalThis.fet
     }
     return {
       status: "not_configured",
-      detail: "Set SUPABASE_URL and SUPABASE_ANON_KEY on the API server or EXPO_PUBLIC values on Expo.",
+      detail: "Set SUPABASE_URL and SUPABASE_ANON_KEY on the API server to enable the optional integration.",
+      serviceRoleConfigured: configuration.serviceRoleConfigured,
+    };
+  }
+
+  if (!probeConnection) {
+    return {
+      status: "configured",
+      detail: "Supabase server configuration is present; connectivity has not been checked.",
       serviceRoleConfigured: configuration.serviceRoleConfigured,
     };
   }

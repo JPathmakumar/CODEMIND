@@ -212,6 +212,7 @@ export type IDEWorkspaceWhereInput = {
   archivedAt?: Prisma.DateTimeNullableFilter<"IDEWorkspace"> | Date | string | null
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   repository?: Prisma.XOR<Prisma.RepositoryNullableScalarRelationFilter, Prisma.RepositoryWhereInput> | null
+  projectShowcases?: Prisma.ProjectShowcaseListRelationFilter
 }
 
 export type IDEWorkspaceOrderByWithRelationInput = {
@@ -227,6 +228,7 @@ export type IDEWorkspaceOrderByWithRelationInput = {
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   owner?: Prisma.UserOrderByWithRelationInput
   repository?: Prisma.RepositoryOrderByWithRelationInput
+  projectShowcases?: Prisma.ProjectShowcaseOrderByRelationAggregateInput
 }
 
 export type IDEWorkspaceWhereUniqueInput = Prisma.AtLeast<{
@@ -245,6 +247,7 @@ export type IDEWorkspaceWhereUniqueInput = Prisma.AtLeast<{
   archivedAt?: Prisma.DateTimeNullableFilter<"IDEWorkspace"> | Date | string | null
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   repository?: Prisma.XOR<Prisma.RepositoryNullableScalarRelationFilter, Prisma.RepositoryWhereInput> | null
+  projectShowcases?: Prisma.ProjectShowcaseListRelationFilter
 }, "id">
 
 export type IDEWorkspaceOrderByWithAggregationInput = {
@@ -290,6 +293,7 @@ export type IDEWorkspaceCreateInput = {
   archivedAt?: Date | string | null
   owner: Prisma.UserCreateNestedOneWithoutIdeWorkspacesInput
   repository?: Prisma.RepositoryCreateNestedOneWithoutIdeWorkspacesInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutWorkspaceInput
 }
 
 export type IDEWorkspaceUncheckedCreateInput = {
@@ -303,6 +307,7 @@ export type IDEWorkspaceUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutWorkspaceInput
 }
 
 export type IDEWorkspaceUpdateInput = {
@@ -316,6 +321,7 @@ export type IDEWorkspaceUpdateInput = {
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   owner?: Prisma.UserUpdateOneRequiredWithoutIdeWorkspacesNestedInput
   repository?: Prisma.RepositoryUpdateOneWithoutIdeWorkspacesNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type IDEWorkspaceUncheckedUpdateInput = {
@@ -329,6 +335,7 @@ export type IDEWorkspaceUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type IDEWorkspaceCreateManyInput = {
@@ -409,6 +416,11 @@ export type IDEWorkspaceMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
+}
+
+export type IDEWorkspaceNullableScalarRelationFilter = {
+  is?: Prisma.IDEWorkspaceWhereInput | null
+  isNot?: Prisma.IDEWorkspaceWhereInput | null
 }
 
 export type IDEWorkspaceCreateNestedManyWithoutOwnerInput = {
@@ -495,6 +507,22 @@ export type IDEWorkspaceUncheckedUpdateManyWithoutRepositoryNestedInput = {
   deleteMany?: Prisma.IDEWorkspaceScalarWhereInput | Prisma.IDEWorkspaceScalarWhereInput[]
 }
 
+export type IDEWorkspaceCreateNestedOneWithoutProjectShowcasesInput = {
+  create?: Prisma.XOR<Prisma.IDEWorkspaceCreateWithoutProjectShowcasesInput, Prisma.IDEWorkspaceUncheckedCreateWithoutProjectShowcasesInput>
+  connectOrCreate?: Prisma.IDEWorkspaceCreateOrConnectWithoutProjectShowcasesInput
+  connect?: Prisma.IDEWorkspaceWhereUniqueInput
+}
+
+export type IDEWorkspaceUpdateOneWithoutProjectShowcasesNestedInput = {
+  create?: Prisma.XOR<Prisma.IDEWorkspaceCreateWithoutProjectShowcasesInput, Prisma.IDEWorkspaceUncheckedCreateWithoutProjectShowcasesInput>
+  connectOrCreate?: Prisma.IDEWorkspaceCreateOrConnectWithoutProjectShowcasesInput
+  upsert?: Prisma.IDEWorkspaceUpsertWithoutProjectShowcasesInput
+  disconnect?: Prisma.IDEWorkspaceWhereInput | boolean
+  delete?: Prisma.IDEWorkspaceWhereInput | boolean
+  connect?: Prisma.IDEWorkspaceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.IDEWorkspaceUpdateToOneWithWhereWithoutProjectShowcasesInput, Prisma.IDEWorkspaceUpdateWithoutProjectShowcasesInput>, Prisma.IDEWorkspaceUncheckedUpdateWithoutProjectShowcasesInput>
+}
+
 export type IDEWorkspaceCreateWithoutOwnerInput = {
   id?: string
   name?: string
@@ -505,6 +533,7 @@ export type IDEWorkspaceCreateWithoutOwnerInput = {
   updatedAt?: Date | string
   archivedAt?: Date | string | null
   repository?: Prisma.RepositoryCreateNestedOneWithoutIdeWorkspacesInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutWorkspaceInput
 }
 
 export type IDEWorkspaceUncheckedCreateWithoutOwnerInput = {
@@ -517,6 +546,7 @@ export type IDEWorkspaceUncheckedCreateWithoutOwnerInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutWorkspaceInput
 }
 
 export type IDEWorkspaceCreateOrConnectWithoutOwnerInput = {
@@ -571,6 +601,7 @@ export type IDEWorkspaceCreateWithoutRepositoryInput = {
   updatedAt?: Date | string
   archivedAt?: Date | string | null
   owner: Prisma.UserCreateNestedOneWithoutIdeWorkspacesInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutWorkspaceInput
 }
 
 export type IDEWorkspaceUncheckedCreateWithoutRepositoryInput = {
@@ -583,6 +614,7 @@ export type IDEWorkspaceUncheckedCreateWithoutRepositoryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutWorkspaceInput
 }
 
 export type IDEWorkspaceCreateOrConnectWithoutRepositoryInput = {
@@ -611,6 +643,74 @@ export type IDEWorkspaceUpdateManyWithWhereWithoutRepositoryInput = {
   data: Prisma.XOR<Prisma.IDEWorkspaceUpdateManyMutationInput, Prisma.IDEWorkspaceUncheckedUpdateManyWithoutRepositoryInput>
 }
 
+export type IDEWorkspaceCreateWithoutProjectShowcasesInput = {
+  id?: string
+  name?: string
+  layout?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  archivedAt?: Date | string | null
+  owner: Prisma.UserCreateNestedOneWithoutIdeWorkspacesInput
+  repository?: Prisma.RepositoryCreateNestedOneWithoutIdeWorkspacesInput
+}
+
+export type IDEWorkspaceUncheckedCreateWithoutProjectShowcasesInput = {
+  id?: string
+  ownerId: string
+  repositoryId?: string | null
+  name?: string
+  layout?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  archivedAt?: Date | string | null
+}
+
+export type IDEWorkspaceCreateOrConnectWithoutProjectShowcasesInput = {
+  where: Prisma.IDEWorkspaceWhereUniqueInput
+  create: Prisma.XOR<Prisma.IDEWorkspaceCreateWithoutProjectShowcasesInput, Prisma.IDEWorkspaceUncheckedCreateWithoutProjectShowcasesInput>
+}
+
+export type IDEWorkspaceUpsertWithoutProjectShowcasesInput = {
+  update: Prisma.XOR<Prisma.IDEWorkspaceUpdateWithoutProjectShowcasesInput, Prisma.IDEWorkspaceUncheckedUpdateWithoutProjectShowcasesInput>
+  create: Prisma.XOR<Prisma.IDEWorkspaceCreateWithoutProjectShowcasesInput, Prisma.IDEWorkspaceUncheckedCreateWithoutProjectShowcasesInput>
+  where?: Prisma.IDEWorkspaceWhereInput
+}
+
+export type IDEWorkspaceUpdateToOneWithWhereWithoutProjectShowcasesInput = {
+  where?: Prisma.IDEWorkspaceWhereInput
+  data: Prisma.XOR<Prisma.IDEWorkspaceUpdateWithoutProjectShowcasesInput, Prisma.IDEWorkspaceUncheckedUpdateWithoutProjectShowcasesInput>
+}
+
+export type IDEWorkspaceUpdateWithoutProjectShowcasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  layout?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  owner?: Prisma.UserUpdateOneRequiredWithoutIdeWorkspacesNestedInput
+  repository?: Prisma.RepositoryUpdateOneWithoutIdeWorkspacesNestedInput
+}
+
+export type IDEWorkspaceUncheckedUpdateWithoutProjectShowcasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  repositoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  layout?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  settings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  files?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
 export type IDEWorkspaceCreateManyOwnerInput = {
   id?: string
   repositoryId?: string | null
@@ -633,6 +733,7 @@ export type IDEWorkspaceUpdateWithoutOwnerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   repository?: Prisma.RepositoryUpdateOneWithoutIdeWorkspacesNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type IDEWorkspaceUncheckedUpdateWithoutOwnerInput = {
@@ -645,6 +746,7 @@ export type IDEWorkspaceUncheckedUpdateWithoutOwnerInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type IDEWorkspaceUncheckedUpdateManyWithoutOwnerInput = {
@@ -681,6 +783,7 @@ export type IDEWorkspaceUpdateWithoutRepositoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   owner?: Prisma.UserUpdateOneRequiredWithoutIdeWorkspacesNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type IDEWorkspaceUncheckedUpdateWithoutRepositoryInput = {
@@ -693,6 +796,7 @@ export type IDEWorkspaceUncheckedUpdateWithoutRepositoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutWorkspaceNestedInput
 }
 
 export type IDEWorkspaceUncheckedUpdateManyWithoutRepositoryInput = {
@@ -708,6 +812,35 @@ export type IDEWorkspaceUncheckedUpdateManyWithoutRepositoryInput = {
 }
 
 
+/**
+ * Count Type IDEWorkspaceCountOutputType
+ */
+
+export type IDEWorkspaceCountOutputType = {
+  projectShowcases: number
+}
+
+export type IDEWorkspaceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  projectShowcases?: boolean | IDEWorkspaceCountOutputTypeCountProjectShowcasesArgs
+}
+
+/**
+ * IDEWorkspaceCountOutputType without action
+ */
+export type IDEWorkspaceCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the IDEWorkspaceCountOutputType
+   */
+  select?: Prisma.IDEWorkspaceCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * IDEWorkspaceCountOutputType without action
+ */
+export type IDEWorkspaceCountOutputTypeCountProjectShowcasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectShowcaseWhereInput
+}
+
 
 export type IDEWorkspaceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -722,6 +855,8 @@ export type IDEWorkspaceSelect<ExtArgs extends runtime.Types.Extensions.Internal
   archivedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   repository?: boolean | Prisma.IDEWorkspace$repositoryArgs<ExtArgs>
+  projectShowcases?: boolean | Prisma.IDEWorkspace$projectShowcasesArgs<ExtArgs>
+  _count?: boolean | Prisma.IDEWorkspaceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["iDEWorkspace"]>
 
 export type IDEWorkspaceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -771,6 +906,8 @@ export type IDEWorkspaceOmit<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type IDEWorkspaceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   repository?: boolean | Prisma.IDEWorkspace$repositoryArgs<ExtArgs>
+  projectShowcases?: boolean | Prisma.IDEWorkspace$projectShowcasesArgs<ExtArgs>
+  _count?: boolean | Prisma.IDEWorkspaceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type IDEWorkspaceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -786,6 +923,7 @@ export type $IDEWorkspacePayload<ExtArgs extends runtime.Types.Extensions.Intern
   objects: {
     owner: Prisma.$UserPayload<ExtArgs>
     repository: Prisma.$RepositoryPayload<ExtArgs> | null
+    projectShowcases: Prisma.$ProjectShowcasePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1194,6 +1332,7 @@ export interface Prisma__IDEWorkspaceClient<T, Null = never, ExtArgs extends run
   readonly [Symbol.toStringTag]: "PrismaPromise"
   owner<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   repository<T extends Prisma.IDEWorkspace$repositoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.IDEWorkspace$repositoryArgs<ExtArgs>>): Prisma.Prisma__RepositoryClient<runtime.Types.Result.GetResult<Prisma.$RepositoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  projectShowcases<T extends Prisma.IDEWorkspace$projectShowcasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.IDEWorkspace$projectShowcasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectShowcasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1650,6 +1789,30 @@ export type IDEWorkspace$repositoryArgs<ExtArgs extends runtime.Types.Extensions
    */
   include?: Prisma.RepositoryInclude<ExtArgs> | null
   where?: Prisma.RepositoryWhereInput
+}
+
+/**
+ * IDEWorkspace.projectShowcases
+ */
+export type IDEWorkspace$projectShowcasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectShowcase
+   */
+  select?: Prisma.ProjectShowcaseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectShowcase
+   */
+  omit?: Prisma.ProjectShowcaseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectShowcaseInclude<ExtArgs> | null
+  where?: Prisma.ProjectShowcaseWhereInput
+  orderBy?: Prisma.ProjectShowcaseOrderByWithRelationInput | Prisma.ProjectShowcaseOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectShowcaseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectShowcaseScalarFieldEnum | Prisma.ProjectShowcaseScalarFieldEnum[]
 }
 
 /**

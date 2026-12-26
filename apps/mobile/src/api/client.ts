@@ -24,7 +24,7 @@ export function createApiClient(
   const base = baseUrl.replace(/\/+$/, "");
 
   return {
-    async request<T extends object = Record<string, unknown>>(path: string, init: RequestInit = {}): Promise<ApiEnvelope<T>> {
+    async request<T extends object = Record<string, unknown>>(path: string, init: RequestInit = {}, timeoutMs = 30_000): Promise<ApiEnvelope<T>> {
       const headers = new Headers(init.headers);
       headers.set("Content-Type", "application/json");
       headers.set("Origin", mobileOrigin);
@@ -33,7 +33,7 @@ export function createApiClient(
 
       let response: Response;
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 30_000);
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
       if (init.signal) {
         if (init.signal.aborted) controller.abort();
         else init.signal.addEventListener("abort", () => controller.abort(), { once: true });
@@ -47,7 +47,7 @@ export function createApiClient(
         });
       } catch (error) {
         if (error instanceof Error && error.name === "AbortError") {
-          throw new ApiError(`The CODEMIND API request timed out after 30 seconds at ${base}.`, 408);
+          throw new ApiError(`The CODEMIND API request timed out after ${Math.round(timeoutMs / 1000)} seconds at ${base}.`, 408);
         }
         throw new ApiError(`Could not reach the CODEMIND API at ${base}. Check the API URL and network connection.`, 0);
       } finally {

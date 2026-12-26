@@ -84,6 +84,7 @@ export interface AccountSettings {
 
 export const queryKeys = {
   account: ["account-settings"] as const,
+  community: ["community-feed"] as const,
   repositories: ["repositories"] as const,
   github: ["github-repositories"] as const,
   workspaces: ["workspaces"] as const,
@@ -151,6 +152,7 @@ export async function sendConversationMessage(id: string, message: string, clien
   return mobileApi.request<{ userMessage: ConversationMessage; assistantMessage: ConversationMessage }>(
     `/assistant/conversations/${encodeURIComponent(id)}/messages`,
     { method: "POST", body: JSON.stringify({ message, clientMessageId }) },
+    600_000,
   );
 }
 
@@ -304,6 +306,37 @@ export async function disconnectGitHub() {
 
 export async function testGitHubConnection() {
   return mobileApi.request<{ username: string }>("/settings/connections/github/test", { method: "POST" });
+}
+
+export interface CommunityPost {
+  id: string;
+  postType: string;
+  title: string | null;
+  content: string;
+  tags: string[];
+  createdAt: string;
+  author: { id: string; displayName: string | null; username: string | null };
+  _count: { comments: number; likes: number; shares: number };
+  likedByViewer: boolean;
+}
+
+export async function getCommunityFeed() {
+  const response = await mobileApi.request<{ posts: CommunityPost[]; total: number }>("/community/feed?limit=30&offset=0");
+  return response.posts;
+}
+
+export async function createCommunityPost(content: string) {
+  const response = await mobileApi.request<{ post: CommunityPost }>("/community/posts", {
+    method: "POST",
+    body: JSON.stringify({ content, postType: "UPDATE", visibility: "PUBLIC" }),
+  });
+  return response.post;
+}
+
+export async function setCommunityLike(postId: string, liked: boolean) {
+  return mobileApi.request<{ liked: boolean }>(`/community/posts/${encodeURIComponent(postId)}/like`, {
+    method: liked ? "PUT" : "DELETE",
+  });
 }
 
 export async function saveProfile(profile: Pick<AccountSettings["profile"], "displayName" | "username" | "avatarUrl" | "bio">) {

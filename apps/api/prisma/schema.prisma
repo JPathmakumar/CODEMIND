@@ -35,6 +35,24 @@ model User {
   teamMembership    TeamMembership?
   createdTeamInvitations TeamInvitation[] @relation("TeamInvitationCreator")
   acceptedTeamInvitations TeamInvitation[] @relation("TeamInvitationAcceptor")
+  developerProfile  DeveloperProfile?
+  communityPosts    CommunityPost[]
+  communityComments CommunityComment[]
+  communityLikes    CommunityLike[]
+  communityShares   CommunityShare[]
+  following         DeveloperFollow[] @relation("CommunityFollower")
+  followers         DeveloperFollow[] @relation("CommunityFollowing")
+  projectShowcases  ProjectShowcase[]
+  communityDiscussions CommunityDiscussion[]
+  communityDiscussionReplies CommunityDiscussionReply[]
+  sentCollaborationInvitations CollaborationInvitation[] @relation("CollaborationRequester")
+  receivedCollaborationInvitations CollaborationInvitation[] @relation("CollaborationRecipient")
+  communityNotifications CommunityNotification[] @relation("CommunityNotificationRecipient")
+  communityActions CommunityNotification[] @relation("CommunityNotificationActor")
+  blockedUsers      UserBlock[] @relation("CommunityBlocking")
+  blockedByUsers    UserBlock[] @relation("CommunityBlocked")
+  communityReports  CommunityReport[] @relation("CommunityReporter")
+  reviewedCommunityReports CommunityReport[] @relation("CommunityReportReviewer")
 }
 
 enum UserRole {
@@ -236,6 +254,8 @@ model Repository {
 
   conversations Conversation[]
   ideWorkspaces IDEWorkspace[]
+  communityPosts CommunityPost[]
+  projectShowcases ProjectShowcase[]
 
   @@unique([ownerId, githubId])
   @@unique([ownerId, url])
@@ -255,6 +275,7 @@ model IDEWorkspace {
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
   archivedAt   DateTime?
+  projectShowcases ProjectShowcase[]
 
   @@index([ownerId, archivedAt, updatedAt])
   @@index([repositoryId])
@@ -295,4 +316,288 @@ model Message {
   createdAt       DateTime     @default(now())
 
   @@index([conversationId, createdAt])
+}
+
+enum CommunityPostType {
+  UPDATE
+  PROJECT
+  ACHIEVEMENT
+  ARTICLE
+  TUTORIAL
+  QUESTION
+}
+
+enum CommunityVisibility {
+  PUBLIC
+  FOLLOWERS
+  PRIVATE
+}
+
+enum ShowcaseStatus {
+  PLANNING
+  IN_PROGRESS
+  BETA
+  LIVE
+  ARCHIVED
+}
+
+enum CollaborationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  CANCELLED
+}
+
+enum CommunityNotificationType {
+  FOLLOW
+  LIKE
+  COMMENT
+  REPLY
+  PROJECT_UPDATE
+  COLLABORATION_REQUEST
+  MENTION
+}
+
+enum CommunityReportTarget {
+  USER
+  POST
+  COMMENT
+  SHOWCASE
+}
+
+enum CommunityReportStatus {
+  OPEN
+  REVIEWING
+  RESOLVED
+  DISMISSED
+}
+
+model DeveloperProfile {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  username       String   @unique
+  displayName    String?
+  profileImageUrl String?
+  bio            String?  @db.VarChar(500)
+  developerRole  String?  @db.VarChar(120)
+  skills         Json     @default("[]")
+  languages      Json     @default("[]")
+  frameworks     Json     @default("[]")
+  technologies   Json     @default("[]")
+  experience     String?  @db.Text
+  location       String?  @db.VarChar(160)
+  websiteUrl     String?
+  githubProfileUrl String?
+  portfolioLinks Json     @default("[]")
+  featuredProjects Json   @default("[]")
+  fieldVisibility Json    @default("{}")
+  isPublic       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([isPublic, createdAt])
+}
+
+model DeveloperFollow {
+  id          String @id @default(uuid())
+  followerId  String
+  follower    User   @relation("CommunityFollower", fields: [followerId], references: [id], onDelete: Cascade)
+  followingId String
+  following   User   @relation("CommunityFollowing", fields: [followingId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@unique([followerId, followingId])
+  @@index([followingId, createdAt])
+}
+
+model CommunityPost {
+  id          String             @id @default(uuid())
+  authorId    String
+  author      User               @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  postType    CommunityPostType  @default(UPDATE)
+  title       String?            @db.VarChar(160)
+  content     String             @db.Text
+  mediaUrls   Json               @default("[]")
+  projectUrl  String?
+  repositoryId String?
+  repository  Repository?        @relation(fields: [repositoryId], references: [id], onDelete: SetNull)
+  tags        Json               @default("[]")
+  visibility  CommunityVisibility @default(PUBLIC)
+  editedAt    DateTime?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  comments    CommunityComment[]
+  likes       CommunityLike[]
+  shares      CommunityShare[]
+
+  @@index([authorId, createdAt])
+  @@index([visibility, createdAt])
+  @@index([repositoryId, createdAt])
+}
+
+model CommunityComment {
+  id        String   @id @default(uuid())
+  postId    String
+  post      CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parentId  String?
+  parent    CommunityComment? @relation("CommunityCommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   CommunityComment[] @relation("CommunityCommentReplies")
+  content   String   @db.Text
+  editedAt  DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([postId, createdAt])
+  @@index([parentId, createdAt])
+}
+
+model CommunityLike {
+  id        String @id @default(uuid())
+  postId    String
+  post      CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([postId, userId])
+  @@index([userId, createdAt])
+}
+
+model CommunityShare {
+  id        String @id @default(uuid())
+  postId    String
+  post      CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([postId, userId])
+}
+
+model ProjectShowcase {
+  id                    String             @id @default(uuid())
+  ownerId               String
+  owner                 User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  workspaceId           String?
+  workspace             IDEWorkspace?      @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  repositoryId          String?
+  repository            Repository?        @relation(fields: [repositoryId], references: [id], onDelete: SetNull)
+  title                 String             @db.VarChar(160)
+  description           String?            @db.Text
+  coverImageUrl         String?
+  screenshots           Json               @default("[]")
+  technologies          Json               @default("[]")
+  githubUrl             String?
+  liveUrl               String?
+  status                ShowcaseStatus     @default(IN_PROGRESS)
+  progress              Int                @default(0)
+  category              String?            @db.VarChar(120)
+  tags                  Json               @default("[]")
+  collaborationAvailable Boolean           @default(false)
+  visibility            CommunityVisibility @default(PUBLIC)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  invitations           CollaborationInvitation[]
+
+  @@index([ownerId, visibility, createdAt])
+  @@index([repositoryId])
+}
+
+model CommunityDiscussion {
+  id        String   @id @default(uuid())
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  title     String   @db.VarChar(180)
+  content   String   @db.Text
+  category  String   @db.VarChar(80)
+  tags      Json     @default("[]")
+  editedAt  DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  replies   CommunityDiscussionReply[]
+
+  @@index([authorId, createdAt])
+  @@index([category, createdAt])
+}
+
+model CommunityDiscussionReply {
+  id           String   @id @default(uuid())
+  discussionId String
+  discussion   CommunityDiscussion @relation(fields: [discussionId], references: [id], onDelete: Cascade)
+  authorId     String
+  author       User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  parentId     String?
+  parent       CommunityDiscussionReply? @relation("CommunityDiscussionReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies      CommunityDiscussionReply[] @relation("CommunityDiscussionReplies")
+  content      String   @db.Text
+  editedAt     DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([discussionId, createdAt])
+}
+
+model CollaborationInvitation {
+  id          String             @id @default(uuid())
+  requesterId String
+  requester   User               @relation("CollaborationRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  recipientId String
+  recipient   User               @relation("CollaborationRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  showcaseId  String?
+  showcase    ProjectShowcase?   @relation(fields: [showcaseId], references: [id], onDelete: Cascade)
+  message     String?            @db.VarChar(1000)
+  status      CollaborationStatus @default(PENDING)
+  respondedAt DateTime?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  @@unique([requesterId, recipientId, showcaseId])
+}
+
+model CommunityNotification {
+  id               String                   @id @default(uuid())
+  recipientId      String
+  recipient        User                     @relation("CommunityNotificationRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  actorId          String?
+  actor            User?                    @relation("CommunityNotificationActor", fields: [actorId], references: [id], onDelete: SetNull)
+  notificationType CommunityNotificationType
+  entityType       String                   @db.VarChar(40)
+  entityId         String?
+  readAt           DateTime?
+  createdAt        DateTime                 @default(now())
+
+  @@index([recipientId, readAt, createdAt])
+}
+
+model UserBlock {
+  id        String @id @default(uuid())
+  blockerId String
+  blocker   User   @relation("CommunityBlocking", fields: [blockerId], references: [id], onDelete: Cascade)
+  blockedId String
+  blocked   User   @relation("CommunityBlocked", fields: [blockedId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([blockerId, blockedId])
+}
+
+model CommunityReport {
+  id           String                 @id @default(uuid())
+  reporterId   String
+  reporter     User                   @relation("CommunityReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  targetType   CommunityReportTarget
+  targetId     String
+  reason       String                 @db.VarChar(200)
+  details      String?                @db.Text
+  status       CommunityReportStatus  @default(OPEN)
+  reviewedById String?
+  reviewedBy   User?                  @relation("CommunityReportReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  resolution   String?                @db.Text
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @updatedAt
+
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
 }

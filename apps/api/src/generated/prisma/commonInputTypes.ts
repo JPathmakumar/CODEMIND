@@ -450,6 +450,125 @@ export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
   _max?: Prisma.NestedJsonNullableFilter<$PrismaModel>
 }
 
+export type EnumCommunityPostTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityPostType | Prisma.EnumCommunityPostTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityPostType[] | Prisma.ListEnumCommunityPostTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityPostType[] | Prisma.ListEnumCommunityPostTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityPostTypeFilter<$PrismaModel> | $Enums.CommunityPostType
+}
+
+export type EnumCommunityVisibilityFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityVisibility | Prisma.EnumCommunityVisibilityFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityVisibility[] | Prisma.ListEnumCommunityVisibilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityVisibility[] | Prisma.ListEnumCommunityVisibilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityVisibilityFilter<$PrismaModel> | $Enums.CommunityVisibility
+}
+
+export type EnumCommunityPostTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityPostType | Prisma.EnumCommunityPostTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityPostType[] | Prisma.ListEnumCommunityPostTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityPostType[] | Prisma.ListEnumCommunityPostTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityPostTypeWithAggregatesFilter<$PrismaModel> | $Enums.CommunityPostType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommunityPostTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommunityPostTypeFilter<$PrismaModel>
+}
+
+export type EnumCommunityVisibilityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityVisibility | Prisma.EnumCommunityVisibilityFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityVisibility[] | Prisma.ListEnumCommunityVisibilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityVisibility[] | Prisma.ListEnumCommunityVisibilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityVisibilityWithAggregatesFilter<$PrismaModel> | $Enums.CommunityVisibility
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommunityVisibilityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommunityVisibilityFilter<$PrismaModel>
+}
+
+export type EnumShowcaseStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShowcaseStatus | Prisma.EnumShowcaseStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ShowcaseStatus[] | Prisma.ListEnumShowcaseStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ShowcaseStatus[] | Prisma.ListEnumShowcaseStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumShowcaseStatusFilter<$PrismaModel> | $Enums.ShowcaseStatus
+}
+
+export type EnumShowcaseStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShowcaseStatus | Prisma.EnumShowcaseStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ShowcaseStatus[] | Prisma.ListEnumShowcaseStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ShowcaseStatus[] | Prisma.ListEnumShowcaseStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumShowcaseStatusWithAggregatesFilter<$PrismaModel> | $Enums.ShowcaseStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumShowcaseStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumShowcaseStatusFilter<$PrismaModel>
+}
+
+export type EnumCollaborationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CollaborationStatus | Prisma.EnumCollaborationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CollaborationStatus[] | Prisma.ListEnumCollaborationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CollaborationStatus[] | Prisma.ListEnumCollaborationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCollaborationStatusFilter<$PrismaModel> | $Enums.CollaborationStatus
+}
+
+export type EnumCollaborationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CollaborationStatus | Prisma.EnumCollaborationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CollaborationStatus[] | Prisma.ListEnumCollaborationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CollaborationStatus[] | Prisma.ListEnumCollaborationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCollaborationStatusWithAggregatesFilter<$PrismaModel> | $Enums.CollaborationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCollaborationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCollaborationStatusFilter<$PrismaModel>
+}
+
+export type EnumCommunityNotificationTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityNotificationType | Prisma.EnumCommunityNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityNotificationType[] | Prisma.ListEnumCommunityNotificationTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityNotificationType[] | Prisma.ListEnumCommunityNotificationTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityNotificationTypeFilter<$PrismaModel> | $Enums.CommunityNotificationType
+}
+
+export type EnumCommunityNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityNotificationType | Prisma.EnumCommunityNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityNotificationType[] | Prisma.ListEnumCommunityNotificationTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityNotificationType[] | Prisma.ListEnumCommunityNotificationTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.CommunityNotificationType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommunityNotificationTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommunityNotificationTypeFilter<$PrismaModel>
+}
+
+export type EnumCommunityReportTargetFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityReportTarget | Prisma.EnumCommunityReportTargetFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityReportTarget[] | Prisma.ListEnumCommunityReportTargetFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityReportTarget[] | Prisma.ListEnumCommunityReportTargetFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityReportTargetFilter<$PrismaModel> | $Enums.CommunityReportTarget
+}
+
+export type EnumCommunityReportStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityReportStatus | Prisma.EnumCommunityReportStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityReportStatus[] | Prisma.ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityReportStatus[] | Prisma.ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityReportStatusFilter<$PrismaModel> | $Enums.CommunityReportStatus
+}
+
+export type EnumCommunityReportTargetWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityReportTarget | Prisma.EnumCommunityReportTargetFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityReportTarget[] | Prisma.ListEnumCommunityReportTargetFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityReportTarget[] | Prisma.ListEnumCommunityReportTargetFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityReportTargetWithAggregatesFilter<$PrismaModel> | $Enums.CommunityReportTarget
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommunityReportTargetFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommunityReportTargetFilter<$PrismaModel>
+}
+
+export type EnumCommunityReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityReportStatus | Prisma.EnumCommunityReportStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityReportStatus[] | Prisma.ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityReportStatus[] | Prisma.ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommunityReportStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommunityReportStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommunityReportStatusFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -843,6 +962,125 @@ export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumCommunityPostTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityPostType | Prisma.EnumCommunityPostTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityPostType[] | Prisma.ListEnumCommunityPostTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityPostType[] | Prisma.ListEnumCommunityPostTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityPostTypeFilter<$PrismaModel> | $Enums.CommunityPostType
+}
+
+export type NestedEnumCommunityVisibilityFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityVisibility | Prisma.EnumCommunityVisibilityFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityVisibility[] | Prisma.ListEnumCommunityVisibilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityVisibility[] | Prisma.ListEnumCommunityVisibilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityVisibilityFilter<$PrismaModel> | $Enums.CommunityVisibility
+}
+
+export type NestedEnumCommunityPostTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityPostType | Prisma.EnumCommunityPostTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityPostType[] | Prisma.ListEnumCommunityPostTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityPostType[] | Prisma.ListEnumCommunityPostTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityPostTypeWithAggregatesFilter<$PrismaModel> | $Enums.CommunityPostType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommunityPostTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommunityPostTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumCommunityVisibilityWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityVisibility | Prisma.EnumCommunityVisibilityFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityVisibility[] | Prisma.ListEnumCommunityVisibilityFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityVisibility[] | Prisma.ListEnumCommunityVisibilityFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityVisibilityWithAggregatesFilter<$PrismaModel> | $Enums.CommunityVisibility
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommunityVisibilityFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommunityVisibilityFilter<$PrismaModel>
+}
+
+export type NestedEnumShowcaseStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShowcaseStatus | Prisma.EnumShowcaseStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ShowcaseStatus[] | Prisma.ListEnumShowcaseStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ShowcaseStatus[] | Prisma.ListEnumShowcaseStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumShowcaseStatusFilter<$PrismaModel> | $Enums.ShowcaseStatus
+}
+
+export type NestedEnumShowcaseStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShowcaseStatus | Prisma.EnumShowcaseStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ShowcaseStatus[] | Prisma.ListEnumShowcaseStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ShowcaseStatus[] | Prisma.ListEnumShowcaseStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumShowcaseStatusWithAggregatesFilter<$PrismaModel> | $Enums.ShowcaseStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumShowcaseStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumShowcaseStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumCollaborationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CollaborationStatus | Prisma.EnumCollaborationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CollaborationStatus[] | Prisma.ListEnumCollaborationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CollaborationStatus[] | Prisma.ListEnumCollaborationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCollaborationStatusFilter<$PrismaModel> | $Enums.CollaborationStatus
+}
+
+export type NestedEnumCollaborationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CollaborationStatus | Prisma.EnumCollaborationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CollaborationStatus[] | Prisma.ListEnumCollaborationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CollaborationStatus[] | Prisma.ListEnumCollaborationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCollaborationStatusWithAggregatesFilter<$PrismaModel> | $Enums.CollaborationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCollaborationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCollaborationStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumCommunityNotificationTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityNotificationType | Prisma.EnumCommunityNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityNotificationType[] | Prisma.ListEnumCommunityNotificationTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityNotificationType[] | Prisma.ListEnumCommunityNotificationTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityNotificationTypeFilter<$PrismaModel> | $Enums.CommunityNotificationType
+}
+
+export type NestedEnumCommunityNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityNotificationType | Prisma.EnumCommunityNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityNotificationType[] | Prisma.ListEnumCommunityNotificationTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityNotificationType[] | Prisma.ListEnumCommunityNotificationTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.CommunityNotificationType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommunityNotificationTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommunityNotificationTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumCommunityReportTargetFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityReportTarget | Prisma.EnumCommunityReportTargetFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityReportTarget[] | Prisma.ListEnumCommunityReportTargetFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityReportTarget[] | Prisma.ListEnumCommunityReportTargetFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityReportTargetFilter<$PrismaModel> | $Enums.CommunityReportTarget
+}
+
+export type NestedEnumCommunityReportStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityReportStatus | Prisma.EnumCommunityReportStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityReportStatus[] | Prisma.ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityReportStatus[] | Prisma.ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityReportStatusFilter<$PrismaModel> | $Enums.CommunityReportStatus
+}
+
+export type NestedEnumCommunityReportTargetWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityReportTarget | Prisma.EnumCommunityReportTargetFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityReportTarget[] | Prisma.ListEnumCommunityReportTargetFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityReportTarget[] | Prisma.ListEnumCommunityReportTargetFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityReportTargetWithAggregatesFilter<$PrismaModel> | $Enums.CommunityReportTarget
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommunityReportTargetFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommunityReportTargetFilter<$PrismaModel>
+}
+
+export type NestedEnumCommunityReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CommunityReportStatus | Prisma.EnumCommunityReportStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.CommunityReportStatus[] | Prisma.ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.CommunityReportStatus[] | Prisma.ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumCommunityReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommunityReportStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCommunityReportStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCommunityReportStatusFilter<$PrismaModel>
 }
 
 

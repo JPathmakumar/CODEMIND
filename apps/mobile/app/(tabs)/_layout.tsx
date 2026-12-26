@@ -12,6 +12,7 @@ const tabIcons: Record<string, TabIcon> = {
   projects: "folder-open-outline",
   github: "logo-github",
   ide: "code-slash-outline",
+  community: "people-outline",
   settings: "settings-outline",
 };
 
@@ -51,6 +52,7 @@ export default function TabLayout() {
       <Tabs.Screen name="nexus" options={{ title: "NEXUS AI" }} />
       <Tabs.Screen name="projects" options={{ title: "Projects" }} />
       <Tabs.Screen name="github" options={{ title: "GitHub" }} />
+      <Tabs.Screen name="community" options={{ title: "Community" }} />
       <Tabs.Screen name="ide" options={{ title: "IDE" }} />
       <Tabs.Screen name="settings" options={{ title: "Settings" }} />
     </Tabs>

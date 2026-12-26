@@ -105,7 +105,9 @@ SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
 ```
 
-The public status endpoint is `GET /api/supabase/status`. The API health response includes Supabase status. `not_configured` is normal without credentials; `connection_failed` is returned for invalid or unreachable configuration. The service-role key is server-only. See [SUPABASE_SETUP.md](../../SUPABASE_SETUP.md).
+The public status endpoint is `GET /api/supabase/status`. The API health response includes Supabase status. Status can be `not_configured`, `configured` (with `?probe=false`), `connected`, or `connection_failed`; Supabase remains optional and does not determine overall API health. The service-role key is server-only. See [SUPABASE_SETUP.md](../../SUPABASE_SETUP.md).
+
+Optional Supabase private Storage uses the server-only service-role key through authenticated CODEMIND API routes: `POST /api/supabase/storage/upload`, `POST /api/supabase/storage/signed-url`, and `DELETE /api/supabase/storage`. Create the private `codemind-private` bucket manually before using these routes. See [SUPABASE_SETUP.md](../../SUPABASE_SETUP.md) for limits and access controls.
 
 ## Admin data limitations
 

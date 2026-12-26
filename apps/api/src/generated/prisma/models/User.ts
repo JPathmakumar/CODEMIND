@@ -252,6 +252,24 @@ export type UserWhereInput = {
   teamMembership?: Prisma.XOR<Prisma.TeamMembershipNullableScalarRelationFilter, Prisma.TeamMembershipWhereInput> | null
   createdTeamInvitations?: Prisma.TeamInvitationListRelationFilter
   acceptedTeamInvitations?: Prisma.TeamInvitationListRelationFilter
+  developerProfile?: Prisma.XOR<Prisma.DeveloperProfileNullableScalarRelationFilter, Prisma.DeveloperProfileWhereInput> | null
+  communityPosts?: Prisma.CommunityPostListRelationFilter
+  communityComments?: Prisma.CommunityCommentListRelationFilter
+  communityLikes?: Prisma.CommunityLikeListRelationFilter
+  communityShares?: Prisma.CommunityShareListRelationFilter
+  following?: Prisma.DeveloperFollowListRelationFilter
+  followers?: Prisma.DeveloperFollowListRelationFilter
+  projectShowcases?: Prisma.ProjectShowcaseListRelationFilter
+  communityDiscussions?: Prisma.CommunityDiscussionListRelationFilter
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyListRelationFilter
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationListRelationFilter
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationListRelationFilter
+  communityNotifications?: Prisma.CommunityNotificationListRelationFilter
+  communityActions?: Prisma.CommunityNotificationListRelationFilter
+  blockedUsers?: Prisma.UserBlockListRelationFilter
+  blockedByUsers?: Prisma.UserBlockListRelationFilter
+  communityReports?: Prisma.CommunityReportListRelationFilter
+  reviewedCommunityReports?: Prisma.CommunityReportListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -281,6 +299,24 @@ export type UserOrderByWithRelationInput = {
   teamMembership?: Prisma.TeamMembershipOrderByWithRelationInput
   createdTeamInvitations?: Prisma.TeamInvitationOrderByRelationAggregateInput
   acceptedTeamInvitations?: Prisma.TeamInvitationOrderByRelationAggregateInput
+  developerProfile?: Prisma.DeveloperProfileOrderByWithRelationInput
+  communityPosts?: Prisma.CommunityPostOrderByRelationAggregateInput
+  communityComments?: Prisma.CommunityCommentOrderByRelationAggregateInput
+  communityLikes?: Prisma.CommunityLikeOrderByRelationAggregateInput
+  communityShares?: Prisma.CommunityShareOrderByRelationAggregateInput
+  following?: Prisma.DeveloperFollowOrderByRelationAggregateInput
+  followers?: Prisma.DeveloperFollowOrderByRelationAggregateInput
+  projectShowcases?: Prisma.ProjectShowcaseOrderByRelationAggregateInput
+  communityDiscussions?: Prisma.CommunityDiscussionOrderByRelationAggregateInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyOrderByRelationAggregateInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationOrderByRelationAggregateInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationOrderByRelationAggregateInput
+  communityNotifications?: Prisma.CommunityNotificationOrderByRelationAggregateInput
+  communityActions?: Prisma.CommunityNotificationOrderByRelationAggregateInput
+  blockedUsers?: Prisma.UserBlockOrderByRelationAggregateInput
+  blockedByUsers?: Prisma.UserBlockOrderByRelationAggregateInput
+  communityReports?: Prisma.CommunityReportOrderByRelationAggregateInput
+  reviewedCommunityReports?: Prisma.CommunityReportOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -313,6 +349,24 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   teamMembership?: Prisma.XOR<Prisma.TeamMembershipNullableScalarRelationFilter, Prisma.TeamMembershipWhereInput> | null
   createdTeamInvitations?: Prisma.TeamInvitationListRelationFilter
   acceptedTeamInvitations?: Prisma.TeamInvitationListRelationFilter
+  developerProfile?: Prisma.XOR<Prisma.DeveloperProfileNullableScalarRelationFilter, Prisma.DeveloperProfileWhereInput> | null
+  communityPosts?: Prisma.CommunityPostListRelationFilter
+  communityComments?: Prisma.CommunityCommentListRelationFilter
+  communityLikes?: Prisma.CommunityLikeListRelationFilter
+  communityShares?: Prisma.CommunityShareListRelationFilter
+  following?: Prisma.DeveloperFollowListRelationFilter
+  followers?: Prisma.DeveloperFollowListRelationFilter
+  projectShowcases?: Prisma.ProjectShowcaseListRelationFilter
+  communityDiscussions?: Prisma.CommunityDiscussionListRelationFilter
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyListRelationFilter
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationListRelationFilter
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationListRelationFilter
+  communityNotifications?: Prisma.CommunityNotificationListRelationFilter
+  communityActions?: Prisma.CommunityNotificationListRelationFilter
+  blockedUsers?: Prisma.UserBlockListRelationFilter
+  blockedByUsers?: Prisma.UserBlockListRelationFilter
+  communityReports?: Prisma.CommunityReportListRelationFilter
+  reviewedCommunityReports?: Prisma.CommunityReportListRelationFilter
 }, "id" | "email" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -378,6 +432,24 @@ export type UserCreateInput = {
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -407,6 +479,24 @@ export type UserUncheckedCreateInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUpdateInput = {
@@ -436,6 +526,24 @@ export type UserUpdateInput = {
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -465,6 +573,24 @@ export type UserUncheckedUpdateInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -801,6 +927,262 @@ export type UserUpdateOneWithoutConversationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutConversationsInput, Prisma.UserUpdateWithoutConversationsInput>, Prisma.UserUncheckedUpdateWithoutConversationsInput>
 }
 
+export type UserCreateNestedOneWithoutDeveloperProfileInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDeveloperProfileInput, Prisma.UserUncheckedCreateWithoutDeveloperProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDeveloperProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDeveloperProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDeveloperProfileInput, Prisma.UserUncheckedCreateWithoutDeveloperProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDeveloperProfileInput
+  upsert?: Prisma.UserUpsertWithoutDeveloperProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDeveloperProfileInput, Prisma.UserUpdateWithoutDeveloperProfileInput>, Prisma.UserUncheckedUpdateWithoutDeveloperProfileInput>
+}
+
+export type UserCreateNestedOneWithoutFollowingInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFollowingInput, Prisma.UserUncheckedCreateWithoutFollowingInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFollowingInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutFollowersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFollowersInput, Prisma.UserUncheckedCreateWithoutFollowersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFollowersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutFollowingNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFollowingInput, Prisma.UserUncheckedCreateWithoutFollowingInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFollowingInput
+  upsert?: Prisma.UserUpsertWithoutFollowingInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFollowingInput, Prisma.UserUpdateWithoutFollowingInput>, Prisma.UserUncheckedUpdateWithoutFollowingInput>
+}
+
+export type UserUpdateOneRequiredWithoutFollowersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutFollowersInput, Prisma.UserUncheckedCreateWithoutFollowersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutFollowersInput
+  upsert?: Prisma.UserUpsertWithoutFollowersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFollowersInput, Prisma.UserUpdateWithoutFollowersInput>, Prisma.UserUncheckedUpdateWithoutFollowersInput>
+}
+
+export type UserCreateNestedOneWithoutCommunityPostsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityPostsInput, Prisma.UserUncheckedCreateWithoutCommunityPostsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityPostsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCommunityPostsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityPostsInput, Prisma.UserUncheckedCreateWithoutCommunityPostsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityPostsInput
+  upsert?: Prisma.UserUpsertWithoutCommunityPostsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommunityPostsInput, Prisma.UserUpdateWithoutCommunityPostsInput>, Prisma.UserUncheckedUpdateWithoutCommunityPostsInput>
+}
+
+export type UserCreateNestedOneWithoutCommunityCommentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityCommentsInput, Prisma.UserUncheckedCreateWithoutCommunityCommentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityCommentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCommunityCommentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityCommentsInput, Prisma.UserUncheckedCreateWithoutCommunityCommentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityCommentsInput
+  upsert?: Prisma.UserUpsertWithoutCommunityCommentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommunityCommentsInput, Prisma.UserUpdateWithoutCommunityCommentsInput>, Prisma.UserUncheckedUpdateWithoutCommunityCommentsInput>
+}
+
+export type UserCreateNestedOneWithoutCommunityLikesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityLikesInput, Prisma.UserUncheckedCreateWithoutCommunityLikesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityLikesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCommunityLikesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityLikesInput, Prisma.UserUncheckedCreateWithoutCommunityLikesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityLikesInput
+  upsert?: Prisma.UserUpsertWithoutCommunityLikesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommunityLikesInput, Prisma.UserUpdateWithoutCommunityLikesInput>, Prisma.UserUncheckedUpdateWithoutCommunityLikesInput>
+}
+
+export type UserCreateNestedOneWithoutCommunitySharesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunitySharesInput, Prisma.UserUncheckedCreateWithoutCommunitySharesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunitySharesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCommunitySharesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunitySharesInput, Prisma.UserUncheckedCreateWithoutCommunitySharesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunitySharesInput
+  upsert?: Prisma.UserUpsertWithoutCommunitySharesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommunitySharesInput, Prisma.UserUpdateWithoutCommunitySharesInput>, Prisma.UserUncheckedUpdateWithoutCommunitySharesInput>
+}
+
+export type UserCreateNestedOneWithoutProjectShowcasesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProjectShowcasesInput, Prisma.UserUncheckedCreateWithoutProjectShowcasesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProjectShowcasesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutProjectShowcasesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProjectShowcasesInput, Prisma.UserUncheckedCreateWithoutProjectShowcasesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProjectShowcasesInput
+  upsert?: Prisma.UserUpsertWithoutProjectShowcasesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProjectShowcasesInput, Prisma.UserUpdateWithoutProjectShowcasesInput>, Prisma.UserUncheckedUpdateWithoutProjectShowcasesInput>
+}
+
+export type UserCreateNestedOneWithoutCommunityDiscussionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityDiscussionsInput, Prisma.UserUncheckedCreateWithoutCommunityDiscussionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityDiscussionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCommunityDiscussionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityDiscussionsInput, Prisma.UserUncheckedCreateWithoutCommunityDiscussionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityDiscussionsInput
+  upsert?: Prisma.UserUpsertWithoutCommunityDiscussionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommunityDiscussionsInput, Prisma.UserUpdateWithoutCommunityDiscussionsInput>, Prisma.UserUncheckedUpdateWithoutCommunityDiscussionsInput>
+}
+
+export type UserCreateNestedOneWithoutCommunityDiscussionRepliesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityDiscussionRepliesInput, Prisma.UserUncheckedCreateWithoutCommunityDiscussionRepliesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityDiscussionRepliesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCommunityDiscussionRepliesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityDiscussionRepliesInput, Prisma.UserUncheckedCreateWithoutCommunityDiscussionRepliesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityDiscussionRepliesInput
+  upsert?: Prisma.UserUpsertWithoutCommunityDiscussionRepliesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommunityDiscussionRepliesInput, Prisma.UserUpdateWithoutCommunityDiscussionRepliesInput>, Prisma.UserUncheckedUpdateWithoutCommunityDiscussionRepliesInput>
+}
+
+export type UserCreateNestedOneWithoutSentCollaborationInvitationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentCollaborationInvitationsInput, Prisma.UserUncheckedCreateWithoutSentCollaborationInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentCollaborationInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReceivedCollaborationInvitationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedCollaborationInvitationsInput, Prisma.UserUncheckedCreateWithoutReceivedCollaborationInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedCollaborationInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSentCollaborationInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentCollaborationInvitationsInput, Prisma.UserUncheckedCreateWithoutSentCollaborationInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentCollaborationInvitationsInput
+  upsert?: Prisma.UserUpsertWithoutSentCollaborationInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSentCollaborationInvitationsInput, Prisma.UserUpdateWithoutSentCollaborationInvitationsInput>, Prisma.UserUncheckedUpdateWithoutSentCollaborationInvitationsInput>
+}
+
+export type UserUpdateOneRequiredWithoutReceivedCollaborationInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedCollaborationInvitationsInput, Prisma.UserUncheckedCreateWithoutReceivedCollaborationInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedCollaborationInvitationsInput
+  upsert?: Prisma.UserUpsertWithoutReceivedCollaborationInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedCollaborationInvitationsInput, Prisma.UserUpdateWithoutReceivedCollaborationInvitationsInput>, Prisma.UserUncheckedUpdateWithoutReceivedCollaborationInvitationsInput>
+}
+
+export type UserCreateNestedOneWithoutCommunityNotificationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityNotificationsInput, Prisma.UserUncheckedCreateWithoutCommunityNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCommunityActionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityActionsInput, Prisma.UserUncheckedCreateWithoutCommunityActionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityActionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCommunityNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityNotificationsInput, Prisma.UserUncheckedCreateWithoutCommunityNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityNotificationsInput
+  upsert?: Prisma.UserUpsertWithoutCommunityNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommunityNotificationsInput, Prisma.UserUpdateWithoutCommunityNotificationsInput>, Prisma.UserUncheckedUpdateWithoutCommunityNotificationsInput>
+}
+
+export type UserUpdateOneWithoutCommunityActionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityActionsInput, Prisma.UserUncheckedCreateWithoutCommunityActionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityActionsInput
+  upsert?: Prisma.UserUpsertWithoutCommunityActionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommunityActionsInput, Prisma.UserUpdateWithoutCommunityActionsInput>, Prisma.UserUncheckedUpdateWithoutCommunityActionsInput>
+}
+
+export type UserCreateNestedOneWithoutBlockedUsersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBlockedUsersInput, Prisma.UserUncheckedCreateWithoutBlockedUsersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBlockedUsersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutBlockedByUsersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBlockedByUsersInput, Prisma.UserUncheckedCreateWithoutBlockedByUsersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBlockedByUsersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutBlockedUsersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBlockedUsersInput, Prisma.UserUncheckedCreateWithoutBlockedUsersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBlockedUsersInput
+  upsert?: Prisma.UserUpsertWithoutBlockedUsersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBlockedUsersInput, Prisma.UserUpdateWithoutBlockedUsersInput>, Prisma.UserUncheckedUpdateWithoutBlockedUsersInput>
+}
+
+export type UserUpdateOneRequiredWithoutBlockedByUsersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBlockedByUsersInput, Prisma.UserUncheckedCreateWithoutBlockedByUsersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBlockedByUsersInput
+  upsert?: Prisma.UserUpsertWithoutBlockedByUsersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBlockedByUsersInput, Prisma.UserUpdateWithoutBlockedByUsersInput>, Prisma.UserUncheckedUpdateWithoutBlockedByUsersInput>
+}
+
+export type UserCreateNestedOneWithoutCommunityReportsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityReportsInput, Prisma.UserUncheckedCreateWithoutCommunityReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReviewedCommunityReportsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedCommunityReportsInput, Prisma.UserUncheckedCreateWithoutReviewedCommunityReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedCommunityReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCommunityReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommunityReportsInput, Prisma.UserUncheckedCreateWithoutCommunityReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommunityReportsInput
+  upsert?: Prisma.UserUpsertWithoutCommunityReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommunityReportsInput, Prisma.UserUpdateWithoutCommunityReportsInput>, Prisma.UserUncheckedUpdateWithoutCommunityReportsInput>
+}
+
+export type UserUpdateOneWithoutReviewedCommunityReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedCommunityReportsInput, Prisma.UserUncheckedCreateWithoutReviewedCommunityReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedCommunityReportsInput
+  upsert?: Prisma.UserUpsertWithoutReviewedCommunityReportsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedCommunityReportsInput, Prisma.UserUpdateWithoutReviewedCommunityReportsInput>, Prisma.UserUncheckedUpdateWithoutReviewedCommunityReportsInput>
+}
+
 export type UserCreateWithoutTeamMembershipInput = {
   id?: string
   email: string
@@ -827,6 +1209,24 @@ export type UserCreateWithoutTeamMembershipInput = {
   aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutTeamMembershipInput = {
@@ -855,6 +1255,24 @@ export type UserUncheckedCreateWithoutTeamMembershipInput = {
   aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutTeamMembershipInput = {
@@ -899,6 +1317,24 @@ export type UserUpdateWithoutTeamMembershipInput = {
   aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamMembershipInput = {
@@ -927,6 +1363,24 @@ export type UserUncheckedUpdateWithoutTeamMembershipInput = {
   aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutCreatedTeamInvitationsInput = {
@@ -955,6 +1409,24 @@ export type UserCreateWithoutCreatedTeamInvitationsInput = {
   aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedTeamInvitationsInput = {
@@ -983,6 +1455,24 @@ export type UserUncheckedCreateWithoutCreatedTeamInvitationsInput = {
   aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTeamInvitationsInput = {
@@ -1016,6 +1506,24 @@ export type UserCreateWithoutAcceptedTeamInvitationsInput = {
   aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutAcceptedTeamInvitationsInput = {
@@ -1044,6 +1552,24 @@ export type UserUncheckedCreateWithoutAcceptedTeamInvitationsInput = {
   aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutAcceptedTeamInvitationsInput = {
@@ -1088,6 +1614,24 @@ export type UserUpdateWithoutCreatedTeamInvitationsInput = {
   aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedTeamInvitationsInput = {
@@ -1116,6 +1660,24 @@ export type UserUncheckedUpdateWithoutCreatedTeamInvitationsInput = {
   aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUpsertWithoutAcceptedTeamInvitationsInput = {
@@ -1155,6 +1717,24 @@ export type UserUpdateWithoutAcceptedTeamInvitationsInput = {
   aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAcceptedTeamInvitationsInput = {
@@ -1183,6 +1763,24 @@ export type UserUncheckedUpdateWithoutAcceptedTeamInvitationsInput = {
   aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutAccountSettingsInput = {
@@ -1211,6 +1809,24 @@ export type UserCreateWithoutAccountSettingsInput = {
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountSettingsInput = {
@@ -1239,6 +1855,24 @@ export type UserUncheckedCreateWithoutAccountSettingsInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountSettingsInput = {
@@ -1283,6 +1917,24 @@ export type UserUpdateWithoutAccountSettingsInput = {
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountSettingsInput = {
@@ -1311,6 +1963,24 @@ export type UserUncheckedUpdateWithoutAccountSettingsInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutGithubConnectionInput = {
@@ -1339,6 +2009,24 @@ export type UserCreateWithoutGithubConnectionInput = {
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutGithubConnectionInput = {
@@ -1367,6 +2055,24 @@ export type UserUncheckedCreateWithoutGithubConnectionInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutGithubConnectionInput = {
@@ -1411,6 +2117,24 @@ export type UserUpdateWithoutGithubConnectionInput = {
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGithubConnectionInput = {
@@ -1439,6 +2163,24 @@ export type UserUncheckedUpdateWithoutGithubConnectionInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutNetlifyConnectionInput = {
@@ -1467,6 +2209,24 @@ export type UserCreateWithoutNetlifyConnectionInput = {
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutNetlifyConnectionInput = {
@@ -1495,6 +2255,24 @@ export type UserUncheckedCreateWithoutNetlifyConnectionInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutNetlifyConnectionInput = {
@@ -1539,6 +2317,24 @@ export type UserUpdateWithoutNetlifyConnectionInput = {
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNetlifyConnectionInput = {
@@ -1567,6 +2363,24 @@ export type UserUncheckedUpdateWithoutNetlifyConnectionInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -1595,6 +2409,24 @@ export type UserCreateWithoutSessionsInput = {
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1623,6 +2455,24 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1667,6 +2517,24 @@ export type UserUpdateWithoutSessionsInput = {
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1695,6 +2563,24 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutEmailTokensInput = {
@@ -1723,6 +2609,24 @@ export type UserCreateWithoutEmailTokensInput = {
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutEmailTokensInput = {
@@ -1751,6 +2655,24 @@ export type UserUncheckedCreateWithoutEmailTokensInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutEmailTokensInput = {
@@ -1795,6 +2717,24 @@ export type UserUpdateWithoutEmailTokensInput = {
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailTokensInput = {
@@ -1823,6 +2763,24 @@ export type UserUncheckedUpdateWithoutEmailTokensInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutAuditEventsInput = {
@@ -1851,6 +2809,24 @@ export type UserCreateWithoutAuditEventsInput = {
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditEventsInput = {
@@ -1879,6 +2855,24 @@ export type UserUncheckedCreateWithoutAuditEventsInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditEventsInput = {
@@ -1912,6 +2906,24 @@ export type UserCreateWithoutAuditTargetsInput = {
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditTargetsInput = {
@@ -1940,6 +2952,24 @@ export type UserUncheckedCreateWithoutAuditTargetsInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditTargetsInput = {
@@ -1984,6 +3014,24 @@ export type UserUpdateWithoutAuditEventsInput = {
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditEventsInput = {
@@ -2012,6 +3060,24 @@ export type UserUncheckedUpdateWithoutAuditEventsInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUpsertWithoutAuditTargetsInput = {
@@ -2051,6 +3117,24 @@ export type UserUpdateWithoutAuditTargetsInput = {
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditTargetsInput = {
@@ -2079,6 +3163,24 @@ export type UserUncheckedUpdateWithoutAuditTargetsInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutAiRequestsInput = {
@@ -2107,6 +3209,24 @@ export type UserCreateWithoutAiRequestsInput = {
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutAiRequestsInput = {
@@ -2135,6 +3255,24 @@ export type UserUncheckedCreateWithoutAiRequestsInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutAiRequestsInput = {
@@ -2179,6 +3317,24 @@ export type UserUpdateWithoutAiRequestsInput = {
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAiRequestsInput = {
@@ -2207,6 +3363,24 @@ export type UserUncheckedUpdateWithoutAiRequestsInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutRepositoriesInput = {
@@ -2235,6 +3409,24 @@ export type UserCreateWithoutRepositoriesInput = {
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutRepositoriesInput = {
@@ -2263,6 +3455,24 @@ export type UserUncheckedCreateWithoutRepositoriesInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutRepositoriesInput = {
@@ -2307,6 +3517,24 @@ export type UserUpdateWithoutRepositoriesInput = {
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRepositoriesInput = {
@@ -2335,6 +3563,24 @@ export type UserUncheckedUpdateWithoutRepositoriesInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutIdeWorkspacesInput = {
@@ -2363,6 +3609,24 @@ export type UserCreateWithoutIdeWorkspacesInput = {
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutIdeWorkspacesInput = {
@@ -2391,6 +3655,24 @@ export type UserUncheckedCreateWithoutIdeWorkspacesInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutIdeWorkspacesInput = {
@@ -2435,6 +3717,24 @@ export type UserUpdateWithoutIdeWorkspacesInput = {
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIdeWorkspacesInput = {
@@ -2463,6 +3763,24 @@ export type UserUncheckedUpdateWithoutIdeWorkspacesInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutConversationsInput = {
@@ -2491,6 +3809,24 @@ export type UserCreateWithoutConversationsInput = {
   teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserUncheckedCreateWithoutConversationsInput = {
@@ -2519,6 +3855,24 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
 export type UserCreateOrConnectWithoutConversationsInput = {
@@ -2563,6 +3917,24 @@ export type UserUpdateWithoutConversationsInput = {
   teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutConversationsInput = {
@@ -2591,6 +3963,3624 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
   createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
   acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutDeveloperProfileInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutDeveloperProfileInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutDeveloperProfileInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDeveloperProfileInput, Prisma.UserUncheckedCreateWithoutDeveloperProfileInput>
+}
+
+export type UserUpsertWithoutDeveloperProfileInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDeveloperProfileInput, Prisma.UserUncheckedUpdateWithoutDeveloperProfileInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDeveloperProfileInput, Prisma.UserUncheckedCreateWithoutDeveloperProfileInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDeveloperProfileInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDeveloperProfileInput, Prisma.UserUncheckedUpdateWithoutDeveloperProfileInput>
+}
+
+export type UserUpdateWithoutDeveloperProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDeveloperProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutFollowingInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutFollowingInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutFollowingInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFollowingInput, Prisma.UserUncheckedCreateWithoutFollowingInput>
+}
+
+export type UserCreateWithoutFollowersInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutFollowersInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutFollowersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutFollowersInput, Prisma.UserUncheckedCreateWithoutFollowersInput>
+}
+
+export type UserUpsertWithoutFollowingInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFollowingInput, Prisma.UserUncheckedUpdateWithoutFollowingInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFollowingInput, Prisma.UserUncheckedCreateWithoutFollowingInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFollowingInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFollowingInput, Prisma.UserUncheckedUpdateWithoutFollowingInput>
+}
+
+export type UserUpdateWithoutFollowingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFollowingInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUpsertWithoutFollowersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutFollowersInput, Prisma.UserUncheckedUpdateWithoutFollowersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutFollowersInput, Prisma.UserUncheckedCreateWithoutFollowersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutFollowersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutFollowersInput, Prisma.UserUncheckedUpdateWithoutFollowersInput>
+}
+
+export type UserUpdateWithoutFollowersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutFollowersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutCommunityPostsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutCommunityPostsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutCommunityPostsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityPostsInput, Prisma.UserUncheckedCreateWithoutCommunityPostsInput>
+}
+
+export type UserUpsertWithoutCommunityPostsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommunityPostsInput, Prisma.UserUncheckedUpdateWithoutCommunityPostsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityPostsInput, Prisma.UserUncheckedCreateWithoutCommunityPostsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommunityPostsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommunityPostsInput, Prisma.UserUncheckedUpdateWithoutCommunityPostsInput>
+}
+
+export type UserUpdateWithoutCommunityPostsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommunityPostsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutCommunityCommentsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutCommunityCommentsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutCommunityCommentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityCommentsInput, Prisma.UserUncheckedCreateWithoutCommunityCommentsInput>
+}
+
+export type UserUpsertWithoutCommunityCommentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommunityCommentsInput, Prisma.UserUncheckedUpdateWithoutCommunityCommentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityCommentsInput, Prisma.UserUncheckedCreateWithoutCommunityCommentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommunityCommentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommunityCommentsInput, Prisma.UserUncheckedUpdateWithoutCommunityCommentsInput>
+}
+
+export type UserUpdateWithoutCommunityCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommunityCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutCommunityLikesInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutCommunityLikesInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutCommunityLikesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityLikesInput, Prisma.UserUncheckedCreateWithoutCommunityLikesInput>
+}
+
+export type UserUpsertWithoutCommunityLikesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommunityLikesInput, Prisma.UserUncheckedUpdateWithoutCommunityLikesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityLikesInput, Prisma.UserUncheckedCreateWithoutCommunityLikesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommunityLikesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommunityLikesInput, Prisma.UserUncheckedUpdateWithoutCommunityLikesInput>
+}
+
+export type UserUpdateWithoutCommunityLikesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommunityLikesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutCommunitySharesInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutCommunitySharesInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutCommunitySharesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunitySharesInput, Prisma.UserUncheckedCreateWithoutCommunitySharesInput>
+}
+
+export type UserUpsertWithoutCommunitySharesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommunitySharesInput, Prisma.UserUncheckedUpdateWithoutCommunitySharesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunitySharesInput, Prisma.UserUncheckedCreateWithoutCommunitySharesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommunitySharesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommunitySharesInput, Prisma.UserUncheckedUpdateWithoutCommunitySharesInput>
+}
+
+export type UserUpdateWithoutCommunitySharesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommunitySharesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutProjectShowcasesInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutProjectShowcasesInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutProjectShowcasesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProjectShowcasesInput, Prisma.UserUncheckedCreateWithoutProjectShowcasesInput>
+}
+
+export type UserUpsertWithoutProjectShowcasesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProjectShowcasesInput, Prisma.UserUncheckedUpdateWithoutProjectShowcasesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProjectShowcasesInput, Prisma.UserUncheckedCreateWithoutProjectShowcasesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProjectShowcasesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProjectShowcasesInput, Prisma.UserUncheckedUpdateWithoutProjectShowcasesInput>
+}
+
+export type UserUpdateWithoutProjectShowcasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProjectShowcasesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutCommunityDiscussionsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutCommunityDiscussionsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutCommunityDiscussionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityDiscussionsInput, Prisma.UserUncheckedCreateWithoutCommunityDiscussionsInput>
+}
+
+export type UserUpsertWithoutCommunityDiscussionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommunityDiscussionsInput, Prisma.UserUncheckedUpdateWithoutCommunityDiscussionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityDiscussionsInput, Prisma.UserUncheckedCreateWithoutCommunityDiscussionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommunityDiscussionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommunityDiscussionsInput, Prisma.UserUncheckedUpdateWithoutCommunityDiscussionsInput>
+}
+
+export type UserUpdateWithoutCommunityDiscussionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommunityDiscussionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutCommunityDiscussionRepliesInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutCommunityDiscussionRepliesInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutCommunityDiscussionRepliesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityDiscussionRepliesInput, Prisma.UserUncheckedCreateWithoutCommunityDiscussionRepliesInput>
+}
+
+export type UserUpsertWithoutCommunityDiscussionRepliesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommunityDiscussionRepliesInput, Prisma.UserUncheckedUpdateWithoutCommunityDiscussionRepliesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityDiscussionRepliesInput, Prisma.UserUncheckedCreateWithoutCommunityDiscussionRepliesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommunityDiscussionRepliesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommunityDiscussionRepliesInput, Prisma.UserUncheckedUpdateWithoutCommunityDiscussionRepliesInput>
+}
+
+export type UserUpdateWithoutCommunityDiscussionRepliesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommunityDiscussionRepliesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutSentCollaborationInvitationsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutSentCollaborationInvitationsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutSentCollaborationInvitationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentCollaborationInvitationsInput, Prisma.UserUncheckedCreateWithoutSentCollaborationInvitationsInput>
+}
+
+export type UserCreateWithoutReceivedCollaborationInvitationsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutReceivedCollaborationInvitationsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutReceivedCollaborationInvitationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedCollaborationInvitationsInput, Prisma.UserUncheckedCreateWithoutReceivedCollaborationInvitationsInput>
+}
+
+export type UserUpsertWithoutSentCollaborationInvitationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSentCollaborationInvitationsInput, Prisma.UserUncheckedUpdateWithoutSentCollaborationInvitationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentCollaborationInvitationsInput, Prisma.UserUncheckedCreateWithoutSentCollaborationInvitationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSentCollaborationInvitationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSentCollaborationInvitationsInput, Prisma.UserUncheckedUpdateWithoutSentCollaborationInvitationsInput>
+}
+
+export type UserUpdateWithoutSentCollaborationInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSentCollaborationInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUpsertWithoutReceivedCollaborationInvitationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReceivedCollaborationInvitationsInput, Prisma.UserUncheckedUpdateWithoutReceivedCollaborationInvitationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedCollaborationInvitationsInput, Prisma.UserUncheckedCreateWithoutReceivedCollaborationInvitationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReceivedCollaborationInvitationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReceivedCollaborationInvitationsInput, Prisma.UserUncheckedUpdateWithoutReceivedCollaborationInvitationsInput>
+}
+
+export type UserUpdateWithoutReceivedCollaborationInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReceivedCollaborationInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutCommunityNotificationsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutCommunityNotificationsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutCommunityNotificationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityNotificationsInput, Prisma.UserUncheckedCreateWithoutCommunityNotificationsInput>
+}
+
+export type UserCreateWithoutCommunityActionsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutCommunityActionsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutCommunityActionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityActionsInput, Prisma.UserUncheckedCreateWithoutCommunityActionsInput>
+}
+
+export type UserUpsertWithoutCommunityNotificationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommunityNotificationsInput, Prisma.UserUncheckedUpdateWithoutCommunityNotificationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityNotificationsInput, Prisma.UserUncheckedCreateWithoutCommunityNotificationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommunityNotificationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommunityNotificationsInput, Prisma.UserUncheckedUpdateWithoutCommunityNotificationsInput>
+}
+
+export type UserUpdateWithoutCommunityNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommunityNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUpsertWithoutCommunityActionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommunityActionsInput, Prisma.UserUncheckedUpdateWithoutCommunityActionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityActionsInput, Prisma.UserUncheckedCreateWithoutCommunityActionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommunityActionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommunityActionsInput, Prisma.UserUncheckedUpdateWithoutCommunityActionsInput>
+}
+
+export type UserUpdateWithoutCommunityActionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommunityActionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutBlockedUsersInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutBlockedUsersInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutBlockedUsersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBlockedUsersInput, Prisma.UserUncheckedCreateWithoutBlockedUsersInput>
+}
+
+export type UserCreateWithoutBlockedByUsersInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutBlockedByUsersInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutBlockedByUsersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBlockedByUsersInput, Prisma.UserUncheckedCreateWithoutBlockedByUsersInput>
+}
+
+export type UserUpsertWithoutBlockedUsersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBlockedUsersInput, Prisma.UserUncheckedUpdateWithoutBlockedUsersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBlockedUsersInput, Prisma.UserUncheckedCreateWithoutBlockedUsersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBlockedUsersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBlockedUsersInput, Prisma.UserUncheckedUpdateWithoutBlockedUsersInput>
+}
+
+export type UserUpdateWithoutBlockedUsersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBlockedUsersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUpsertWithoutBlockedByUsersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBlockedByUsersInput, Prisma.UserUncheckedUpdateWithoutBlockedByUsersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBlockedByUsersInput, Prisma.UserUncheckedCreateWithoutBlockedByUsersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBlockedByUsersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBlockedByUsersInput, Prisma.UserUncheckedUpdateWithoutBlockedByUsersInput>
+}
+
+export type UserUpdateWithoutBlockedByUsersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBlockedByUsersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutCommunityReportsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  reviewedCommunityReports?: Prisma.CommunityReportCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutCommunityReportsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutCommunityReportsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityReportsInput, Prisma.UserUncheckedCreateWithoutCommunityReportsInput>
+}
+
+export type UserCreateWithoutReviewedCommunityReportsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportCreateNestedManyWithoutReporterInput
+}
+
+export type UserUncheckedCreateWithoutReviewedCommunityReportsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  passwordHash?: string | null
+  displayName?: string | null
+  username?: string | null
+  avatarUrl?: string | null
+  bio?: string | null
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  emailTokens?: Prisma.EmailTokenUncheckedCreateNestedManyWithoutUserInput
+  repositories?: Prisma.RepositoryUncheckedCreateNestedManyWithoutOwnerInput
+  conversations?: Prisma.ConversationUncheckedCreateNestedManyWithoutOwnerInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedCreateNestedManyWithoutOwnerInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedCreateNestedOneWithoutUserInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedCreateNestedOneWithoutUserInput
+  accountSettings?: Prisma.AccountSettingsUncheckedCreateNestedOneWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditTargets?: Prisma.AuditEventUncheckedCreateNestedManyWithoutTargetInput
+  aiRequests?: Prisma.AIRequestUncheckedCreateNestedManyWithoutUserInput
+  teamMembership?: Prisma.TeamMembershipUncheckedCreateNestedOneWithoutUserInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedCreateNestedOneWithoutUserInput
+  communityPosts?: Prisma.CommunityPostUncheckedCreateNestedManyWithoutAuthorInput
+  communityComments?: Prisma.CommunityCommentUncheckedCreateNestedManyWithoutAuthorInput
+  communityLikes?: Prisma.CommunityLikeUncheckedCreateNestedManyWithoutUserInput
+  communityShares?: Prisma.CommunityShareUncheckedCreateNestedManyWithoutUserInput
+  following?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowerInput
+  followers?: Prisma.DeveloperFollowUncheckedCreateNestedManyWithoutFollowingInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedCreateNestedManyWithoutOwnerInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedCreateNestedManyWithoutAuthorInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedCreateNestedManyWithoutAuthorInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRequesterInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedCreateNestedManyWithoutRecipientInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  communityActions?: Prisma.CommunityNotificationUncheckedCreateNestedManyWithoutActorInput
+  blockedUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blockedByUsers?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  communityReports?: Prisma.CommunityReportUncheckedCreateNestedManyWithoutReporterInput
+}
+
+export type UserCreateOrConnectWithoutReviewedCommunityReportsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedCommunityReportsInput, Prisma.UserUncheckedCreateWithoutReviewedCommunityReportsInput>
+}
+
+export type UserUpsertWithoutCommunityReportsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommunityReportsInput, Prisma.UserUncheckedUpdateWithoutCommunityReportsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommunityReportsInput, Prisma.UserUncheckedCreateWithoutCommunityReportsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommunityReportsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommunityReportsInput, Prisma.UserUncheckedUpdateWithoutCommunityReportsInput>
+}
+
+export type UserUpdateWithoutCommunityReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommunityReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  reviewedCommunityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUpsertWithoutReviewedCommunityReportsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedCommunityReportsInput, Prisma.UserUncheckedUpdateWithoutReviewedCommunityReportsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedCommunityReportsInput, Prisma.UserUncheckedCreateWithoutReviewedCommunityReportsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedCommunityReportsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedCommunityReportsInput, Prisma.UserUncheckedUpdateWithoutReviewedCommunityReportsInput>
+}
+
+export type UserUpdateWithoutReviewedCommunityReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUpdateManyWithoutReporterNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedCommunityReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  emailTokens?: Prisma.EmailTokenUncheckedUpdateManyWithoutUserNestedInput
+  repositories?: Prisma.RepositoryUncheckedUpdateManyWithoutOwnerNestedInput
+  conversations?: Prisma.ConversationUncheckedUpdateManyWithoutOwnerNestedInput
+  ideWorkspaces?: Prisma.IDEWorkspaceUncheckedUpdateManyWithoutOwnerNestedInput
+  githubConnection?: Prisma.GitHubConnectionUncheckedUpdateOneWithoutUserNestedInput
+  netlifyConnection?: Prisma.NetlifyConnectionUncheckedUpdateOneWithoutUserNestedInput
+  accountSettings?: Prisma.AccountSettingsUncheckedUpdateOneWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditTargets?: Prisma.AuditEventUncheckedUpdateManyWithoutTargetNestedInput
+  aiRequests?: Prisma.AIRequestUncheckedUpdateManyWithoutUserNestedInput
+  teamMembership?: Prisma.TeamMembershipUncheckedUpdateOneWithoutUserNestedInput
+  createdTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedTeamInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  developerProfile?: Prisma.DeveloperProfileUncheckedUpdateOneWithoutUserNestedInput
+  communityPosts?: Prisma.CommunityPostUncheckedUpdateManyWithoutAuthorNestedInput
+  communityComments?: Prisma.CommunityCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  communityLikes?: Prisma.CommunityLikeUncheckedUpdateManyWithoutUserNestedInput
+  communityShares?: Prisma.CommunityShareUncheckedUpdateManyWithoutUserNestedInput
+  following?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowerNestedInput
+  followers?: Prisma.DeveloperFollowUncheckedUpdateManyWithoutFollowingNestedInput
+  projectShowcases?: Prisma.ProjectShowcaseUncheckedUpdateManyWithoutOwnerNestedInput
+  communityDiscussions?: Prisma.CommunityDiscussionUncheckedUpdateManyWithoutAuthorNestedInput
+  communityDiscussionReplies?: Prisma.CommunityDiscussionReplyUncheckedUpdateManyWithoutAuthorNestedInput
+  sentCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedCollaborationInvitations?: Prisma.CollaborationInvitationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityNotifications?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  communityActions?: Prisma.CommunityNotificationUncheckedUpdateManyWithoutActorNestedInput
+  blockedUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blockedByUsers?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  communityReports?: Prisma.CommunityReportUncheckedUpdateManyWithoutReporterNestedInput
 }
 
 
@@ -2609,6 +7599,23 @@ export type UserCountOutputType = {
   aiRequests: number
   createdTeamInvitations: number
   acceptedTeamInvitations: number
+  communityPosts: number
+  communityComments: number
+  communityLikes: number
+  communityShares: number
+  following: number
+  followers: number
+  projectShowcases: number
+  communityDiscussions: number
+  communityDiscussionReplies: number
+  sentCollaborationInvitations: number
+  receivedCollaborationInvitations: number
+  communityNotifications: number
+  communityActions: number
+  blockedUsers: number
+  blockedByUsers: number
+  communityReports: number
+  reviewedCommunityReports: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2622,6 +7629,23 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   aiRequests?: boolean | UserCountOutputTypeCountAiRequestsArgs
   createdTeamInvitations?: boolean | UserCountOutputTypeCountCreatedTeamInvitationsArgs
   acceptedTeamInvitations?: boolean | UserCountOutputTypeCountAcceptedTeamInvitationsArgs
+  communityPosts?: boolean | UserCountOutputTypeCountCommunityPostsArgs
+  communityComments?: boolean | UserCountOutputTypeCountCommunityCommentsArgs
+  communityLikes?: boolean | UserCountOutputTypeCountCommunityLikesArgs
+  communityShares?: boolean | UserCountOutputTypeCountCommunitySharesArgs
+  following?: boolean | UserCountOutputTypeCountFollowingArgs
+  followers?: boolean | UserCountOutputTypeCountFollowersArgs
+  projectShowcases?: boolean | UserCountOutputTypeCountProjectShowcasesArgs
+  communityDiscussions?: boolean | UserCountOutputTypeCountCommunityDiscussionsArgs
+  communityDiscussionReplies?: boolean | UserCountOutputTypeCountCommunityDiscussionRepliesArgs
+  sentCollaborationInvitations?: boolean | UserCountOutputTypeCountSentCollaborationInvitationsArgs
+  receivedCollaborationInvitations?: boolean | UserCountOutputTypeCountReceivedCollaborationInvitationsArgs
+  communityNotifications?: boolean | UserCountOutputTypeCountCommunityNotificationsArgs
+  communityActions?: boolean | UserCountOutputTypeCountCommunityActionsArgs
+  blockedUsers?: boolean | UserCountOutputTypeCountBlockedUsersArgs
+  blockedByUsers?: boolean | UserCountOutputTypeCountBlockedByUsersArgs
+  communityReports?: boolean | UserCountOutputTypeCountCommunityReportsArgs
+  reviewedCommunityReports?: boolean | UserCountOutputTypeCountReviewedCommunityReportsArgs
 }
 
 /**
@@ -2704,6 +7728,125 @@ export type UserCountOutputTypeCountAcceptedTeamInvitationsArgs<ExtArgs extends 
   where?: Prisma.TeamInvitationWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommunityPostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommunityPostWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommunityCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommunityCommentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommunityLikesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommunityLikeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommunitySharesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommunityShareWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFollowingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DeveloperFollowWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountFollowersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DeveloperFollowWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProjectShowcasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectShowcaseWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommunityDiscussionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommunityDiscussionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommunityDiscussionRepliesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommunityDiscussionReplyWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSentCollaborationInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CollaborationInvitationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReceivedCollaborationInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CollaborationInvitationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommunityNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommunityNotificationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommunityActionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommunityNotificationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountBlockedUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserBlockWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountBlockedByUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserBlockWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommunityReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommunityReportWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedCommunityReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommunityReportWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2732,6 +7875,24 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   teamMembership?: boolean | Prisma.User$teamMembershipArgs<ExtArgs>
   createdTeamInvitations?: boolean | Prisma.User$createdTeamInvitationsArgs<ExtArgs>
   acceptedTeamInvitations?: boolean | Prisma.User$acceptedTeamInvitationsArgs<ExtArgs>
+  developerProfile?: boolean | Prisma.User$developerProfileArgs<ExtArgs>
+  communityPosts?: boolean | Prisma.User$communityPostsArgs<ExtArgs>
+  communityComments?: boolean | Prisma.User$communityCommentsArgs<ExtArgs>
+  communityLikes?: boolean | Prisma.User$communityLikesArgs<ExtArgs>
+  communityShares?: boolean | Prisma.User$communitySharesArgs<ExtArgs>
+  following?: boolean | Prisma.User$followingArgs<ExtArgs>
+  followers?: boolean | Prisma.User$followersArgs<ExtArgs>
+  projectShowcases?: boolean | Prisma.User$projectShowcasesArgs<ExtArgs>
+  communityDiscussions?: boolean | Prisma.User$communityDiscussionsArgs<ExtArgs>
+  communityDiscussionReplies?: boolean | Prisma.User$communityDiscussionRepliesArgs<ExtArgs>
+  sentCollaborationInvitations?: boolean | Prisma.User$sentCollaborationInvitationsArgs<ExtArgs>
+  receivedCollaborationInvitations?: boolean | Prisma.User$receivedCollaborationInvitationsArgs<ExtArgs>
+  communityNotifications?: boolean | Prisma.User$communityNotificationsArgs<ExtArgs>
+  communityActions?: boolean | Prisma.User$communityActionsArgs<ExtArgs>
+  blockedUsers?: boolean | Prisma.User$blockedUsersArgs<ExtArgs>
+  blockedByUsers?: boolean | Prisma.User$blockedByUsersArgs<ExtArgs>
+  communityReports?: boolean | Prisma.User$communityReportsArgs<ExtArgs>
+  reviewedCommunityReports?: boolean | Prisma.User$reviewedCommunityReportsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2796,6 +7957,24 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   teamMembership?: boolean | Prisma.User$teamMembershipArgs<ExtArgs>
   createdTeamInvitations?: boolean | Prisma.User$createdTeamInvitationsArgs<ExtArgs>
   acceptedTeamInvitations?: boolean | Prisma.User$acceptedTeamInvitationsArgs<ExtArgs>
+  developerProfile?: boolean | Prisma.User$developerProfileArgs<ExtArgs>
+  communityPosts?: boolean | Prisma.User$communityPostsArgs<ExtArgs>
+  communityComments?: boolean | Prisma.User$communityCommentsArgs<ExtArgs>
+  communityLikes?: boolean | Prisma.User$communityLikesArgs<ExtArgs>
+  communityShares?: boolean | Prisma.User$communitySharesArgs<ExtArgs>
+  following?: boolean | Prisma.User$followingArgs<ExtArgs>
+  followers?: boolean | Prisma.User$followersArgs<ExtArgs>
+  projectShowcases?: boolean | Prisma.User$projectShowcasesArgs<ExtArgs>
+  communityDiscussions?: boolean | Prisma.User$communityDiscussionsArgs<ExtArgs>
+  communityDiscussionReplies?: boolean | Prisma.User$communityDiscussionRepliesArgs<ExtArgs>
+  sentCollaborationInvitations?: boolean | Prisma.User$sentCollaborationInvitationsArgs<ExtArgs>
+  receivedCollaborationInvitations?: boolean | Prisma.User$receivedCollaborationInvitationsArgs<ExtArgs>
+  communityNotifications?: boolean | Prisma.User$communityNotificationsArgs<ExtArgs>
+  communityActions?: boolean | Prisma.User$communityActionsArgs<ExtArgs>
+  blockedUsers?: boolean | Prisma.User$blockedUsersArgs<ExtArgs>
+  blockedByUsers?: boolean | Prisma.User$blockedByUsersArgs<ExtArgs>
+  communityReports?: boolean | Prisma.User$communityReportsArgs<ExtArgs>
+  reviewedCommunityReports?: boolean | Prisma.User$reviewedCommunityReportsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2818,6 +7997,24 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     teamMembership: Prisma.$TeamMembershipPayload<ExtArgs> | null
     createdTeamInvitations: Prisma.$TeamInvitationPayload<ExtArgs>[]
     acceptedTeamInvitations: Prisma.$TeamInvitationPayload<ExtArgs>[]
+    developerProfile: Prisma.$DeveloperProfilePayload<ExtArgs> | null
+    communityPosts: Prisma.$CommunityPostPayload<ExtArgs>[]
+    communityComments: Prisma.$CommunityCommentPayload<ExtArgs>[]
+    communityLikes: Prisma.$CommunityLikePayload<ExtArgs>[]
+    communityShares: Prisma.$CommunitySharePayload<ExtArgs>[]
+    following: Prisma.$DeveloperFollowPayload<ExtArgs>[]
+    followers: Prisma.$DeveloperFollowPayload<ExtArgs>[]
+    projectShowcases: Prisma.$ProjectShowcasePayload<ExtArgs>[]
+    communityDiscussions: Prisma.$CommunityDiscussionPayload<ExtArgs>[]
+    communityDiscussionReplies: Prisma.$CommunityDiscussionReplyPayload<ExtArgs>[]
+    sentCollaborationInvitations: Prisma.$CollaborationInvitationPayload<ExtArgs>[]
+    receivedCollaborationInvitations: Prisma.$CollaborationInvitationPayload<ExtArgs>[]
+    communityNotifications: Prisma.$CommunityNotificationPayload<ExtArgs>[]
+    communityActions: Prisma.$CommunityNotificationPayload<ExtArgs>[]
+    blockedUsers: Prisma.$UserBlockPayload<ExtArgs>[]
+    blockedByUsers: Prisma.$UserBlockPayload<ExtArgs>[]
+    communityReports: Prisma.$CommunityReportPayload<ExtArgs>[]
+    reviewedCommunityReports: Prisma.$CommunityReportPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3240,6 +8437,24 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   teamMembership<T extends Prisma.User$teamMembershipArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teamMembershipArgs<ExtArgs>>): Prisma.Prisma__TeamMembershipClient<runtime.Types.Result.GetResult<Prisma.$TeamMembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdTeamInvitations<T extends Prisma.User$createdTeamInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdTeamInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   acceptedTeamInvitations<T extends Prisma.User$acceptedTeamInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$acceptedTeamInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  developerProfile<T extends Prisma.User$developerProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$developerProfileArgs<ExtArgs>>): Prisma.Prisma__DeveloperProfileClient<runtime.Types.Result.GetResult<Prisma.$DeveloperProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  communityPosts<T extends Prisma.User$communityPostsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$communityPostsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunityPostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  communityComments<T extends Prisma.User$communityCommentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$communityCommentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunityCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  communityLikes<T extends Prisma.User$communityLikesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$communityLikesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunityLikePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  communityShares<T extends Prisma.User$communitySharesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$communitySharesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunitySharePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  following<T extends Prisma.User$followingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$followingArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeveloperFollowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  followers<T extends Prisma.User$followersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$followersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeveloperFollowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  projectShowcases<T extends Prisma.User$projectShowcasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projectShowcasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectShowcasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  communityDiscussions<T extends Prisma.User$communityDiscussionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$communityDiscussionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunityDiscussionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  communityDiscussionReplies<T extends Prisma.User$communityDiscussionRepliesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$communityDiscussionRepliesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunityDiscussionReplyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sentCollaborationInvitations<T extends Prisma.User$sentCollaborationInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentCollaborationInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CollaborationInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  receivedCollaborationInvitations<T extends Prisma.User$receivedCollaborationInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedCollaborationInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CollaborationInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  communityNotifications<T extends Prisma.User$communityNotificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$communityNotificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunityNotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  communityActions<T extends Prisma.User$communityActionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$communityActionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunityNotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  blockedUsers<T extends Prisma.User$blockedUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$blockedUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  blockedByUsers<T extends Prisma.User$blockedByUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$blockedByUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  communityReports<T extends Prisma.User$communityReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$communityReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedCommunityReports<T extends Prisma.User$reviewedCommunityReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedCommunityReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3987,6 +9202,433 @@ export type User$acceptedTeamInvitationsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.TeamInvitationScalarFieldEnum | Prisma.TeamInvitationScalarFieldEnum[]
+}
+
+/**
+ * User.developerProfile
+ */
+export type User$developerProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DeveloperProfile
+   */
+  select?: Prisma.DeveloperProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DeveloperProfile
+   */
+  omit?: Prisma.DeveloperProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DeveloperProfileInclude<ExtArgs> | null
+  where?: Prisma.DeveloperProfileWhereInput
+}
+
+/**
+ * User.communityPosts
+ */
+export type User$communityPostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommunityPost
+   */
+  select?: Prisma.CommunityPostSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommunityPost
+   */
+  omit?: Prisma.CommunityPostOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommunityPostInclude<ExtArgs> | null
+  where?: Prisma.CommunityPostWhereInput
+  orderBy?: Prisma.CommunityPostOrderByWithRelationInput | Prisma.CommunityPostOrderByWithRelationInput[]
+  cursor?: Prisma.CommunityPostWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommunityPostScalarFieldEnum | Prisma.CommunityPostScalarFieldEnum[]
+}
+
+/**
+ * User.communityComments
+ */
+export type User$communityCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommunityComment
+   */
+  select?: Prisma.CommunityCommentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommunityComment
+   */
+  omit?: Prisma.CommunityCommentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommunityCommentInclude<ExtArgs> | null
+  where?: Prisma.CommunityCommentWhereInput
+  orderBy?: Prisma.CommunityCommentOrderByWithRelationInput | Prisma.CommunityCommentOrderByWithRelationInput[]
+  cursor?: Prisma.CommunityCommentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommunityCommentScalarFieldEnum | Prisma.CommunityCommentScalarFieldEnum[]
+}
+
+/**
+ * User.communityLikes
+ */
+export type User$communityLikesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommunityLike
+   */
+  select?: Prisma.CommunityLikeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommunityLike
+   */
+  omit?: Prisma.CommunityLikeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommunityLikeInclude<ExtArgs> | null
+  where?: Prisma.CommunityLikeWhereInput
+  orderBy?: Prisma.CommunityLikeOrderByWithRelationInput | Prisma.CommunityLikeOrderByWithRelationInput[]
+  cursor?: Prisma.CommunityLikeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommunityLikeScalarFieldEnum | Prisma.CommunityLikeScalarFieldEnum[]
+}
+
+/**
+ * User.communityShares
+ */
+export type User$communitySharesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommunityShare
+   */
+  select?: Prisma.CommunityShareSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommunityShare
+   */
+  omit?: Prisma.CommunityShareOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommunityShareInclude<ExtArgs> | null
+  where?: Prisma.CommunityShareWhereInput
+  orderBy?: Prisma.CommunityShareOrderByWithRelationInput | Prisma.CommunityShareOrderByWithRelationInput[]
+  cursor?: Prisma.CommunityShareWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommunityShareScalarFieldEnum | Prisma.CommunityShareScalarFieldEnum[]
+}
+
+/**
+ * User.following
+ */
+export type User$followingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DeveloperFollow
+   */
+  select?: Prisma.DeveloperFollowSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DeveloperFollow
+   */
+  omit?: Prisma.DeveloperFollowOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DeveloperFollowInclude<ExtArgs> | null
+  where?: Prisma.DeveloperFollowWhereInput
+  orderBy?: Prisma.DeveloperFollowOrderByWithRelationInput | Prisma.DeveloperFollowOrderByWithRelationInput[]
+  cursor?: Prisma.DeveloperFollowWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DeveloperFollowScalarFieldEnum | Prisma.DeveloperFollowScalarFieldEnum[]
+}
+
+/**
+ * User.followers
+ */
+export type User$followersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DeveloperFollow
+   */
+  select?: Prisma.DeveloperFollowSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DeveloperFollow
+   */
+  omit?: Prisma.DeveloperFollowOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DeveloperFollowInclude<ExtArgs> | null
+  where?: Prisma.DeveloperFollowWhereInput
+  orderBy?: Prisma.DeveloperFollowOrderByWithRelationInput | Prisma.DeveloperFollowOrderByWithRelationInput[]
+  cursor?: Prisma.DeveloperFollowWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DeveloperFollowScalarFieldEnum | Prisma.DeveloperFollowScalarFieldEnum[]
+}
+
+/**
+ * User.projectShowcases
+ */
+export type User$projectShowcasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectShowcase
+   */
+  select?: Prisma.ProjectShowcaseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectShowcase
+   */
+  omit?: Prisma.ProjectShowcaseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectShowcaseInclude<ExtArgs> | null
+  where?: Prisma.ProjectShowcaseWhereInput
+  orderBy?: Prisma.ProjectShowcaseOrderByWithRelationInput | Prisma.ProjectShowcaseOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectShowcaseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectShowcaseScalarFieldEnum | Prisma.ProjectShowcaseScalarFieldEnum[]
+}
+
+/**
+ * User.communityDiscussions
+ */
+export type User$communityDiscussionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommunityDiscussion
+   */
+  select?: Prisma.CommunityDiscussionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommunityDiscussion
+   */
+  omit?: Prisma.CommunityDiscussionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommunityDiscussionInclude<ExtArgs> | null
+  where?: Prisma.CommunityDiscussionWhereInput
+  orderBy?: Prisma.CommunityDiscussionOrderByWithRelationInput | Prisma.CommunityDiscussionOrderByWithRelationInput[]
+  cursor?: Prisma.CommunityDiscussionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommunityDiscussionScalarFieldEnum | Prisma.CommunityDiscussionScalarFieldEnum[]
+}
+
+/**
+ * User.communityDiscussionReplies
+ */
+export type User$communityDiscussionRepliesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommunityDiscussionReply
+   */
+  select?: Prisma.CommunityDiscussionReplySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommunityDiscussionReply
+   */
+  omit?: Prisma.CommunityDiscussionReplyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommunityDiscussionReplyInclude<ExtArgs> | null
+  where?: Prisma.CommunityDiscussionReplyWhereInput
+  orderBy?: Prisma.CommunityDiscussionReplyOrderByWithRelationInput | Prisma.CommunityDiscussionReplyOrderByWithRelationInput[]
+  cursor?: Prisma.CommunityDiscussionReplyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommunityDiscussionReplyScalarFieldEnum | Prisma.CommunityDiscussionReplyScalarFieldEnum[]
+}
+
+/**
+ * User.sentCollaborationInvitations
+ */
+export type User$sentCollaborationInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CollaborationInvitation
+   */
+  select?: Prisma.CollaborationInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CollaborationInvitation
+   */
+  omit?: Prisma.CollaborationInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CollaborationInvitationInclude<ExtArgs> | null
+  where?: Prisma.CollaborationInvitationWhereInput
+  orderBy?: Prisma.CollaborationInvitationOrderByWithRelationInput | Prisma.CollaborationInvitationOrderByWithRelationInput[]
+  cursor?: Prisma.CollaborationInvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CollaborationInvitationScalarFieldEnum | Prisma.CollaborationInvitationScalarFieldEnum[]
+}
+
+/**
+ * User.receivedCollaborationInvitations
+ */
+export type User$receivedCollaborationInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CollaborationInvitation
+   */
+  select?: Prisma.CollaborationInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CollaborationInvitation
+   */
+  omit?: Prisma.CollaborationInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CollaborationInvitationInclude<ExtArgs> | null
+  where?: Prisma.CollaborationInvitationWhereInput
+  orderBy?: Prisma.CollaborationInvitationOrderByWithRelationInput | Prisma.CollaborationInvitationOrderByWithRelationInput[]
+  cursor?: Prisma.CollaborationInvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CollaborationInvitationScalarFieldEnum | Prisma.CollaborationInvitationScalarFieldEnum[]
+}
+
+/**
+ * User.communityNotifications
+ */
+export type User$communityNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommunityNotification
+   */
+  select?: Prisma.CommunityNotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommunityNotification
+   */
+  omit?: Prisma.CommunityNotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommunityNotificationInclude<ExtArgs> | null
+  where?: Prisma.CommunityNotificationWhereInput
+  orderBy?: Prisma.CommunityNotificationOrderByWithRelationInput | Prisma.CommunityNotificationOrderByWithRelationInput[]
+  cursor?: Prisma.CommunityNotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommunityNotificationScalarFieldEnum | Prisma.CommunityNotificationScalarFieldEnum[]
+}
+
+/**
+ * User.communityActions
+ */
+export type User$communityActionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommunityNotification
+   */
+  select?: Prisma.CommunityNotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommunityNotification
+   */
+  omit?: Prisma.CommunityNotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommunityNotificationInclude<ExtArgs> | null
+  where?: Prisma.CommunityNotificationWhereInput
+  orderBy?: Prisma.CommunityNotificationOrderByWithRelationInput | Prisma.CommunityNotificationOrderByWithRelationInput[]
+  cursor?: Prisma.CommunityNotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommunityNotificationScalarFieldEnum | Prisma.CommunityNotificationScalarFieldEnum[]
+}
+
+/**
+ * User.blockedUsers
+ */
+export type User$blockedUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserBlock
+   */
+  select?: Prisma.UserBlockSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserBlock
+   */
+  omit?: Prisma.UserBlockOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserBlockInclude<ExtArgs> | null
+  where?: Prisma.UserBlockWhereInput
+  orderBy?: Prisma.UserBlockOrderByWithRelationInput | Prisma.UserBlockOrderByWithRelationInput[]
+  cursor?: Prisma.UserBlockWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserBlockScalarFieldEnum | Prisma.UserBlockScalarFieldEnum[]
+}
+
+/**
+ * User.blockedByUsers
+ */
+export type User$blockedByUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserBlock
+   */
+  select?: Prisma.UserBlockSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserBlock
+   */
+  omit?: Prisma.UserBlockOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserBlockInclude<ExtArgs> | null
+  where?: Prisma.UserBlockWhereInput
+  orderBy?: Prisma.UserBlockOrderByWithRelationInput | Prisma.UserBlockOrderByWithRelationInput[]
+  cursor?: Prisma.UserBlockWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserBlockScalarFieldEnum | Prisma.UserBlockScalarFieldEnum[]
+}
+
+/**
+ * User.communityReports
+ */
+export type User$communityReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommunityReport
+   */
+  select?: Prisma.CommunityReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommunityReport
+   */
+  omit?: Prisma.CommunityReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommunityReportInclude<ExtArgs> | null
+  where?: Prisma.CommunityReportWhereInput
+  orderBy?: Prisma.CommunityReportOrderByWithRelationInput | Prisma.CommunityReportOrderByWithRelationInput[]
+  cursor?: Prisma.CommunityReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommunityReportScalarFieldEnum | Prisma.CommunityReportScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedCommunityReports
+ */
+export type User$reviewedCommunityReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommunityReport
+   */
+  select?: Prisma.CommunityReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommunityReport
+   */
+  omit?: Prisma.CommunityReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommunityReportInclude<ExtArgs> | null
+  where?: Prisma.CommunityReportWhereInput
+  orderBy?: Prisma.CommunityReportOrderByWithRelationInput | Prisma.CommunityReportOrderByWithRelationInput[]
+  cursor?: Prisma.CommunityReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommunityReportScalarFieldEnum | Prisma.CommunityReportScalarFieldEnum[]
 }
 
 /**

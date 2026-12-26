@@ -64,7 +64,20 @@ export const ModelName = {
   Repository: 'Repository',
   IDEWorkspace: 'IDEWorkspace',
   Conversation: 'Conversation',
-  Message: 'Message'
+  Message: 'Message',
+  DeveloperProfile: 'DeveloperProfile',
+  DeveloperFollow: 'DeveloperFollow',
+  CommunityPost: 'CommunityPost',
+  CommunityComment: 'CommunityComment',
+  CommunityLike: 'CommunityLike',
+  CommunityShare: 'CommunityShare',
+  ProjectShowcase: 'ProjectShowcase',
+  CommunityDiscussion: 'CommunityDiscussion',
+  CommunityDiscussionReply: 'CommunityDiscussionReply',
+  CollaborationInvitation: 'CollaborationInvitation',
+  CommunityNotification: 'CommunityNotification',
+  UserBlock: 'UserBlock',
+  CommunityReport: 'CommunityReport'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -297,6 +310,206 @@ export const MessageScalarFieldEnum = {
 } as const
 
 export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
+
+
+export const DeveloperProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  username: 'username',
+  displayName: 'displayName',
+  profileImageUrl: 'profileImageUrl',
+  bio: 'bio',
+  developerRole: 'developerRole',
+  skills: 'skills',
+  languages: 'languages',
+  frameworks: 'frameworks',
+  technologies: 'technologies',
+  experience: 'experience',
+  location: 'location',
+  websiteUrl: 'websiteUrl',
+  githubProfileUrl: 'githubProfileUrl',
+  portfolioLinks: 'portfolioLinks',
+  featuredProjects: 'featuredProjects',
+  fieldVisibility: 'fieldVisibility',
+  isPublic: 'isPublic',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DeveloperProfileScalarFieldEnum = (typeof DeveloperProfileScalarFieldEnum)[keyof typeof DeveloperProfileScalarFieldEnum]
+
+
+export const DeveloperFollowScalarFieldEnum = {
+  id: 'id',
+  followerId: 'followerId',
+  followingId: 'followingId',
+  createdAt: 'createdAt'
+} as const
+
+export type DeveloperFollowScalarFieldEnum = (typeof DeveloperFollowScalarFieldEnum)[keyof typeof DeveloperFollowScalarFieldEnum]
+
+
+export const CommunityPostScalarFieldEnum = {
+  id: 'id',
+  authorId: 'authorId',
+  postType: 'postType',
+  title: 'title',
+  content: 'content',
+  mediaUrls: 'mediaUrls',
+  projectUrl: 'projectUrl',
+  repositoryId: 'repositoryId',
+  tags: 'tags',
+  visibility: 'visibility',
+  editedAt: 'editedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommunityPostScalarFieldEnum = (typeof CommunityPostScalarFieldEnum)[keyof typeof CommunityPostScalarFieldEnum]
+
+
+export const CommunityCommentScalarFieldEnum = {
+  id: 'id',
+  postId: 'postId',
+  authorId: 'authorId',
+  parentId: 'parentId',
+  content: 'content',
+  editedAt: 'editedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommunityCommentScalarFieldEnum = (typeof CommunityCommentScalarFieldEnum)[keyof typeof CommunityCommentScalarFieldEnum]
+
+
+export const CommunityLikeScalarFieldEnum = {
+  id: 'id',
+  postId: 'postId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type CommunityLikeScalarFieldEnum = (typeof CommunityLikeScalarFieldEnum)[keyof typeof CommunityLikeScalarFieldEnum]
+
+
+export const CommunityShareScalarFieldEnum = {
+  id: 'id',
+  postId: 'postId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type CommunityShareScalarFieldEnum = (typeof CommunityShareScalarFieldEnum)[keyof typeof CommunityShareScalarFieldEnum]
+
+
+export const ProjectShowcaseScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  workspaceId: 'workspaceId',
+  repositoryId: 'repositoryId',
+  title: 'title',
+  description: 'description',
+  coverImageUrl: 'coverImageUrl',
+  screenshots: 'screenshots',
+  technologies: 'technologies',
+  githubUrl: 'githubUrl',
+  liveUrl: 'liveUrl',
+  status: 'status',
+  progress: 'progress',
+  category: 'category',
+  tags: 'tags',
+  collaborationAvailable: 'collaborationAvailable',
+  visibility: 'visibility',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectShowcaseScalarFieldEnum = (typeof ProjectShowcaseScalarFieldEnum)[keyof typeof ProjectShowcaseScalarFieldEnum]
+
+
+export const CommunityDiscussionScalarFieldEnum = {
+  id: 'id',
+  authorId: 'authorId',
+  title: 'title',
+  content: 'content',
+  category: 'category',
+  tags: 'tags',
+  editedAt: 'editedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommunityDiscussionScalarFieldEnum = (typeof CommunityDiscussionScalarFieldEnum)[keyof typeof CommunityDiscussionScalarFieldEnum]
+
+
+export const CommunityDiscussionReplyScalarFieldEnum = {
+  id: 'id',
+  discussionId: 'discussionId',
+  authorId: 'authorId',
+  parentId: 'parentId',
+  content: 'content',
+  editedAt: 'editedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommunityDiscussionReplyScalarFieldEnum = (typeof CommunityDiscussionReplyScalarFieldEnum)[keyof typeof CommunityDiscussionReplyScalarFieldEnum]
+
+
+export const CollaborationInvitationScalarFieldEnum = {
+  id: 'id',
+  requesterId: 'requesterId',
+  recipientId: 'recipientId',
+  showcaseId: 'showcaseId',
+  message: 'message',
+  status: 'status',
+  respondedAt: 'respondedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CollaborationInvitationScalarFieldEnum = (typeof CollaborationInvitationScalarFieldEnum)[keyof typeof CollaborationInvitationScalarFieldEnum]
+
+
+export const CommunityNotificationScalarFieldEnum = {
+  id: 'id',
+  recipientId: 'recipientId',
+  actorId: 'actorId',
+  notificationType: 'notificationType',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CommunityNotificationScalarFieldEnum = (typeof CommunityNotificationScalarFieldEnum)[keyof typeof CommunityNotificationScalarFieldEnum]
+
+
+export const UserBlockScalarFieldEnum = {
+  id: 'id',
+  blockerId: 'blockerId',
+  blockedId: 'blockedId',
+  createdAt: 'createdAt'
+} as const
+
+export type UserBlockScalarFieldEnum = (typeof UserBlockScalarFieldEnum)[keyof typeof UserBlockScalarFieldEnum]
+
+
+export const CommunityReportScalarFieldEnum = {
+  id: 'id',
+  reporterId: 'reporterId',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  reason: 'reason',
+  details: 'details',
+  status: 'status',
+  reviewedById: 'reviewedById',
+  resolution: 'resolution',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommunityReportScalarFieldEnum = (typeof CommunityReportScalarFieldEnum)[keyof typeof CommunityReportScalarFieldEnum]
 
 
 export const SortOrder = {

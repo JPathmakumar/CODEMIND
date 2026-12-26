@@ -73,15 +73,4 @@ Workspace file listings follow the API's pagination cursors recursively. The UI 
 
 ## Supabase setup status and safe connection steps
 
-No Supabase project credentials are configured. The official Supabase JavaScript SDK is installed, but the mobile app creates a public client only when `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` are both set. That optional client disables session persistence and does not replace CODEMIND authentication. The app continues to call the existing Express API for all protected data. Supabase Auth is not enabled, and no duplicate user, project, workspace, or conversation tables are created. The existing Prisma PostgreSQL schema and `PrismaPg` adapter can use a PostgreSQL connection URL, but no production connection has been changed or tested.
-
-To prepare a separate staging environment:
-
-1. Create a Supabase project and choose a region. Retain the database password in a server-side secret manager.
-2. In the Supabase dashboard, copy the PostgreSQL **session pooler** connection string suitable for a long-running Express API. Configure it as `DATABASE_URL` only in a separate staging API environment after reviewing network/TLS requirements. The API's `src/lib/prisma.ts` passes this value to the PostgreSQL adapter.
-3. Keep the existing Prisma schema and CODEMIND API authorization. Do not enable Supabase Auth or expose tables directly to the mobile application. Verify schema compatibility and take a verified backup before any separately approved data migration or database cutover.
-4. The current API does not consume `DIRECT_URL`; there is no dedicated Prisma CLI connection configuration in this workspace. Do not assume that setting it alone configures migrations.
-5. Supabase Storage is not enabled: workspaces are persisted in the existing database and GitHub source copies are stored by the API. Moving either is a data migration and needs a separately approved plan and backup. Realtime is also intentionally not enabled because no safe, necessary private-data channel exists yet.
-6. `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` are optional public-client values. The app initializes them through `src/api/supabase.ts`, but never treats Supabase as the CODEMIND login authority. Never put `SUPABASE_SERVICE_ROLE_KEY`, database credentials, AI keys, or GitHub tokens in the mobile app.
-
-No migration, production database switch, Storage upload, or Realtime publication is performed by this app setup.
+The optional mobile SDK client is initialized only when `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` are both present. It does not replace CODEMIND authentication. Private Storage operations are mediated by the authenticated Express API; never place `SUPABASE_SERVICE_ROLE_KEY`, database credentials, AI keys, or GitHub tokens in the mobile app. See [the Supabase setup guide](../../SUPABASE_SETUP.md) for the API settings, private bucket requirements, and health check.

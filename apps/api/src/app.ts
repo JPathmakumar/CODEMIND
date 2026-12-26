@@ -16,6 +16,8 @@ import ideGitHubRouter from "./routes/ide-github.js";
 import netlifyRouter from "./routes/netlify.js";
 import ideAgentsRouter from "./routes/ide-agents.js";
 import settingsRouter from "./routes/settings.js";
+import communityRouter from "./routes/community.js";
+import supabaseStorageRouter from "./routes/supabase-storage.js";
 import { authenticate, requireAuth } from "./auth.js";
 import { createAllowedOrigins } from "./utils/allowed-origins.js";
 import { checkApiDependencies } from "./services/health/health.service.js";
@@ -30,7 +32,7 @@ const allowedOrigins = createAllowedOrigins();
 app.use(cors({
   origin(origin, callback) {
     if (!origin || allowedOrigins.has(origin.replace(/\/$/, ""))) return callback(null, origin ?? false);
-    return callback(new Error("Origin is not allowed by CORS."));
+    return callback(null, false);
   },
   credentials: true,
 }));
@@ -50,6 +52,8 @@ app.use("/api/auth", authRouter);
 app.use("/api/team", teamRouter);
 app.use("/api/admin", requireAuth, adminRouter);
 app.use("/api/settings", requireAuth, settingsRouter);
+app.use("/api/community", communityRouter);
+app.use("/api/supabase/storage", supabaseStorageRouter);
 app.use("/api/repositories", requireAuth, repositoriesRouter);
 app.use("/api/files", requireAuth, filesRouter);
 app.use("/api/analysis", requireAuth, analysisRouter);
@@ -60,10 +64,10 @@ app.use("/api/ide/github", requireAuth, ideGitHubRouter);
 app.use("/api/ide/netlify", requireAuth, netlifyRouter);
 app.use("/api/ide/agents", requireAuth, ideAgentsRouter);
 
-app.get("/api/supabase/status", async (_req, res) => {
+app.get("/api/supabase/status", async (req, res) => {
   return res.json({
     success: true,
-    supabase: await checkSupabaseHealth(),
+    supabase: await checkSupabaseHealth(globalThis.fetch, req.query.probe !== "false"),
   });
 });
 

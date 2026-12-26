@@ -73,3 +73,78 @@ export const MessageRole = {
 } as const
 
 export type MessageRole = (typeof MessageRole)[keyof typeof MessageRole]
+
+
+export const CommunityPostType = {
+  UPDATE: 'UPDATE',
+  PROJECT: 'PROJECT',
+  ACHIEVEMENT: 'ACHIEVEMENT',
+  ARTICLE: 'ARTICLE',
+  TUTORIAL: 'TUTORIAL',
+  QUESTION: 'QUESTION'
+} as const
+
+export type CommunityPostType = (typeof CommunityPostType)[keyof typeof CommunityPostType]
+
+
+export const CommunityVisibility = {
+  PUBLIC: 'PUBLIC',
+  FOLLOWERS: 'FOLLOWERS',
+  PRIVATE: 'PRIVATE'
+} as const
+
+export type CommunityVisibility = (typeof CommunityVisibility)[keyof typeof CommunityVisibility]
+
+
+export const ShowcaseStatus = {
+  PLANNING: 'PLANNING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  BETA: 'BETA',
+  LIVE: 'LIVE',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type ShowcaseStatus = (typeof ShowcaseStatus)[keyof typeof ShowcaseStatus]
+
+
+export const CollaborationStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  DECLINED: 'DECLINED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type CollaborationStatus = (typeof CollaborationStatus)[keyof typeof CollaborationStatus]
+
+
+export const CommunityNotificationType = {
+  FOLLOW: 'FOLLOW',
+  LIKE: 'LIKE',
+  COMMENT: 'COMMENT',
+  REPLY: 'REPLY',
+  PROJECT_UPDATE: 'PROJECT_UPDATE',
+  COLLABORATION_REQUEST: 'COLLABORATION_REQUEST',
+  MENTION: 'MENTION'
+} as const
+
+export type CommunityNotificationType = (typeof CommunityNotificationType)[keyof typeof CommunityNotificationType]
+
+
+export const CommunityReportTarget = {
+  USER: 'USER',
+  POST: 'POST',
+  COMMENT: 'COMMENT',
+  SHOWCASE: 'SHOWCASE'
+} as const
+
+export type CommunityReportTarget = (typeof CommunityReportTarget)[keyof typeof CommunityReportTarget]
+
+
+export const CommunityReportStatus = {
+  OPEN: 'OPEN',
+  REVIEWING: 'REVIEWING',
+  RESOLVED: 'RESOLVED',
+  DISMISSED: 'DISMISSED'
+} as const
+
+export type CommunityReportStatus = (typeof CommunityReportStatus)[keyof typeof CommunityReportStatus]

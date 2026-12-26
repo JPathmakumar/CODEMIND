@@ -14,7 +14,7 @@ export interface NexusAIConfiguration {
 export class NexusProviderError extends Error {
   constructor(
     message: string,
-    readonly code: "OLLAMA_UNAVAILABLE" | "OLLAMA_MODEL_MISSING" | "OLLAMA_FAILED" | "EMPTY_AI_RESPONSE" | "GEMINI_API_KEY_MISSING",
+    readonly code: "OLLAMA_UNAVAILABLE" | "OLLAMA_MODEL_MISSING" | "OLLAMA_FAILED" | "EMPTY_AI_RESPONSE" | "GEMINI_API_KEY_MISSING" | "REMOTE_AI_UNAVAILABLE" | "REMOTE_AI_INVALID",
     options?: ErrorOptions,
   ) {
     super(message, options);
@@ -140,12 +140,65 @@ async function askGemini(
   return reply;
 }
 
+async function askRemoteAI(
+  message: string,
+  repositoryContext?: string,
+  history: NexusHistoryMessage[] = [],
+  configuration?: NexusAIConfiguration,
+): Promise<string> {
+  const baseUrl = process.env.AI_SERVICE_URL?.trim().replace(/\/+$/, "");
+  const secret = process.env.AI_SERVICE_SECRET?.trim();
+  if (!baseUrl) throw new NexusProviderError("Remote AI service is not configured.", "REMOTE_AI_UNAVAILABLE");
+  if (!secret) throw new NexusProviderError("Remote AI service authentication is not configured.", "REMOTE_AI_UNAVAILABLE");
+  let url: URL;
+  try { url = new URL("/v1/chat", `${baseUrl}/`); } catch {
+    throw new NexusProviderError("Remote AI service URL is invalid.", "REMOTE_AI_INVALID");
+  }
+  const timeoutMs = Number(process.env.AI_SERVICE_TIMEOUT_MS || 600000);
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CODEMIND-AI-SECRET": secret,
+      },
+      body: JSON.stringify({
+        message,
+        systemInstruction: SYSTEM_INSTRUCTION,
+        history,
+        repositoryContext,
+        provider: configuration?.provider,
+        model: configuration?.model,
+        ...(configuration?.geminiApiKey ? { geminiApiKey: configuration.geminiApiKey } : {}),
+      }),
+      signal: AbortSignal.timeout(Number.isInteger(timeoutMs) && timeoutMs >= 1000 ? timeoutMs : 600000),
+    });
+  } catch (error) {
+    throw new NexusProviderError("Cannot reach the remote NEXUS AI service.", "REMOTE_AI_UNAVAILABLE", { cause: error });
+  }
+  const payload = await response.json().catch(() => null) as
+    | { success?: boolean; reply?: string; code?: string; message?: string }
+    | null;
+  if (!response.ok || !payload?.success || !payload.reply?.trim()) {
+    throw new NexusProviderError(payload?.message || "The remote NEXUS AI service returned an error.", "REMOTE_AI_UNAVAILABLE");
+  }
+  return payload.reply.trim();
+}
+
 export async function askNexus(
   message: string,
   repositoryContext?: string,
   history: NexusHistoryMessage[] = [],
   configuration?: NexusAIConfiguration,
 ): Promise<string> {
+  if (process.env.AI_SERVICE_URL?.trim()) {
+    try {
+      return await askRemoteAI(message, repositoryContext, history, configuration);
+    } catch (error) {
+      if (process.env.AI_SERVICE_FALLBACK_TO_DIRECT !== "true") throw error;
+    }
+  }
   const contents = withRepositoryContext(message, repositoryContext);
   const provider = (configuration?.provider || process.env.AI_PROVIDER || "ollama").trim().toLowerCase();
   if (provider === "ollama") return askOllama(contents, history, configuration);

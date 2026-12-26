@@ -20,7 +20,7 @@ function validSupabaseUrl(value: string | undefined) {
 }
 
 export function getSupabaseConfiguration(): SupabaseConfiguration {
-  const url = validSupabaseUrl(process.env.SUPABASE_URL || process.env.EXPO_PUBLIC_SUPABASE_URL);
+  const url = validSupabaseUrl(process.env.SUPABASE_URL);
   const anonKey = (process.env.SUPABASE_ANON_KEY || "").trim();
   const serviceRoleKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
   const configured = Boolean(url && anonKey);
